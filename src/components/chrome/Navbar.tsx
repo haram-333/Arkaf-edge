@@ -124,7 +124,7 @@ export default function Navbar() {
           href="#hero"
           className="inline-flex items-center gap-2.5 group focus:outline-none"
         >
-          <span className="w-8 h-8 rounded-[8px] bg-[#55b886] text-[#04140d] font-semibold text-[15px] flex items-center justify-center neon-logo-glow transition-transform duration-300 group-hover:scale-105">
+          <span className="w-8 h-8 rounded-[8px] bg-[#46946c] text-[#03120b] font-semibold text-[15px] flex items-center justify-center neon-logo-glow transition-transform duration-300 group-hover:scale-105">
             A
           </span>
           <span className="font-semibold tracking-[-0.03em] text-[17px] leading-none">
@@ -146,7 +146,7 @@ export default function Navbar() {
           <div className="hidden sm:inline-flex liquid-glass-btn-wrap">
             <a
               href="#contact"
-              className="liquid-glass-btn px-4 py-1.5 font-mono-label text-[9.5px] font-semibold text-[#14f884]"
+              className="liquid-glass-btn px-4 py-1.5 font-mono-label text-[9.5px] font-semibold text-[#8bd4ac] hover:text-[#b4e6cb]"
             >
               <span className="liquid-glass-btn-shine" />
               <Sparkles className="w-3 h-3 text-[#14f884] shrink-0" />

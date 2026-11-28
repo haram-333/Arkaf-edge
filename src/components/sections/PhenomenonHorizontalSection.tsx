@@ -111,7 +111,7 @@ export default function PhenomenonHorizontalSection() {
             type="button"
             onClick={() => stepTrack(-1)}
             aria-label="Previous artwork"
-            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-white/80 hover:bg-[#091412] hover:text-[#14f884] flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-[#dfe9e5]/90 hover:bg-[#091412] hover:text-[#7cc9a0] flex items-center justify-center transition-all cursor-pointer shadow-sm"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -119,7 +119,7 @@ export default function PhenomenonHorizontalSection() {
             type="button"
             onClick={() => stepTrack(1)}
             aria-label="Next artwork"
-            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-white/80 hover:bg-[#091412] hover:text-[#14f884] flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-[#dfe9e5]/90 hover:bg-[#091412] hover:text-[#7cc9a0] flex items-center justify-center transition-all cursor-pointer shadow-sm"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -135,7 +135,7 @@ export default function PhenomenonHorizontalSection() {
           {/* Card 00: Dark Lead Manifesto Card (#0b0f0e) — exact unified height across all cards */}
           <div className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] bg-[#0b0f0e] text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(9,20,18,0.14)]">
             <div>
-              <span className="inline-block rounded-[5px] bg-[#14f884] text-[#051a12] font-mono-label text-[9.5px] font-semibold px-3 py-1 mb-4 sm:mb-5">
+              <span className="inline-block rounded-[5px] bg-[#46946c] text-[#03120b] font-mono-label text-[9.5px] font-semibold px-3 py-1 mb-4 sm:mb-5">
                 {PHENOMENON_LEAD.badge}
               </span>
 

@@ -11,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function ServicesFlowerSection() {
   const wrapperRef = useRef<HTMLElement | null>(null);
   const flowerFadeRef = useRef<HTMLDivElement | null>(null);
+  const uiTextWrapRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<number>(0);
   const animTriggerRef = useRef<ScrollTrigger | null>(null);
   const [scrollActive, setScrollActive] = useState(0);
@@ -23,26 +24,44 @@ export default function ServicesFlowerSection() {
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const flowerLayer = flowerFadeRef.current;
-    if (!wrapper || !flowerLayer) return;
+    const uiLayer = uiTextWrapRef.current;
+    if (!wrapper || !flowerLayer || !uiLayer) return;
 
     const ctx = gsap.context(() => {
-      // Fade + rise smoothly from bottom to top once #services pins at viewport top
-      gsap.fromTo(
+      // Strictly sequenced reveal ONCE #services pins:
+      // 1) Flower rises & fades in first, 2) Service texts fade in cleanly afterward
+      const introTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: wrapper,
+          start: "top 2px",
+          end: "bottom bottom",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      introTl.fromTo(
         flowerLayer,
         { opacity: 0, y: 120, scale: 0.92 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 1.15,
+          duration: 1.05,
           ease: "power3.out",
-          scrollTrigger: {
-            trigger: wrapper,
-            start: "top 2px",
-            end: "bottom bottom",
-            toggleActions: "play none none reverse",
-          },
-        }
+        },
+        0
+      );
+
+      introTl.fromTo(
+        uiLayer,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          ease: "power2.out",
+        },
+        0.55
       );
 
       // Continuous flower bloom + rotation + 01..05 discipline progression as user scrolls through #services
@@ -117,8 +136,14 @@ export default function ServicesFlowerSection() {
           }}
         />
 
+        {/* Textured UI Layer — fades in smoothly AFTER flower entrance */}
+        <div
+          ref={uiTextWrapRef}
+          style={{ opacity: 0 }}
+          className="relative z-20 w-full h-full flex flex-col justify-between pointer-events-none will-change-[opacity,transform]"
+        >
         {/* Top-Center Section Intro */}
-        <div className="relative z-20 w-full max-w-2xl mx-auto px-4 pt-18 sm:pt-20 md:pt-22 text-center pointer-events-none">
+        <div className="w-full max-w-2xl mx-auto px-4 pt-18 sm:pt-20 md:pt-22 text-center pointer-events-none">
           <div className="inline-flex items-center gap-2 font-mono-label text-[8.5px] sm:text-[10px] text-[#14f884] mb-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#14f884] animate-pulse" />
             <span>{SERVICES_CONTENT.eyebrow}</span>
@@ -133,7 +158,7 @@ export default function ServicesFlowerSection() {
         </div>
 
         {/* MOBILE VIEW (<768px): 5-Tab Liquid Glass Strip + Clean Bottom Editorial Sheet */}
-        <div className="relative z-20 w-full px-3 sm:px-4 pb-4 md:hidden mt-auto">
+        <div className="relative z-20 w-full px-3 sm:px-4 pb-4 md:hidden mt-auto pointer-events-auto">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-2.5 no-scrollbar">
             {SERVICES_DISCIPLINES.map((item, idx) => {
               const active = mobileActive === idx;
@@ -144,7 +169,7 @@ export default function ServicesFlowerSection() {
                   onClick={() => scrollToDiscipline(idx)}
                   className={`shrink-0 px-3 py-1.5 rounded-full font-mono-label text-[9px] font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-[#55b886] text-[#04140d] shadow-[0_4px_12px_rgba(72,168,118,0.22)]"
+                      ? "bg-[#46946c] text-[#03120b] shadow-[0_4px_12px_rgba(45,130,88,0.22)]"
                       : "liquid-glass-pill text-white/75"
                   }`}
                 >
@@ -289,11 +314,12 @@ export default function ServicesFlowerSection() {
                 onClick={() => scrollToDiscipline(i)}
                 aria-label={`Select ${d.label}`}
                 className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIdx === i ? "w-8 bg-[#14f884]" : "w-3 bg-white/20 hover:bg-white/45"
+                  activeIdx === i ? "w-8 bg-[#46946c]" : "w-3 bg-white/20 hover:bg-white/45"
                 }`}
               />
             ))}
           </div>
+        </div>
         </div>
       </div>
     </section>

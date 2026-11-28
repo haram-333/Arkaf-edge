@@ -377,9 +377,9 @@ export default function SustainabilitySection() {
                     onMouseEnter={() => setActiveHotspot(spot.id)}
                     onMouseLeave={() => setActiveHotspot(null)}
                     aria-label={`Inspect ${spot.category}`}
-                    className="group relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#c6f19d] text-[#051f10] shadow-[0_0_20px_rgba(198,241,157,0.7)] flex items-center justify-center transition-all duration-300 hover:scale-115 focus:outline-none cursor-pointer shrink-0"
+                    className="group relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#46946c] text-[#03120b] shadow-[0_4px_14px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-300 hover:scale-115 focus:outline-none cursor-pointer shrink-0"
                   >
-                    <span className="absolute -inset-1 rounded-full bg-[#c6f19d]/40 animate-ping pointer-events-none" />
+                    <span className="absolute -inset-1 rounded-full bg-[#46946c]/30 animate-ping pointer-events-none" />
 
                     <svg
                       viewBox="0 0 24 24"
@@ -491,7 +491,7 @@ export default function SustainabilitySection() {
               <div ref={ctaRef} className="mt-3 sm:mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#who-we-are"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#55b886] text-[#04140d] px-4 sm:px-6 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10.5px] font-semibold shadow-[0_6px_18px_rgba(72,168,118,0.22)] hover:bg-[#6bc999] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#46946c] text-[#03120b] px-4 sm:px-6 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10.5px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#56a87d] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>{SUSTAINABILITY_CONTENT.cta}</span>
                   <span className="text-[8.5px] opacity-75 font-semibold hidden sm:inline">
