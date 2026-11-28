@@ -13,6 +13,7 @@ export default function ServicesFlowerSection() {
   const flowerFadeRef = useRef<HTMLDivElement | null>(null);
   const uiTextWrapRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<number>(0);
+  const revealRef = useRef<number>(0);
   const animTriggerRef = useRef<ScrollTrigger | null>(null);
   const [scrollActive, setScrollActive] = useState(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -29,7 +30,7 @@ export default function ServicesFlowerSection() {
 
     const ctx = gsap.context(() => {
       // Strictly sequenced reveal ONCE #services pins:
-      // 1) Flower rises & fades in first, 2) Service texts fade in cleanly afterward
+      // 1) Flower rises & illuminates first, 2) Service texts fade in cleanly afterward
       const introTl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapper,
@@ -41,13 +42,24 @@ export default function ServicesFlowerSection() {
 
       introTl.fromTo(
         flowerLayer,
-        { opacity: 0, y: 120, scale: 0.92 },
+        { opacity: 0, y: 90, scale: 0.94 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
           duration: 1.05,
           ease: "power3.out",
+        },
+        0
+      );
+
+      introTl.fromTo(
+        revealRef,
+        { current: 0.14 },
+        {
+          current: 1.0,
+          duration: 1.25,
+          ease: "power2.out",
         },
         0
       );
@@ -124,7 +136,7 @@ export default function ServicesFlowerSection() {
           style={{ opacity: 0 }}
           className="absolute inset-0 will-change-[opacity,transform] pointer-events-none"
         >
-          <GlassFlowerCanvas progressRef={progressRef} />
+          <GlassFlowerCanvas progressRef={progressRef} revealRef={revealRef} />
         </div>
 
         {/* Subtle radial dark edge fade */}
