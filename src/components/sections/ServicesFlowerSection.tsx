@@ -154,8 +154,15 @@ export default function ServicesFlowerSection() {
           style={{ opacity: 0 }}
           className="relative z-20 w-full h-full flex flex-col justify-between pointer-events-none will-change-[opacity,transform]"
         >
-        {/* Top-Center Section Intro */}
-        <div className="w-full max-w-2xl mx-auto px-4 pt-18 sm:pt-20 md:pt-22 text-center pointer-events-none">
+        {/* Top-Center Section Intro with subtle readability scrim behind header */}
+        <div className="relative z-10 w-full max-w-2xl mx-auto px-4 pt-18 sm:pt-20 md:pt-22 pb-4 text-center pointer-events-none">
+          <div
+            className="pointer-events-none absolute -inset-x-10 -top-4 bottom-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(ellipse 75% 85% at 50% 40%, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 60%, transparent 100%)",
+            }}
+          />
           <div className="inline-flex items-center gap-2 font-mono-label text-[8.5px] sm:text-[10px] text-[#14f884] mb-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#14f884] animate-pulse" />
             <span>{SERVICES_CONTENT.eyebrow}</span>
@@ -279,7 +286,7 @@ export default function ServicesFlowerSection() {
             <div
               key={activeDiscipline.num}
               data-lenis-prevent
-              className="animate-fade-slide-up relative pl-5 lg:pl-6 py-2 border-l border-[#14f884]/45 bg-gradient-to-r from-black/55 via-black/35 to-transparent backdrop-blur-[2px] rounded-r-2xl max-h-[62dvh] overflow-y-auto"
+              className="animate-fade-slide-up relative pl-5 lg:pl-6 py-3 pr-3 border-l border-[#14f884]/45 bg-gradient-to-r from-black/78 via-black/62 to-black/25 backdrop-blur-[4px] rounded-r-2xl max-h-[62dvh] overflow-y-auto"
             >
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono-label text-[9.5px] font-semibold text-[#14f884] tracking-[0.16em]">

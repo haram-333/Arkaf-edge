@@ -19,16 +19,22 @@ const CRYSTAL_VERT = `
 
   void main() {
     vUv = uv;
-    vec4 worldPos = modelMatrix * vec4(position, 1.0);
+    vec4 localPos = vec4(position, 1.0);
+    vec3 localNormal = normal;
+    #ifdef USE_INSTANCING
+      localPos = instanceMatrix * localPos;
+      localNormal = mat3(instanceMatrix) * localNormal;
+    #endif
+    vec4 worldPos = modelMatrix * localPos;
     vWorldPos = worldPos.xyz;
     vec4 mvPos = viewMatrix * worldPos;
     vViewPos = -mvPos.xyz;
-    vNormal = normalize(normalMatrix * normal);
+    vNormal = normalize(normalMatrix * localNormal);
     gl_Position = projectionMatrix * mvPos;
   }
 `;
 
-// Closed-manifold liquid chrome & crystal glass shader matched to sampled cyan-emerald artwork (#032a1f -> #238c6b -> #9ae5cc)
+// Sculpted dark smoked-emerald crystal glass shader with crisp Fresnel edges & zero white blowout
 const PETAL_FRAG = `
   uniform float uTime;
   uniform float uReveal;
@@ -47,58 +53,59 @@ const PETAL_FRAG = `
     vec3 V = normalize(vViewPos);
 
     float ndotv = clamp(dot(N, V), 0.0, 1.0);
-    float fresnelRim = pow(1.0 - ndotv, 2.05);
-    float edgeRazor = pow(1.0 - ndotv, 4.2);
+    // Tight high-exponent Fresnel so interior stays dark smoked glass and only rolled rims glow cleanly
+    float fresnelMid = pow(1.0 - ndotv, 2.75);
+    float edgeRazor = pow(1.0 - ndotv, 5.2);
 
-    // Three-point crystal studio softboxes for liquid-mercury petal belly speculars
-    vec3 L1 = normalize(uKeyLight - vWorldPos * 0.12);
+    vec3 L1 = normalize(uKeyLight - vWorldPos * 0.14);
     vec3 L2 = normalize(uRimLight);
-    vec3 L3 = normalize(vec3(0.15, -0.75, 0.85));
+    vec3 L3 = normalize(vec3(0.0, -0.65, 0.90));
 
-    float diff1 = max(dot(N, L1), 0.0);
-    float diff2 = max(dot(N, L2), 0.0);
+    float diffRim = max(dot(N, L2), 0.0) * 0.18;
 
     vec3 H1 = normalize(L1 + V);
     vec3 H2 = normalize(L2 + V);
     vec3 H3 = normalize(L3 + V);
 
-    // Broad liquid-glass belly highlight + razor white-mint mirror highlight
-    float broadSpec = pow(max(dot(N, H1), 0.0), 16.0);
-    float crispSpec = pow(max(dot(N, H1), 0.0), 54.0);
-    float rimSpec = pow(max(dot(N, H2), 0.0), 34.0);
-    float underSpec = pow(max(dot(N, H3), 0.0), 22.0);
+    // Striated lengthwise glass vein modulation along curved petal belly
+    float uSpan = cos(vUv.x * 6.2831853);
+    float fineVeins = 0.62 + 0.38 * pow(abs(cos(uSpan * 3.14159 * 2.5)), 2.2);
+    float innerGroove = smoothstep(0.14, 0.92, sin(vUv.y * 3.14159)) * (1.0 - abs(uSpan) * 0.5);
 
-    // Smooth cross-sectional fluted glass striation running base-to-tip
-    float radialPos = cos(vUv.x * 6.2831853);
-    float flute = pow(abs(sin(radialPos * 3.14159 * 2.2)), 5.0) * 0.28 * sin(vUv.y * 3.14159);
+    // Crisp controlled studio softbox highlights (no muddy blowout)
+    float bellySpec = pow(max(dot(N, H1), 0.0), 30.0) * fineVeins;
+    float glintSpec = pow(max(dot(N, H1), 0.0), 84.0);
+    float rimSpec = pow(max(dot(N, H2), 0.0), 38.0);
+    float underSpec = pow(max(dot(N, H3), 0.0), 26.0) * 0.45;
 
-    // Scroll + interactive click wave gliding outward from calyx to petal tips
-    float rippleWave = exp(-pow((vUv.y - fract(uRipple * 0.85)) * 5.2, 2.0)) * step(0.001, uRipple) * 0.45;
-    float tipGlow = smoothstep(0.12, 0.96, vUv.y);
-    float baseShadow = smoothstep(0.0, 0.24, vUv.y);
+    float rippleWave =
+      exp(-pow((vUv.y - fract(uRipple * 0.85)) * 6.0, 2.0)) * step(0.001, uRipple) * 0.36;
+    float tipFade = smoothstep(0.04, 0.30, vUv.y);
 
-    // Exact sampled glacial emerald-aqua palette
-    vec3 deepObsidian = vec3(0.005, 0.042, 0.032);
-    vec3 seaEmerald = vec3(0.045, 0.44, 0.33);
-    vec3 aquaNeon = vec3(0.16, 0.94, 0.72);
-    vec3 mintMirror = vec3(0.78, 1.0, 0.93);
+    // Smoked deep emerald glass interior -> cyan-emerald rim -> mint highlight crest
+    vec3 obsidianGlass = vec3(0.003, 0.022, 0.017);
+    vec3 seaEmerald = vec3(0.025, 0.34, 0.25);
+    vec3 aquaRim = vec3(0.09, 0.78, 0.58);
+    vec3 mintSpec = vec3(0.58, 0.96, 0.85);
 
-    vec3 col = deepObsidian;
-    col += seaEmerald * (fresnelRim * 0.78 + diff1 * 0.16 + diff2 * 0.22 + flute) * (0.4 + 0.6 * baseShadow);
-    col += aquaNeon * (fresnelRim * 0.98 + edgeRazor * 1.15 + broadSpec * 0.88 + rimSpec * 0.82 + underSpec * 0.42 + rippleWave) * (0.38 + 0.62 * tipGlow);
-    col += mintMirror * (edgeRazor * 0.85 + crispSpec * 1.65 + rimSpec * 0.68) * (0.45 + 0.55 * baseShadow);
+    vec3 col = obsidianGlass;
+    col += seaEmerald * (fresnelMid * 0.82 + diffRim + innerGroove * 0.12 * fineVeins) * (0.35 + 0.65 * tipFade);
+    col += aquaRim * (edgeRazor * 1.12 + fresnelMid * 0.42 + bellySpec * 0.68 + rimSpec * 0.62 + underSpec + rippleWave);
+    col += mintSpec * (glintSpec * 0.92 + edgeRazor * 0.32 + rimSpec * 0.25);
 
-    // Rim-first dim shadow emergence matching reference intro
+    // Filmic compression rolls off peaks gracefully so glass veins & overlapping outlines stay razor-sharp
+    col = col / (1.0 + col * 0.62);
+
     float rev = clamp(uReveal, 0.0, 1.0);
-    float dimMask = mix(0.24, 1.08, smoothstep(0.0, 1.0, rev));
-    float silhouetteBoost = mix(edgeRazor * 0.85 + fresnelRim * 0.45, 1.0, rev);
-    col *= dimMask * silhouetteBoost;
+    float revealGain = mix(0.22, 1.0, smoothstep(0.0, 1.0, rev));
+    float contourFirst = mix(edgeRazor * 1.15 + fresnelMid * 0.45, 1.0, rev);
+    col *= revealGain * contourFirst;
 
     gl_FragColor = vec4(col, 1.0);
   }
 `;
 
-// Sculpted double-wall crystal tube stem & molten glass calyx shader
+// Sculpted double-wall translucent glass stem & 16-flute calyx cup
 const STEM_FRAG = `
   uniform float uTime;
   uniform float uReveal;
@@ -117,41 +124,33 @@ const STEM_FRAG = `
     vec3 L2 = normalize(uRimLight);
 
     float ndotv = clamp(dot(N, V), 0.0, 1.0);
-    float fresnel = pow(1.0 - ndotv, 2.25);
-    float razor = pow(1.0 - ndotv, 4.6);
+    float fresnel = pow(1.0 - ndotv, 2.5);
+    float razor = pow(1.0 - ndotv, 5.0);
 
-    float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 40.0);
-    float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 28.0);
-    // Double-walled axial caustic highlight simulating solid glass rod total internal reflection
-    float coreCaustic = pow(max(ndotv, 0.0), 5.0) * 0.24 * (0.75 + 0.25 * sin(vUv.y * 8.0 - uTime * 1.1));
+    float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 48.0);
+    float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 34.0);
+    float coreCaustic = pow(max(ndotv, 0.0), 5.5) * 0.20 * (0.8 + 0.2 * sin(vUv.y * 7.0 - uTime * 1.0));
 
-    vec3 deepObsidian = vec3(0.004, 0.036, 0.028);
-    vec3 seaEmerald = vec3(0.04, 0.42, 0.31);
-    vec3 aquaNeon = vec3(0.16, 0.94, 0.72);
-    vec3 mintMirror = vec3(0.78, 1.0, 0.93);
+    vec3 col = vec3(0.003, 0.020, 0.015);
+    col += vec3(0.025, 0.34, 0.25) * (fresnel * 0.85 + coreCaustic);
+    col += vec3(0.09, 0.78, 0.58) * (razor * 1.05 + spec2 * 0.68);
+    col += vec3(0.58, 0.96, 0.85) * (spec1 * 0.88 + razor * 0.28);
 
-    vec3 col = deepObsidian;
-    col += seaEmerald * (fresnel * 0.85 + coreCaustic);
-    col += aquaNeon * (fresnel * 0.92 + razor * 1.1 + spec2 * 0.85);
-    col += mintMirror * (spec1 * 1.35 + razor * 0.72);
+    col = col / (1.0 + col * 0.55);
+    col *= mix(0.20, 1.0, clamp(uReveal, 0.0, 1.0));
 
-    float rev = clamp(uReveal, 0.0, 1.0);
-    col *= mix(0.22, 1.04, rev);
-
-    // Softly blend extreme bottom tip of stem into #000000
-    float botFade = smoothstep(-5.25, -4.45, vWorldPos.y);
+    float botFade = smoothstep(-5.25, -4.35, vWorldPos.y);
     gl_FragColor = vec4(col * botFade, 1.0);
   }
 `;
 
-// Glass-and-chrome microbead shader for Fibonacci crater seed disk
+// Crisp Fibonacci spiral microbead glass-and-chrome shader
 const BEAD_FRAG = `
   uniform float uReveal;
   uniform vec3 uKeyLight;
   uniform vec3 uRimLight;
   varying vec3 vNormal;
   varying vec3 vViewPos;
-  varying vec3 vWorldPos;
 
   void main() {
     vec3 N = normalize(vNormal);
@@ -160,29 +159,30 @@ const BEAD_FRAG = `
     vec3 L2 = normalize(uRimLight);
 
     float ndotv = clamp(dot(N, V), 0.0, 1.0);
-    float fresnel = pow(1.0 - ndotv, 1.85);
+    float fresnel = pow(1.0 - ndotv, 2.0);
     float diff = max(dot(N, L1), 0.0);
-    float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 46.0);
-    float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 26.0);
+    float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 42.0);
+    float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 28.0);
 
-    // Subtle dark cavity occlusion between tightly packed spiral beads
-    vec3 col = vec3(0.006, 0.045, 0.035);
-    col += vec3(0.05, 0.52, 0.39) * (diff * 0.65 + fresnel * 0.85);
-    col += vec3(0.20, 0.95, 0.74) * (fresnel * 0.95 + spec2 * 0.9);
-    col += vec3(0.84, 1.0, 0.94) * (spec1 * 1.45);
+    // Dark obsidian shadow base on each bead + sharp bright cyan-emerald rim crescent
+    vec3 col = vec3(0.004, 0.028, 0.022);
+    col += vec3(0.03, 0.42, 0.31) * (diff * 0.55 + fresnel * 0.88);
+    col += vec3(0.14, 0.86, 0.64) * (fresnel * 0.85 + spec2 * 0.72);
+    col += vec3(0.68, 0.98, 0.88) * (spec1 * 0.98);
 
-    col *= mix(0.24, 1.02, clamp(uReveal, 0.0, 1.0));
+    col = col / (1.0 + col * 0.48);
+    col *= mix(0.24, 1.0, clamp(uReveal, 0.0, 1.0));
     gl_FragColor = vec4(col, 1.0);
   }
 `;
 
 /**
- * Builds a closed volumetric 3D crystal-glass gerbera petal manifold with rolled rounded rims,
- * a deeply cupped glossy spoon channel, and a smooth domed tip (zero paper-thin planes).
+ * Sculpted closed-manifold gerbera petal with tapered lanceolate blade, rolled rounded glass walls,
+ * deepest concave spoon channel along center, and raised micro-vein striations.
  */
 function createCrystalPetalGeometry(length: number, maxWidth: number, thickness: number): THREE.BufferGeometry {
-  const segU = 26;
-  const segV = 30;
+  const segU = 28;
+  const segV = 34;
   const cols = segU + 1;
   const rows = segV + 1;
 
@@ -191,21 +191,20 @@ function createCrystalPetalGeometry(length: number, maxWidth: number, thickness:
   const indices: number[] = [];
 
   for (let iy = 0; iy < rows; iy++) {
-    const v = iy / segV; // 0 = base at calyx, 1 = rounded tip
+    const v = iy / segV;
 
-    // Sleek gerbera blade outline: narrow stem root -> swelling glassy belly -> soft hemispherical tip
-    const baseNeck = Math.pow(Math.sin(Math.min(v / 0.68, 1.0) * Math.PI * 0.5), 0.72);
-    const tipCap = v > 0.74 ? Math.sqrt(Math.max(0.0004, 1.0 - Math.pow((v - 0.74) / 0.26, 2.0))) : 1.0;
-    const widthProfile = Math.max(0.018, (0.24 + 0.76 * baseNeck) * tipCap);
+    // Sleek tapered gerbera shape: slender glass base -> smooth widest belly at v~0.58 -> refined rounded-lanceolate tip
+    const baseTaper = Math.pow(Math.sin(Math.min(v / 0.58, 1.0) * Math.PI * 0.5), 0.68);
+    const tipTaper = v > 0.58 ? Math.pow(Math.cos(((v - 0.58) / 0.42) * Math.PI * 0.5), 0.62) : 1.0;
+    const widthProfile = Math.max(0.012, (0.20 + 0.80 * baseTaper) * Math.max(0.015, tipTaper));
     const halfW = maxWidth * 0.5 * widthProfile;
 
-    // Thicker base glass melting gracefully toward the tip
-    const tProfile = Math.sin(Math.pow(v, 0.6) * Math.PI) * 0.75 + 0.25 * (1.0 - v);
-    const halfT = Math.max(0.008, thickness * 0.5 * Math.max(0.18, tProfile) * tipCap);
+    // Thick blown-glass margin walls tapering gracefully at the tip
+    const tCurve = Math.sin(Math.pow(v, 0.58) * Math.PI) * 0.65 + 0.35 * (1.0 - v);
+    const halfT = Math.max(0.007, thickness * 0.5 * Math.max(0.14, tCurve) * Math.max(0.2, tipTaper));
 
-    // Graceful outward upward-cupped sweep (curved gently upward toward bloom bowl)
     const archY = v * length;
-    const scoopZ = -Math.sin(v * Math.PI) * (length * 0.10) + Math.pow(v, 2.15) * (length * 0.14);
+    const scoopZ = -Math.sin(v * Math.PI) * (length * 0.11) + Math.pow(v, 2.2) * (length * 0.13);
 
     for (let ix = 0; ix < cols; ix++) {
       const uFrac = ix / segU;
@@ -214,11 +213,12 @@ function createCrystalPetalGeometry(length: number, maxWidth: number, thickness:
       const sinP = Math.sin(phi);
 
       const x = cosP * halfW;
-      // Cup cross-section upward (-Z in local petal space tilts upward around +X hinge)
-      const crossCup = -Math.pow(cosP, 2.0) * (maxWidth * 0.20) * widthProfile * Math.sin(v * Math.PI);
-      // Slight central glass rib depression along top center groove
-      const midChannel = sinP < 0 ? 0.012 * Math.exp(-cosP * cosP * 5.0) * Math.sin(v * Math.PI) : 0.0;
-      const z = scoopZ + crossCup + midChannel - sinP * halfT;
+      // Deeper U/spoon concave channel curling outer rim margins cleanly upward
+      const crossCup = -Math.pow(cosP, 2.0) * (maxWidth * 0.25) * widthProfile * Math.sin(v * Math.PI);
+      // Fine raised glass flutes inside the concave surface
+      const veinFlutes =
+        (sinP > 0 ? -1 : 1) * 0.005 * Math.cos(cosP * Math.PI * 3.0) * widthProfile * Math.sin(v * Math.PI);
+      const z = scoopZ + crossCup + veinFlutes - sinP * halfT;
 
       positions.push(x, archY, z);
       uvs.push(uFrac, v);
@@ -244,11 +244,11 @@ function createCrystalPetalGeometry(length: number, maxWidth: number, thickness:
 }
 
 /**
- * Builds a molten, 12-flute sculpted blown-glass calyx receptacle cup bridging stem to seed bowl.
+ * 16-flute sculpted molten glass calyx funnel smoothly connecting bare stem neck to seed bowl.
  */
 function createSculptedGlassCalyxGeometry(): THREE.BufferGeometry {
-  const segU = 56;
-  const segV = 22;
+  const segU = 64;
+  const segV = 24;
   const cols = segU + 1;
   const rows = segV + 1;
 
@@ -258,15 +258,14 @@ function createSculptedGlassCalyxGeometry(): THREE.BufferGeometry {
 
   for (let iy = 0; iy < rows; iy++) {
     const v = iy / segV;
-    const y = -0.62 + v * 0.66;
-    // Narrow neck matching hollow stem -> flared ruffled receptacle under seed bowl
-    const baseR = 0.112 + Math.pow(v, 1.85) * 0.78;
-    const fluteAmp = Math.sin(v * Math.PI) * 0.068 * Math.pow(v, 0.7);
+    const y = -0.58 + v * 0.62;
+    const baseR = 0.088 + Math.pow(v, 1.95) * 0.72;
+    const fluteAmp = Math.sin(v * Math.PI) * 0.058 * Math.pow(v, 0.75);
 
     for (let ix = 0; ix < cols; ix++) {
       const uFrac = ix / segU;
       const theta = uFrac * Math.PI * 2;
-      const flute = Math.sin(theta * 12.0 + v * 1.4) * fluteAmp;
+      const flute = Math.sin(theta * 16.0 + v * 1.2) * fluteAmp;
       const r = baseR + flute;
 
       positions.push(Math.cos(theta) * r, y, -Math.sin(theta) * r);
@@ -293,8 +292,9 @@ function createSculptedGlassCalyxGeometry(): THREE.BufferGeometry {
 }
 
 /**
- * True real-time interactive 3D Crystal-Glass Gerbera Daisy built with volumetric spoon petals,
- * a cratered Fibonacci microbead seed disk, molten fluted calyx, bare dual-wall S-stem, and UnrealBloom.
+ * True interactive 3D Crystal-Glass Gerbera Daisy positioned cleanly below header typography:
+ * volumetric sculpted petals, 900-bead cratered Fibonacci seed center (using instanceMatrix),
+ * 16-flute molten calyx, bare dual-wall glass S-stem, and restrained UnrealBloom.
  */
 export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowerCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -310,7 +310,7 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       0.1,
       60
     );
-    camera.position.set(0, 0.12, 9.6);
+    camera.position.set(0, 0.14, 10.2);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -324,18 +324,17 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
     renderer.toneMapping = THREE.NoToneMapping;
     container.appendChild(renderer.domElement);
 
-    // Post-processing UnrealBloom matching soft glowing emerald-aqua halos on crystal highlights
+    // Subtle controlled emerald highlight halo (zero white washout)
     const composer = new EffectComposer(renderer);
     composer.setPixelRatio(dpr);
     composer.setSize(container.clientWidth, container.clientHeight);
-    const renderPass = new RenderPass(scene, camera);
-    composer.addPass(renderPass);
+    composer.addPass(new RenderPass(scene, camera));
 
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(container.clientWidth, container.clientHeight),
-      0.56, // clean glowing emerald aura strength
-      0.54, // smooth radial spread
-      0.52  // strictly keeps deep obsidian glass & black background clean
+      0.24, // restrained crisp halo around glass rims
+      0.42,
+      0.66
     );
     composer.addPass(bloomPass);
 
@@ -344,8 +343,8 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       uProgress: { value: 0 },
       uReveal: { value: revealRef ? 0.16 : 1.0 },
       uRipple: { value: 0 },
-      uKeyLight: { value: new THREE.Vector3(2.8, 5.2, 4.4) },
-      uRimLight: { value: new THREE.Vector3(-4.6, 3.8, -1.8) },
+      uKeyLight: { value: new THREE.Vector3(2.4, 5.2, 4.4) },
+      uRimLight: { value: new THREE.Vector3(-4.4, 3.6, -2.0) },
     };
 
     const petalMat = new THREE.ShaderMaterial({
@@ -377,47 +376,46 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       uniforms: sharedUniforms,
     });
 
-    const obsidianCoreMat = new THREE.MeshBasicMaterial({ color: 0x010907 });
+    const obsidianCoreMat = new THREE.MeshBasicMaterial({ color: 0x010705 });
 
     const flowerRoot = new THREE.Group();
-    flowerRoot.position.set(0.08, -0.36, 0);
+    flowerRoot.position.set(-0.22, -0.92, 0);
     scene.add(flowerRoot);
 
-    // 1. Bare Slender Curved Dual-Wall Crystal Stem (NO leaves, NO arrows)
+    // 1. Sleek Slender Bare Dual-Wall Crystal Stem exiting smoothly downward
     const stemCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.74, -5.2, -0.25),
-      new THREE.Vector3(-0.56, -3.1, -0.10),
-      new THREE.Vector3(-0.24, -1.25, 0.04),
-      new THREE.Vector3(0.0, 0.42, 0.0),
+      new THREE.Vector3(-0.68, -4.4, -0.20),
+      new THREE.Vector3(-0.52, -2.6, -0.10),
+      new THREE.Vector3(-0.22, -1.0, 0.03),
+      new THREE.Vector3(0.0, 0.24, 0.0),
     ]);
-    const stemOuterGeo = new THREE.TubeGeometry(stemCurve, 64, 0.105, 24, false);
-    const stemInnerGeo = new THREE.TubeGeometry(stemCurve, 56, 0.042, 16, false);
+    const stemOuterGeo = new THREE.TubeGeometry(stemCurve, 64, 0.084, 24, false);
+    const stemInnerGeo = new THREE.TubeGeometry(stemCurve, 56, 0.032, 16, false);
     flowerRoot.add(new THREE.Mesh(stemOuterGeo, stemMat));
     flowerRoot.add(new THREE.Mesh(stemInnerGeo, innerFilamentMat));
 
-    // Blossom Head Group (tilts in 3/4 upward view matching video + responds interactively to scroll & drag/pointer)
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 0.50, 0);
+    headGroup.position.set(0, 0.26, 0);
     flowerRoot.add(headGroup);
 
-    // 2. Molten Fluted Glass Calyx Bowl
+    // 2. Sculpted 16-Flute Molten Glass Calyx Neck
     const calyxGeo = createSculptedGlassCalyxGeometry();
     headGroup.add(new THREE.Mesh(calyxGeo, stemMat));
 
-    // 3. Dark Obsidian Cushion Dome + 760 Cratered Fibonacci Spiral Seed Microbeads
+    // 3. Dark Obsidian Dome Cushion + 900 Cratered Fibonacci Spiral Microbeads (true instancing!)
     const craterPts: THREE.Vector2[] = [];
-    for (let i = 0; i <= 20; i++) {
-      const t = i / 20;
-      const r = t * 0.87;
-      // Vortex crater dip in middle, plump donut crown around r~0.52, rounding down at outer edge
-      const y = -0.08 + 0.24 * Math.sin(Math.pow(t, 0.88) * Math.PI) * 0.92 + (1 - t) * 0.01;
-      craterPts.push(new THREE.Vector2(r, y - 0.032));
+    for (let i = 0; i <= 22; i++) {
+      const t = i / 22;
+      const r = t * 0.78;
+      // Distinct vortex dip in center rising to a plump rounded torus shoulder at r ~ 0.56
+      const y = -0.07 + 0.20 * Math.sin(Math.pow(t, 0.90) * Math.PI);
+      craterPts.push(new THREE.Vector2(r, y - 0.024));
     }
     const coreGeo = new THREE.LatheGeometry(craterPts, 48);
     headGroup.add(new THREE.Mesh(coreGeo, obsidianCoreMat));
 
-    const SEED_COUNT = 760;
-    const beadGeo = new THREE.SphereGeometry(0.034, 10, 8);
+    const SEED_COUNT = 900;
+    const beadGeo = new THREE.SphereGeometry(0.031, 10, 8);
     const seedInstanced = new THREE.InstancedMesh(beadGeo, beadMat, SEED_COUNT);
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     const dummy = new THREE.Object3D();
@@ -425,21 +423,21 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
     for (let i = 0; i < SEED_COUNT; i++) {
       const t = i / SEED_COUNT;
       const rNorm = Math.sqrt(t);
-      const r = rNorm * 0.87;
+      const r = rNorm * 0.78;
       const angle = i * goldenAngle;
 
-      const domeY = -0.065 + 0.24 * Math.sin(Math.pow(rNorm, 0.88) * Math.PI) * 0.92;
+      const domeY = -0.055 + 0.20 * Math.sin(Math.pow(rNorm, 0.90) * Math.PI);
       dummy.position.set(Math.cos(angle) * r, domeY, Math.sin(angle) * r);
-      const s = 0.36 + Math.pow(rNorm, 0.65) * 0.72;
-      dummy.scale.set(s, s * 0.92, s);
-      dummy.rotation.set(r * 0.35, angle, 0);
+      const s = 0.34 + Math.pow(rNorm, 0.65) * 0.72;
+      dummy.scale.set(s, s * 0.9, s);
+      dummy.rotation.set(r * 0.32, angle, 0);
       dummy.updateMatrix();
       seedInstanced.setMatrixAt(i, dummy.matrix);
     }
     seedInstanced.instanceMatrix.needsUpdate = true;
     headGroup.add(seedInstanced);
 
-    // 4. Concave Cupped Crystal Petal Rings (3 primary rings + lower short cupped glass sepals = 74 petals)
+    // 4. Compact Sleek Crystal Petal Rings framing the center seamlessly (zero hollow center gap)
     interface PetalNode {
       pivot: THREE.Group;
       ringIndex: number;
@@ -449,14 +447,14 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
     }
     const petals: PetalNode[] = [];
     const ringConfigs = [
-      // Outer stately volumetric crystal petals (clean individual silhouette spacing)
-      { count: 20, length: 2.04, width: 0.37, thick: 0.088, radius: 0.78, y: 0.02, closed: 0.42, open: 1.04 },
-      // Mid overlapping crystal petals catching studio rim glints
-      { count: 16, length: 1.66, width: 0.32, thick: 0.078, radius: 0.73, y: 0.06, closed: 0.30, open: 0.84 },
-      // Inner shorter glass crown petals framing the Fibonacci crater cleanly
-      { count: 12, length: 1.18, width: 0.25, thick: 0.064, radius: 0.67, y: 0.09, closed: 0.22, open: 0.62 },
-      // Short sculptural glass calyx curls hugging underneath the outer bowl
-      { count: 12, length: 0.62, width: 0.24, thick: 0.074, radius: 0.65, y: -0.05, closed: 0.68, open: 1.18 },
+      // Outer crisp tapered gerbera petals
+      { count: 22, length: 1.62, width: 0.32, thick: 0.072, radius: 0.69, y: 0.00, closed: 0.44, open: 1.06 },
+      // Mid overlapping glass blades
+      { count: 18, length: 1.32, width: 0.27, thick: 0.064, radius: 0.65, y: 0.03, closed: 0.32, open: 0.86 },
+      // Inner short crown petals hugging tightly around Fibonacci bead collar (zero gap!)
+      { count: 16, length: 0.92, width: 0.22, thick: 0.055, radius: 0.60, y: 0.05, closed: 0.24, open: 0.64 },
+      // Lower sculpted glass calyx bracts curled softly beneath outer ring
+      { count: 14, length: 0.48, width: 0.20, thick: 0.062, radius: 0.58, y: -0.06, closed: 0.72, open: 1.22 },
     ];
 
     const petalGeos: THREE.BufferGeometry[] = [];
@@ -474,8 +472,7 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
         pivot.position.set(0, cfg.y, cfg.radius);
 
         const mesh = new THREE.Mesh(pGeo, petalMat);
-        // Subtle natural variation across petals
-        mesh.rotation.z = ((i % 5) - 2) * 0.018;
+        mesh.rotation.z = ((i % 5) - 2) * 0.016;
         pivot.add(mesh);
 
         holder.add(pivot);
@@ -491,7 +488,6 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       }
     });
 
-    // Interactive pointer hover + click caustic ripple pulse
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     let rippleClock = 0;
     const onPointerMove = (e: PointerEvent) => {
@@ -499,19 +495,21 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
     };
     const onPointerDown = () => {
-      rippleClock = 1.25;
+      rippleClock = 1.2;
     };
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
 
+    let isMobile = false;
     const updateViewport = (w: number, h: number) => {
       const safeW = Math.max(1, w);
       const safeH = Math.max(1, h);
+      isMobile = safeW < 768;
       camera.aspect = safeW / safeH;
-      if (safeW < 768) {
-        camera.position.set(0, -0.22, 13.8);
+      if (isMobile) {
+        camera.position.set(0, -0.15, 13.6);
       } else {
-        camera.position.set(0, 0.12, 9.6);
+        camera.position.set(0, 0.14, 10.2);
       }
       camera.updateProjectionMatrix();
       renderer.setSize(safeW, safeH);
@@ -550,42 +548,45 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       }
 
       const p = smoothedProgress;
-      const bloom = Math.min(1.0, 0.36 + (1.0 - Math.pow(1.0 - Math.min(p * 1.15, 1.0), 1.9)) * 0.64);
+      const bloom = Math.min(1.0, 0.34 + (1.0 - Math.pow(1.0 - Math.min(p * 1.15, 1.0), 1.9)) * 0.66);
 
       sharedUniforms.uTime.value = t;
       sharedUniforms.uProgress.value = p;
       sharedUniforms.uReveal.value = smoothedReveal;
-      sharedUniforms.uRipple.value = rippleClock > 0 ? 1.25 - rippleClock : 0;
+      sharedUniforms.uRipple.value = rippleClock > 0 ? 1.2 - rippleClock : 0;
 
-      // Dynamic key & rim studio light sweep reacting to both scroll and live mouse movement
       sharedUniforms.uKeyLight.value.set(
-        2.6 + Math.sin(p * Math.PI * 1.6) * 2.8 + pointer.x * 2.6,
-        5.0 - pointer.y * 1.8,
-        4.4 + Math.cos(p * Math.PI) * 1.4
+        2.4 + Math.sin(p * Math.PI * 1.5) * 2.4 + pointer.x * 2.4,
+        5.0 - pointer.y * 1.6,
+        4.2 + Math.cos(p * Math.PI) * 1.2
       );
       sharedUniforms.uRimLight.value.set(
-        -4.4 - pointer.x * 1.8,
-        3.6 + pointer.y * 1.2,
-        -1.8
+        -4.2 - pointer.x * 1.6,
+        3.5 + pointer.y * 1.1,
+        -2.0
       );
 
-      // Articulate concentric glass petal rings open in genuine 3D space
       for (let i = 0; i < petals.length; i++) {
         const pt = petals[i];
         const ringDelay = pt.ringIndex * 0.075;
         const localBloom = Math.max(0, Math.min(1, (bloom - ringDelay) / (1 - ringDelay)));
-        const breathe = Math.sin(t * 0.7 + pt.baseAngle * 2.0) * 0.014;
+        const breathe = Math.sin(t * 0.7 + pt.baseAngle * 2.0) * 0.012;
         pt.pivot.rotation.x =
           pt.closedPitch + (pt.openPitch - pt.closedPitch) * localBloom + breathe;
       }
 
-      // Iconic 3/4 upward sculptural tilt matching the video pose + fluid scroll & pointer orbit
-      headGroup.rotation.x = 0.72 - bloom * 0.14 + pointer.y * 0.11;
-      headGroup.rotation.y = 0.16 + p * 0.72 + Math.sin(t * 0.25) * 0.04 + pointer.x * 0.18;
-      headGroup.rotation.z = -0.19 + bloom * 0.07 - pointer.x * 0.04;
+      // Iconic 3/4 upward tilt positioned cleanly below header typography & centered between panels
+      headGroup.rotation.x = 0.72 - bloom * 0.14 + pointer.y * 0.10;
+      headGroup.rotation.y = 0.16 + p * 0.68 + Math.sin(t * 0.25) * 0.04 + pointer.x * 0.16;
+      headGroup.rotation.z = -0.18 + bloom * 0.06 - pointer.x * 0.04;
 
-      flowerRoot.position.y = -0.56 + bloom * 0.22;
-      flowerRoot.scale.setScalar(0.92 + bloom * 0.10);
+      if (isMobile) {
+        flowerRoot.position.set(0, -0.35 + bloom * 0.15, 0);
+        flowerRoot.scale.setScalar(0.84 + bloom * 0.08);
+      } else {
+        flowerRoot.position.set(-0.22, -0.96 + bloom * 0.14, 0);
+        flowerRoot.scale.setScalar(0.76 + bloom * 0.08);
+      }
 
       composer.render();
       rafId = requestAnimationFrame(animate);
