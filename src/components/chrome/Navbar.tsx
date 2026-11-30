@@ -1,30 +1,36 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { Menu, X, ArrowUpRight, Sparkles, Sun, Moon } from "lucide-react";
 
 const NAV_LINKS = [
-  { num: "01", label: "Home", href: "#hero" },
-  { num: "02", label: "Sustainability", href: "#sustainability" },
-  { num: "03", label: "Who We Are", href: "#who-we-are" },
-  { num: "04", label: "Services", href: "#services" },
-  { num: "05", label: "The ARKAF Edge", href: "#phenomenon" },
-  { num: "06", label: "Our Approach", href: "#approach" },
-  { num: "07", label: "Impact & Numbers", href: "#impact" },
-  { num: "08", label: "Featured Work", href: "#work" },
-  { num: "09", label: "Edge Notes", href: "#insights" },
-  { num: "10", label: "Start a Project", href: "#contact" },
+  { num: "01", label: "Home", href: "/" },
+  { num: "02", label: "Sustainability", href: "/discover#sustainability" },
+  { num: "03", label: "Who We Are", href: "/discover#who-we-are" },
+  { num: "04", label: "Services", href: "/services" },
+  { num: "05", label: "The ARKAF Edge", href: "/discover#phenomenon" },
+  { num: "06", label: "Our Approach", href: "/services#approach" },
+  { num: "07", label: "Impact & Numbers", href: "/discover#impact" },
+  { num: "08", label: "Featured Work", href: "/work" },
+  { num: "09", label: "Edge Notes", href: "/insights" },
+  { num: "10", label: "Start a Project", href: "/contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
   const barRef = useRef<HTMLDivElement | null>(null);
   const [isLight, setIsLight] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [themeMode, setThemeMode] = useState<"dark" | "light">("dark");
 
-  // Close menu on Escape key
+  // Close drawer on route change or Escape key
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
@@ -34,29 +40,46 @@ export default function Navbar() {
   }, []);
 
   const toggleTheme = () => {
-    const next = themeMode === "dark" ? "light" : "dark";
-    setThemeMode(next);
-    if (next === "light") {
-      // Smoothly navigate to light section
+    if (!isLight) {
       const phen = document.querySelector("#phenomenon") as HTMLElement | null;
       if (phen) {
         (window as unknown as { __lenis?: { scrollTo: (target: HTMLElement, opts?: object) => void } }).__lenis?.scrollTo(phen, { duration: 1.2 });
+      } else {
+        router.push("/discover#phenomenon");
       }
     } else {
-      // Smoothly navigate to dark hero
-      const hero = document.querySelector("#hero") as HTMLElement | null;
-      if (hero) {
-        (window as unknown as { __lenis?: { scrollTo: (target: HTMLElement, opts?: object) => void } }).__lenis?.scrollTo(hero, { duration: 1.2 });
+      const topEl =
+        (document.querySelector("#sustainability") as HTMLElement | null) ||
+        (document.querySelector("#hero") as HTMLElement | null);
+      if (topEl) {
+        (window as unknown as { __lenis?: { scrollTo: (target: HTMLElement, opts?: object) => void } }).__lenis?.scrollTo(topEl, { duration: 1.2 });
+      } else {
+        router.push("/");
       }
     }
   };
 
   useEffect(() => {
     let lastIsLight = false;
-    let lastScrolled = false;
     let frameCounter = 0;
 
-    // GPU-composited scaleX synced directly to GSAP ticker (same frame as Lenis, zero React re-renders)
+    // Immediately re-evaluate light/dark polarity on route transitions
+    const checkLightSections = () => {
+      const lightSections =
+        document.querySelectorAll<HTMLElement>('[data-theme="light"]');
+      let overLight = false;
+      lightSections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 64 && rect.bottom >= 32) {
+          overLight = true;
+        }
+      });
+      if (overLight !== lastIsLight) {
+        lastIsLight = overLight;
+        setIsLight(overLight);
+      }
+    };
+
     const tick = () => {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
@@ -67,40 +90,44 @@ export default function Navbar() {
         barRef.current.style.transform = `scaleX(${pct})`;
       }
 
-      const scrolled = window.scrollY > 20;
-      if (scrolled !== lastScrolled) {
-        lastScrolled = scrolled;
-        setIsScrolled(scrolled);
-      }
-
       frameCounter++;
       if (frameCounter % 4 === 0) {
-        const lightSections =
-          document.querySelectorAll<HTMLElement>('[data-theme="light"]');
-        let overLight = false;
-        lightSections.forEach((sec) => {
-          const rect = sec.getBoundingClientRect();
-          if (rect.top <= 64 && rect.bottom >= 32) {
-            overLight = true;
-          }
-        });
-        if (overLight !== lastIsLight) {
-          lastIsLight = overLight;
-          setIsLight(overLight);
-        }
+        checkLightSections();
       }
     };
 
+    checkLightSections();
     tick();
     gsap.ticker.add(tick);
     return () => {
       gsap.ticker.remove(tick);
     };
-  }, []);
+  }, [pathname]);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setMenuOpen(false);
+    const [targetPath, hash] = href.split("#");
+    const normTarget = targetPath || "/";
+    if (normTarget === pathname && hash) {
+      e.preventDefault();
+      const el = document.getElementById(hash);
+      if (el) {
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+        if (lenis) {
+          lenis.scrollTo(el, { duration: 1.2 });
+        } else {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
+  };
 
   return (
     <>
-      {/* Top 3px GPU-composited neon emerald scroll progress bar */}
+      {/* Top 3px GPU-composited emerald scroll progress bar */}
       <div className="fixed top-0 left-0 right-0 z-[70] h-[3px] pointer-events-none bg-transparent">
         <div
           ref={barRef}
@@ -113,21 +140,32 @@ export default function Navbar() {
         />
       </div>
 
-      {/* Liquid Glass Navbar with chromatic dispersion & caustic depth */}
+      {/* Adaptive Liquid Glass Navbar switching emblem variation between dark & light sections */}
       <header
         className={`fixed top-0 left-0 right-0 z-[60] px-4 sm:px-9 py-3 sm:py-3.5 flex items-center justify-between transition-all duration-300 ${
           isLight ? "liquid-glass-nav-light" : "liquid-glass-nav"
         }`}
       >
-        {/* Brand Mark: tight ARKAFEDGE. lockup + glowing #17f888 A box */}
-        <a
-          href="#hero"
+        {/* Brand Lockup using transparent upscaled ARKAF crest variation matched to nav background */}
+        <Link
+          href="/"
           className="inline-flex items-center gap-2.5 group focus:outline-none"
         >
-          <span className="w-8 h-8 rounded-[8px] bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-semibold text-[15px] flex items-center justify-center neon-logo-glow transition-transform duration-300 group-hover:scale-105">
-            A
+          <span
+            className={`relative w-9 h-9 rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105 ${
+              isLight
+                ? "bg-[#093524]/8 border border-[#093524]/15"
+                : "bg-white/[0.06] border border-[#6bbf94]/35"
+            }`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={isLight ? "/logos/arkaf-mark-green.png" : "/logos/arkaf-mark-white.png"}
+              alt="ARKAF Edge logo"
+              className="w-6 h-6 object-contain"
+            />
           </span>
-          <span className="font-semibold tracking-[-0.03em] text-[17px] leading-none">
+          <span className="font-semibold tracking-[-0.03em] text-[16px] sm:text-[17px] leading-none">
             <span
               className={`transition-colors duration-300 ${
                 isLight ? "text-[#091412]" : "text-white"
@@ -139,28 +177,38 @@ export default function Navbar() {
               EDGE.
             </span>
           </span>
-        </a>
+        </Link>
 
-        {/* Right Controls with Liquid Glass styling */}
+        {/* Right Controls */}
         <div className="flex items-center gap-2.5">
           <div className="hidden sm:inline-flex liquid-glass-btn-wrap">
-            <a
-              href="#contact"
-              className="liquid-glass-btn px-4 py-1.5 font-mono-label text-[9.5px] font-semibold text-[#8bd4ac] hover:text-[#b4e6cb]"
+            <Link
+              href="/contact"
+              className={`liquid-glass-btn px-4 py-1.5 font-mono-label text-[9.5px] font-semibold ${
+                isLight
+                  ? "text-[#083823] hover:text-[#042416]"
+                  : "text-[#8bd4ac] hover:text-[#b4e6cb]"
+              }`}
             >
               <span className="liquid-glass-btn-shine" />
-              <Sparkles className="w-3 h-3 text-[#14f884] shrink-0" />
+              <Sparkles
+                className={`w-3 h-3 shrink-0 ${
+                  isLight ? "text-[#096b3d]" : "text-[#14f884]"
+                }`}
+              />
               <span className="relative z-10">START A PROJECT</span>
-            </a>
+            </Link>
           </div>
 
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label="Toggle theme / light section"
-            className="w-8 h-8 rounded-full hidden sm:flex items-center justify-center liquid-glass-pill text-[#14f884] transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95"
+            aria-label="Toggle light/dark section"
+            className={`w-8 h-8 rounded-full hidden sm:flex items-center justify-center liquid-glass-pill transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
+              isLight ? "text-[#093524]" : "text-[#14f884]"
+            }`}
           >
-            {isLight || themeMode === "light" ? (
+            {isLight ? (
               <Moon className="w-3.5 h-3.5" />
             ) : (
               <Sun className="w-3.5 h-3.5" />
@@ -171,7 +219,9 @@ export default function Navbar() {
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="w-8 h-8 rounded-full flex items-center justify-center liquid-glass-pill text-white transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95"
+            className={`w-8 h-8 rounded-full flex items-center justify-center liquid-glass-pill transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
+              isLight ? "text-[#091412]" : "text-white"
+            }`}
           >
             {menuOpen ? (
               <X className="w-3.5 h-3.5 text-[#14f884]" />
@@ -190,23 +240,68 @@ export default function Navbar() {
             : "opacity-0 pointer-events-none"
         }`}
       >
+        <div className="max-w-5xl w-full mx-auto flex items-center justify-between mb-6 sm:mb-8 pb-4 border-b border-white/10">
+          <div className="flex items-center gap-3">
+            {/* White-circle seal badge pairs crisply against deep obsidian drawer backdrop */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logos/arkaf-seal-light.png"
+              alt="ARKAF Edge Pvt. Ltd. seal"
+              className="w-11 h-11 sm:w-12 sm:h-12 object-contain"
+            />
+            <div>
+              <span className="block font-mono-label text-[9.5px] text-[#6bbf94] tracking-[0.16em]">
+                NAVIGATION DIRECTORY
+              </span>
+              <span className="text-xs sm:text-sm text-white/75 font-light">
+                Explore ARKAF Edge across dedicated sections
+              </span>
+            </div>
+          </div>
+
+          <Link
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
+            className="sm:hidden inline-flex items-center gap-1.5 rounded-full bg-[#6bbf94] text-[#03120b] font-mono-label text-[9.5px] font-semibold px-3.5 py-1.5"
+          >
+            START A PROJECT
+          </Link>
+        </div>
+
         <nav className="max-w-5xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-2 sm:gap-y-4">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className="group flex items-baseline gap-4 py-2.5 sm:py-3 border-b border-white/10 hover:border-[#14f884] transition-colors"
-            >
-              <span className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884]">
-                {item.num}
-              </span>
-              <span className="text-xl sm:text-3xl font-medium tracking-[-0.03em] text-white group-hover:text-[#14f884] transition-colors">
-                {item.label}
-              </span>
-              <ArrowUpRight className="w-4 h-4 ml-auto text-white/30 group-hover:text-[#14f884] transition-colors" />
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const baseHref = item.href.split("#")[0] || "/";
+            const isActive =
+              baseHref === "/"
+                ? pathname === "/"
+                : pathname === baseHref && !item.href.includes("#");
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
+                className={`group flex items-baseline gap-4 py-2.5 sm:py-3 border-b transition-colors ${
+                  isActive
+                    ? "border-[#14f884]"
+                    : "border-white/10 hover:border-[#14f884]"
+                }`}
+              >
+                <span className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884]">
+                  {item.num}
+                </span>
+                <span
+                  className={`text-xl sm:text-3xl font-medium tracking-[-0.03em] transition-colors ${
+                    isActive
+                      ? "text-[#14f884]"
+                      : "text-white group-hover:text-[#14f884]"
+                  }`}
+                >
+                  {item.label}
+                </span>
+                <ArrowUpRight className="w-4 h-4 ml-auto text-white/30 group-hover:text-[#14f884] transition-colors" />
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-[#b8c7c2]">

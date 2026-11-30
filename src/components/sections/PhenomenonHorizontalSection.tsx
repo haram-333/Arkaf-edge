@@ -98,9 +98,16 @@ export default function PhenomenonHorizontalSection() {
         </span>
       </div>
 
-      {/* Top Header Row with Eyebrow and Slider Navigation Controls */}
-      <div className="relative z-10 px-4 sm:px-10 pt-16 sm:pt-20 pb-3 sm:pb-4 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 font-mono-label text-[10px] sm:text-[10.5px] font-semibold text-[#091412]/80">
+      {/* Top Header Row with Eyebrow + Dark Seal Badge and Slider Navigation Controls */}
+      <div className="relative z-10 px-4 sm:px-10 pt-20 sm:pt-22 pb-3 sm:pb-4 flex items-center justify-between">
+        <div className="inline-flex items-center gap-2.5 font-mono-label text-[10px] sm:text-[10.5px] font-semibold text-[#091412]/80">
+          {/* Dark-fill logo seal contrasts cleanly on light sage surface */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logos/arkaf-seal-dark.png"
+            alt="ARKAF Edge seal"
+            className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+          />
           <span className="w-2 h-2 rounded-full bg-[#14f884]" />
           <span>04. THE ARKAF EDGE — PHENOMENON</span>
         </div>

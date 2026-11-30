@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -154,24 +155,23 @@ export default function SustainabilitySection() {
         },
       });
 
-      // --- PHASE 1: STAGE SOFTLY FADES IN AT TOP 0 (0.00 -> 0.08) ---
+      // --- PHASE 1: STAGE SOFTLY FADES IN AT TOP 0 (0.00 -> 0.06) ---
       tl.fromTo(
         fixedStage,
         { opacity: 0 },
-        { opacity: 1, ease: "power2.out", duration: 0.08 },
+        { opacity: 1, ease: "power2.out", duration: 0.06 },
         0
       );
 
-      // --- PHASE 2: CINEMATIC ZOOM OUT & DIRECT BLUR CLEARING (0.04 -> 0.22) ---
+      // --- PHASE 2: CINEMATIC ZOOM OUT & DIRECT BLUR CLEARING (0.02 -> 0.16) ---
       tl.fromTo(
         bgImage,
         { scale: 1.35, filter: "blur(12px)" },
-        { scale: 1.0, filter: "blur(0px)", ease: "power2.out", duration: 0.18 },
-        0.04
+        { scale: 1.0, filter: "blur(0px)", ease: "power2.out", duration: 0.14 },
+        0.02
       );
 
-      // --- PHASE 3: RICH ATMOSPHERIC FOG ROLL-IN ANIMATION (0.10 -> 0.28) ---
-      // Rises up from floor (y: 75 -> 0), scales, diffuses from blur(12px) -> blur(0px)
+      // --- PHASE 3: RICH ATMOSPHERIC FOG ROLL-IN ANIMATION (0.06 -> 0.22) ---
       if (fogVideo) {
         tl.fromTo(
           fogVideo,
@@ -187,20 +187,20 @@ export default function SustainabilitySection() {
             scale: 1.0,
             filter: "blur(0px)",
             ease: "power2.out",
-            duration: 0.18,
+            duration: 0.16,
           },
-          0.10
+          0.06
         );
       }
 
-      // --- PHASE 4: FULL GSAP TEXT REVEAL & SENSOR NODES (0.14 -> 0.34) ---
-      // Finishes revealing cleanly around p = 0.33 so jumping to #sustainability reveals all copy!
+      // --- PHASE 4: FULL GSAP TEXT REVEAL & SENSOR NODES (0.10 -> 0.29) ---
+      // Finishes before p = 0.333 so opening /discover at top immediately shows complete hero terrarium
       if (eyebrow) {
         tl.fromTo(
           eyebrow,
           { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, ease: "power3.out", duration: 0.07 },
-          0.14
+          { opacity: 1, y: 0, ease: "power3.out", duration: 0.06 },
+          0.10
         );
       }
 
@@ -213,9 +213,9 @@ export default function SustainabilitySection() {
             opacity: 1,
             stagger: 0.02,
             ease: "power3.out",
-            duration: 0.09,
+            duration: 0.08,
           },
-          0.17
+          0.12
         );
       }
 
@@ -223,8 +223,8 @@ export default function SustainabilitySection() {
         tl.fromTo(
           activePins,
           { scale: 0, opacity: 0 },
-          { scale: 1, opacity: 1, stagger: 0.02, ease: "back.out(2)", duration: 0.08 },
-          0.19
+          { scale: 1, opacity: 1, stagger: 0.02, ease: "back.out(2)", duration: 0.07 },
+          0.15
         );
       }
 
@@ -232,8 +232,8 @@ export default function SustainabilitySection() {
         tl.fromTo(
           subtext,
           { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, ease: "power2.out", duration: 0.07 },
-          0.22
+          { opacity: 1, y: 0, ease: "power2.out", duration: 0.06 },
+          0.18
         );
       }
 
@@ -241,8 +241,8 @@ export default function SustainabilitySection() {
         tl.fromTo(
           cta,
           { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, ease: "power2.out", duration: 0.07 },
-          0.25
+          { opacity: 1, y: 0, ease: "power2.out", duration: 0.06 },
+          0.21
         );
       }
 
@@ -250,15 +250,23 @@ export default function SustainabilitySection() {
         tl.fromTo(
           pills,
           { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, ease: "power2.out", duration: 0.07 },
-          0.27
+          { opacity: 1, y: 0, ease: "power2.out", duration: 0.06 },
+          0.23
         );
       }
 
-      // --- PHASE 5: CRISP EXPLORATION HOLD (0.34 -> 1.00) ---
-      // Holds statically until #who-we-are arrives at 0.67 to slide it up!
-      tl.to({}, { duration: 0.66 }, 0.34);
+      // --- PHASE 5: CRISP EXPLORATION HOLD (0.29 -> 1.00) ---
+      tl.to({}, { duration: 0.71 }, 0.29);
+
+      // When #sustainability opens at y = 0 (/discover), reveal immediately without black flash
+      if (container.getBoundingClientRect().top <= 10) {
+        fixedStage.style.visibility = "visible";
+        fixedStage.style.pointerEvents = "auto";
+        tl.progress(0.333);
+      }
     }, container);
+
+    ScrollTrigger.refresh();
 
     return () => {
       gsap.ticker.remove(updateSlide);
@@ -445,7 +453,7 @@ export default function SustainabilitySection() {
         ===================================================================== */}
         <div className="relative z-20 w-full max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-12 h-screen h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-4 sm:pb-7 pointer-events-none">
           {/* Top Row: Origin Story Pull-Quote (Left) + Core Headline & Mission (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-8 items-start">
             {/* Top-Left: Eyebrow + Earliest Ambition Origin Story */}
             <div ref={eyebrowRef} className="lg:col-span-5 pointer-events-auto">
               <span className="block font-mono-label text-[8.5px] sm:text-[10px] text-[#14f884] font-semibold uppercase tracking-[0.16em] leading-relaxed">
@@ -501,13 +509,13 @@ export default function SustainabilitySection() {
                 </a>
 
                 <div className="liquid-glass-btn-wrap">
-                  <a
-                    href="#work"
+                  <Link
+                    href="/work"
                     className="liquid-glass-btn px-4 sm:px-5 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10px] font-medium text-white hover:text-[#14f884]"
                   >
                     <span className="liquid-glass-btn-shine" />
                     <span className="relative z-10">CIRCULAR WORK ↗</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

@@ -644,14 +644,14 @@ export const SELECTED_ECOSYSTEM_CONTENT = {
   headlineWhite: "NOT EVERY COLLABORATION",
   headlineGreen: "LOOKS THE SAME.",
   items: [
-    { num: "01", line: "Sometimes we build.", href: "#services" },
-    { num: "02", line: "Sometimes we market.", href: "#services" },
-    { num: "03", line: "Sometimes we photograph.", href: "#services" },
-    { num: "04", line: "Sometimes we strategize.", href: "#approach" },
+    { num: "01", line: "Sometimes we build.", href: "/services" },
+    { num: "02", line: "Sometimes we market.", href: "/services" },
+    { num: "03", line: "Sometimes we photograph.", href: "/services" },
+    { num: "04", line: "Sometimes we strategize.", href: "/services#approach" },
     {
       num: "05",
       line: "Sometimes we simply help a good idea find its next edge.",
-      href: "#contact",
+      href: "/contact",
     },
   ],
 };

@@ -76,6 +76,11 @@ export default function ServicesFlowerSection() {
         0.55
       );
 
+      // When #services opens directly at top of /services, play the sequenced flower->text intro cleanly
+      if (wrapper.getBoundingClientRect().top <= 4) {
+        introTl.play(0);
+      }
+
       // Continuous flower bloom + rotation + 01..05 discipline progression as user scrolls through #services
       const st = ScrollTrigger.create({
         trigger: wrapper,

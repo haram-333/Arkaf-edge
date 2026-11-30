@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, X, CheckCircle2 } from "lucide-react";
 import { FEATURED_WORK, FEATURED_WORK_CONTENT } from "@/data/content";
 
 export default function FeaturedWorkSection() {
+  const router = useRouter();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [activeProject, setActiveProject] = useState<(typeof FEATURED_WORK)[number] | null>(
@@ -47,14 +49,16 @@ export default function FeaturedWorkSection() {
       } else {
         contactEl.scrollIntoView({ behavior: "smooth" });
       }
+      return;
     }
+    router.push("/contact");
   };
 
   return (
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-[#041d1a] text-white py-16 sm:py-28"
+      className="relative bg-[#041d1a] text-white pt-24 sm:pt-28 pb-16 sm:pb-24"
     >
       <div className="max-w-[1040px] mx-auto px-5 sm:px-10">
         {/* Exact Split Header from revised docx */}

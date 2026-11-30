@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SELECTED_ECOSYSTEM_CONTENT } from "@/data/content";
 
@@ -37,7 +38,7 @@ export default function SelectedEcosystemSection() {
                 : "sm:col-span-2 lg:col-span-3";
 
             return (
-              <a
+              <Link
                 key={item.num}
                 href={item.href}
                 className={`group relative rounded-[22px] overflow-hidden p-6 sm:p-8 min-h-[210px] sm:min-h-[235px] flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 ${spanClass} ${
@@ -95,7 +96,7 @@ export default function SelectedEcosystemSection() {
                 >
                   {item.line}
                 </p>
-              </a>
+              </Link>
             );
           })}
         </div>

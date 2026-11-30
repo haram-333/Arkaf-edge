@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +9,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.45,
@@ -26,10 +29,23 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Expose lenis instance globally for programmatic button scroll
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
-    // Enhanced smooth scroll handler for all hash anchors
+    // Handle hash targets cleanly when landing on a subpage like /services#approach
+    const hash = window.location.hash;
+    const settleTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      if (hash) {
+        const targetEl = document.querySelector(hash);
+        if (targetEl) {
+          lenis.scrollTo(targetEl as HTMLElement, { offset: 0, duration: 1.1 });
+        }
+      } else {
+        lenis.scrollTo(0, { immediate: true });
+      }
+    }, 90);
+
+    // Enhanced smooth scroll handler for in-page hash anchors
     const onAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest("a[href^='#']");
       if (!target) return;
@@ -39,7 +55,6 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       const el = document.querySelector(href);
       if (el) {
         e.preventDefault();
-        // Refresh ScrollTrigger to ensure accurate pin offsets
         ScrollTrigger.refresh();
         lenis.scrollTo(el as HTMLElement, {
           offset: 0,
@@ -51,12 +66,13 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     document.addEventListener("click", onAnchorClick);
 
     return () => {
+      window.clearTimeout(settleTimer);
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
       document.removeEventListener("click", onAnchorClick);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }
