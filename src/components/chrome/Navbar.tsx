@@ -127,19 +127,6 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top 3px GPU-composited emerald scroll progress bar */}
-      <div className="fixed top-0 left-0 right-0 z-[70] h-[3px] pointer-events-none bg-transparent">
-        <div
-          ref={barRef}
-          className="w-full h-full origin-left bg-[#14f884] will-change-transform"
-          style={{
-            transform: "scaleX(0)",
-            boxShadow:
-              "0 0 14px rgba(20, 248, 132, 0.85), 0 0 4px rgba(20, 248, 132, 1)",
-          }}
-        />
-      </div>
-
       {/* Adaptive Liquid Glass Navbar switching emblem variation between dark & light sections */}
       <header
         className={`fixed top-0 left-0 right-0 z-[60] px-4 sm:px-9 py-3 sm:py-3.5 flex items-center justify-between transition-all duration-300 ${
@@ -229,6 +216,18 @@ export default function Navbar() {
               <Menu className="w-3.5 h-3.5" />
             )}
           </button>
+        </div>
+
+        {/* Subtle bottom-edge scroll progress hairline (leaves top edge clear for RouteProgressBar) */}
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] opacity-65 overflow-hidden">
+          <div
+            ref={barRef}
+            className="w-full h-full origin-left bg-[#14f884] will-change-transform"
+            style={{
+              transform: "scaleX(0)",
+              boxShadow: "0 0 8px rgba(20, 248, 132, 0.65)",
+            }}
+          />
         </div>
       </header>
 
