@@ -304,7 +304,7 @@ export default function InsightsContactFooter() {
               noteExpanded ? "opacity-100 delay-300" : "opacity-0"
             }`}
           >
-            <span className="inline-block rounded-full bg-[#276b4b] text-white border border-[#48a377]/35 font-mono-label text-[10px] font-semibold px-3.5 py-1 mb-5">
+            <span className="inline-block rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10px] font-semibold px-3.5 py-1 mb-5">
               {activeNote.category}
             </span>
 
@@ -337,7 +337,7 @@ export default function InsightsContactFooter() {
               <button
                 type="button"
                 onClick={closeNoteOverlay}
-                className="rounded-full bg-[#276b4b] text-white border border-[#48a377]/35 font-mono-label text-[10.5px] font-semibold px-5 py-2.5 cursor-pointer hover:bg-[#317d59] transition-colors"
+                className="rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10.5px] font-semibold px-5 py-2.5 cursor-pointer hover:bg-[#7cd0a5] transition-colors"
               >
                 BACK TO PAGE
               </button>
@@ -400,7 +400,7 @@ export default function InsightsContactFooter() {
                 <button
                   type="button"
                   onClick={focusForm}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#276b4b] text-white border border-[#48a377]/35 font-mono-label text-[10px] font-semibold px-4 py-2 shadow-[0_4px_12px_rgba(39,107,75,0.22)] hover:bg-[#317d59] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10px] font-semibold px-4 py-2 shadow-[0_4px_12px_rgba(70,148,108,0.20)] hover:bg-[#7cd0a5] cursor-pointer transition-colors"
                 >
                   START A PROJECT
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -533,7 +533,7 @@ export default function InsightsContactFooter() {
                               onClick={() => setSelectedService(chip)}
                               className={`px-3.5 py-1.5 rounded-full font-mono-label text-[9px] sm:text-[9.5px] font-medium transition-all cursor-pointer ${
                                 active
-                                  ? "bg-[#276b4b] text-white border border-[#48a377]/40 font-semibold shadow-[0_4px_12px_rgba(39,107,75,0.22)]"
+                                  ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/40 font-semibold shadow-[0_4px_12px_rgba(70,148,108,0.20)]"
                                   : "liquid-glass-pill text-white/75 hover:text-[#14f884]"
                               }`}
                             >
@@ -562,7 +562,7 @@ export default function InsightsContactFooter() {
                     <div className="pt-1">
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#276b4b] hover:bg-[#317d59] text-white border border-[#48a377]/35 font-mono-label text-[11px] sm:text-xs font-semibold px-7 py-4 neon-box-glow hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#6bbf94] hover:bg-[#7cd0a5] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[11px] sm:text-xs font-semibold px-7 py-4 neon-box-glow hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
                       >
                         <span>SEND IT TO THE EDGE</span>
                         <ArrowRight className="w-4 h-4 stroke-[2.5]" />

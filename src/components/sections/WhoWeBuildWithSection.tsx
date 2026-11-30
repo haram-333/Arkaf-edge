@@ -70,7 +70,7 @@ export default function WhoWeBuildWithSection() {
           </p>
           <a
             href="#contact"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#276b4b] text-white border border-[#48a377]/35 font-mono-label text-[10.5px] font-semibold px-6 py-3.5 neon-box-glow hover:bg-[#317d59] hover:scale-[1.03] active:scale-[0.98] transition-all"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10.5px] font-semibold px-6 py-3.5 neon-box-glow hover:bg-[#7cd0a5] hover:scale-[1.03] active:scale-[0.98] transition-all"
           >
             <span>START A PROJECT</span>
             <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />

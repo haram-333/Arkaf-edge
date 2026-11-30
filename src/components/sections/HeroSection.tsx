@@ -121,7 +121,7 @@ export default function HeroSection() {
               {/* 1. What We Do */}
               <a
                 href="#services"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#276b4b] hover:bg-[#317d59] text-white border border-[#48a377]/35 font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4 neon-box-glow hover:scale-[1.03] active:scale-[0.99] transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6bbf94] hover:bg-[#7cd0a5] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4 neon-box-glow hover:scale-[1.03] active:scale-[0.99] transition-all"
               >
                 {HERO_CONTENT.primaryCta}
                 <ArrowRight className="w-3.5 h-3.5" />

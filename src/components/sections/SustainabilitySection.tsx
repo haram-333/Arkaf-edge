@@ -377,7 +377,7 @@ export default function SustainabilitySection() {
                     onMouseEnter={() => setActiveHotspot(spot.id)}
                     onMouseLeave={() => setActiveHotspot(null)}
                     aria-label={`Inspect ${spot.category}`}
-                    className="group relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#276b4b] hover:bg-[#317d59] text-white border border-[#48a377]/40 shadow-[0_4px_14px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-300 hover:scale-115 focus:outline-none cursor-pointer shrink-0"
+                    className="group relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#6bbf94] hover:bg-[#7cd0a5] text-[#03120b] border border-[#8cd8b1]/40 shadow-[0_4px_14px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-300 hover:scale-115 focus:outline-none cursor-pointer shrink-0"
                   >
                     <span className="absolute -inset-1 rounded-full bg-[#46946c]/30 animate-ping pointer-events-none" />
 
@@ -491,7 +491,7 @@ export default function SustainabilitySection() {
               <div ref={ctaRef} className="mt-3 sm:mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#who-we-are"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#276b4b] text-white border border-[#48a377]/35 px-4 sm:px-6 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10.5px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#317d59] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 px-4 sm:px-6 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10.5px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#7cd0a5] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>{SUSTAINABILITY_CONTENT.cta}</span>
                   <span className="text-[8.5px] opacity-75 font-semibold hidden sm:inline">

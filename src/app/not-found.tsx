@@ -22,7 +22,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#276b4b] hover:bg-[#317d59] text-white border border-[#48a377]/35 font-mono-label text-xs font-semibold px-7 py-3.5 neon-box-glow hover:scale-[1.03] transition-all relative z-10"
+        className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#6bbf94] hover:bg-[#7cd0a5] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-xs font-semibold px-7 py-3.5 neon-box-glow hover:scale-[1.03] transition-all relative z-10"
       >
         BACK TO ARKAF EDGE →
       </Link>

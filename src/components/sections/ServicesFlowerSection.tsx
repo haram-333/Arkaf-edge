@@ -188,7 +188,7 @@ export default function ServicesFlowerSection() {
                   onClick={() => scrollToDiscipline(idx)}
                   className={`shrink-0 px-3 py-1.5 rounded-full font-mono-label text-[9px] font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-[#276b4b] text-white border border-[#48a377]/40 shadow-[0_4px_12px_rgba(39,107,75,0.25)]"
+                      ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/40 shadow-[0_4px_12px_rgba(70,148,108,0.22)]"
                       : "liquid-glass-pill text-white/75"
                   }`}
                 >

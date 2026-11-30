@@ -86,7 +86,7 @@ export default function DiscoverWordsSection() {
                 }}
                 className={`px-4 py-2 rounded-full font-mono-label text-[10px] sm:text-[11px] font-semibold transition-all duration-300 cursor-pointer ${
                   active
-                    ? "bg-[#276b4b] text-white border border-[#48a377]/40 shadow-[0_4px_12px_rgba(39,107,75,0.28)] scale-105"
+                    ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/40 shadow-[0_4px_12px_rgba(70,148,108,0.22)] scale-105"
                     : "liquid-glass-pill text-white/65 hover:text-white"
                 }`}
               >
