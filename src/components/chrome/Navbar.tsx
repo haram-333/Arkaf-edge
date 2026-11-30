@@ -24,6 +24,7 @@ export default function Navbar() {
   const router = useRouter();
   const barRef = useRef<HTMLDivElement | null>(null);
   const [isLight, setIsLight] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Close drawer on route change or Escape key
@@ -61,6 +62,7 @@ export default function Navbar() {
 
   useEffect(() => {
     let lastIsLight = false;
+    let lastScrolled = false;
     let frameCounter = 0;
 
     // Immediately re-evaluate light/dark polarity on route transitions
@@ -88,6 +90,12 @@ export default function Navbar() {
 
       if (barRef.current) {
         barRef.current.style.transform = `scaleX(${pct})`;
+      }
+
+      const scrolledNow = window.scrollY > 12;
+      if (scrolledNow !== lastScrolled) {
+        lastScrolled = scrolledNow;
+        setIsScrolled(scrolledNow);
       }
 
       frameCounter++;
@@ -125,12 +133,18 @@ export default function Navbar() {
     }
   };
 
+  const lightSurface = isLight && !menuOpen;
+
   return (
     <>
-      {/* Adaptive Liquid Glass Navbar switching emblem variation between dark & light sections */}
+      {/* Adaptive Frosted Navbar switching cleanly between weightless top fade, dark frost, and light frost */}
       <header
         className={`fixed top-0 left-0 right-0 z-[60] px-4 sm:px-9 py-3 sm:py-3.5 flex items-center justify-between transition-all duration-300 ${
-          isLight ? "liquid-glass-nav-light" : "liquid-glass-nav"
+          lightSurface
+            ? "liquid-glass-nav-light"
+            : isScrolled || menuOpen
+              ? "liquid-glass-nav"
+              : "bg-gradient-to-b from-[#040a08]/75 via-[#040a08]/30 to-transparent border-b border-transparent"
         }`}
       >
         {/* Brand Lockup using transparent upscaled ARKAF crest variation matched to nav background */}
@@ -140,14 +154,14 @@ export default function Navbar() {
         >
           <span
             className={`relative w-9 h-9 rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105 ${
-              isLight
+              lightSurface
                 ? "bg-[#093524]/8 border border-[#093524]/15"
                 : "bg-white/[0.06] border border-[#6bbf94]/35"
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={isLight ? "/logos/arkaf-mark-green.png" : "/logos/arkaf-mark-white.png"}
+              src={lightSurface ? "/logos/arkaf-mark-green.png" : "/logos/arkaf-mark-white.png"}
               alt="ARKAF Edge logo"
               className="w-6 h-6 object-contain"
             />
@@ -155,12 +169,12 @@ export default function Navbar() {
           <span className="font-semibold tracking-[-0.03em] text-[16px] sm:text-[17px] leading-none">
             <span
               className={`transition-colors duration-300 ${
-                isLight ? "text-[#091412]" : "text-white"
+                lightSurface ? "text-[#091412]" : "text-white"
               }`}
             >
               ARKAF
             </span>
-            <span className={isLight ? "text-[#06a65a]" : "text-[#14f884]"}>
+            <span className={lightSurface ? "text-[#06a65a]" : "text-[#14f884]"}>
               EDGE.
             </span>
           </span>
@@ -168,31 +182,30 @@ export default function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-2.5">
-          <div className="hidden sm:inline-flex liquid-glass-btn-wrap">
-            <Link
-              href="/contact"
-              className={`liquid-glass-btn px-4 py-1.5 font-mono-label text-[9.5px] font-semibold ${
-                isLight
-                  ? "text-[#083823] hover:text-[#042416]"
-                  : "text-[#8bd4ac] hover:text-[#b4e6cb]"
+          <Link
+            href="/contact"
+            className={`hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono-label text-[9.5px] font-semibold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${
+              lightSurface
+                ? "bg-[#093524]/[0.08] hover:bg-[#093524]/[0.14] border border-[#093524]/20 text-[#083823] hover:text-[#042416]"
+                : "bg-white/[0.06] hover:bg-white/[0.11] border border-[#6bbf94]/35 hover:border-[#14f884]/60 text-[#c9f0db] hover:text-[#eafff4]"
+            }`}
+          >
+            <Sparkles
+              className={`w-3 h-3 shrink-0 ${
+                lightSurface ? "text-[#096b3d]" : "text-[#14f884]"
               }`}
-            >
-              <span className="liquid-glass-btn-shine" />
-              <Sparkles
-                className={`w-3 h-3 shrink-0 ${
-                  isLight ? "text-[#096b3d]" : "text-[#14f884]"
-                }`}
-              />
-              <span className="relative z-10">START A PROJECT</span>
-            </Link>
-          </div>
+            />
+            <span>START A PROJECT</span>
+          </Link>
 
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle light/dark section"
-            className={`w-8 h-8 rounded-full hidden sm:flex items-center justify-center liquid-glass-pill transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
-              isLight ? "text-[#093524]" : "text-[#14f884]"
+            className={`w-8 h-8 rounded-full hidden sm:flex items-center justify-center border transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
+              lightSurface
+                ? "bg-[#093524]/[0.07] hover:bg-[#093524]/[0.14] border-[#093524]/20 text-[#086e3f]"
+                : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 hover:border-[#14f884]/55 text-[#14f884]"
             }`}
           >
             {isLight ? (
@@ -206,8 +219,10 @@ export default function Navbar() {
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`w-8 h-8 rounded-full flex items-center justify-center liquid-glass-pill transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
-              isLight ? "text-[#091412]" : "text-white"
+            className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
+              lightSurface
+                ? "bg-[#093524]/[0.07] hover:bg-[#093524]/[0.14] border-[#093524]/20 text-[#091412]"
+                : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 hover:border-[#14f884]/55 text-white"
             }`}
           >
             {menuOpen ? (
