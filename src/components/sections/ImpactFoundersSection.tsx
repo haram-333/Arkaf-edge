@@ -282,7 +282,7 @@ export default function ImpactFoundersSection() {
                     className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-700 shadow-md ${
                       isHovered
                         ? "bg-[#051f10] text-[#7cc9a0] scale-105"
-                        : "bg-[#46946c] text-[#03120b] shadow-[0_4px_12px_rgba(45,130,88,0.2)]"
+                        : "bg-[#276b4b] text-white border border-[#48a377]/35 shadow-[0_4px_12px_rgba(39,107,75,0.25)]"
                     }`}
                   >
                     <ArrowRight
@@ -653,7 +653,7 @@ export default function ImpactFoundersSection() {
                   sizes="(max-width: 1024px) 100vw, 420px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#031612] via-[#031612]/30 to-transparent" />
-                <span className="absolute bottom-4 left-4 rounded-full bg-[#46946c] text-[#03120b] font-mono-label text-[9.5px] font-semibold px-3 py-1">
+                <span className="absolute bottom-4 left-4 rounded-full bg-[#276b4b] text-white border border-[#48a377]/35 font-mono-label text-[9.5px] font-semibold px-3 py-1">
                   {activeFounder.tag}
                 </span>
               </div>

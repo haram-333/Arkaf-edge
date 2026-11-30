@@ -124,7 +124,7 @@ export default function Navbar() {
           href="#hero"
           className="inline-flex items-center gap-2.5 group focus:outline-none"
         >
-          <span className="w-8 h-8 rounded-[8px] bg-[#46946c] text-[#03120b] font-semibold text-[15px] flex items-center justify-center neon-logo-glow transition-transform duration-300 group-hover:scale-105">
+          <span className="w-8 h-8 rounded-[8px] bg-[#276b4b] text-white border border-[#48a377]/35 font-semibold text-[15px] flex items-center justify-center neon-logo-glow transition-transform duration-300 group-hover:scale-105">
             A
           </span>
           <span className="font-semibold tracking-[-0.03em] text-[17px] leading-none">

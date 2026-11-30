@@ -20,7 +20,7 @@ export default function WhoWeAreSection() {
       />
 
       <div className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center justify-center">
-        <span className="inline-block rounded-[5px] bg-[#46946c] text-[#03120b] font-mono-label text-[9px] sm:text-[10px] font-semibold px-3 py-1 mb-2.5 sm:mb-3 shadow-[0_0_16px_rgba(70,148,108,0.22)]">
+        <span className="inline-block rounded-[5px] bg-[#276b4b] text-white border border-[#48a377]/35 font-mono-label text-[9px] sm:text-[10px] font-semibold px-3 py-1 mb-2.5 sm:mb-3 shadow-[0_4px_14px_rgba(39,107,75,0.22)]">
           {BRAND_STATEMENT.badge}
         </span>
 
@@ -49,7 +49,7 @@ export default function WhoWeAreSection() {
         <div className="mt-6 sm:mt-8 flex items-center gap-3">
           <a
             href="#impact"
-            className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#56a87d]/35 bg-[#46946c] px-6 sm:px-8 py-3.5 sm:py-4 font-mono-label text-[10.5px] sm:text-[11.5px] font-semibold text-[#03120b] shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#56a87d] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#48a377]/35 bg-[#276b4b] px-6 sm:px-8 py-3.5 sm:py-4 font-mono-label text-[10.5px] sm:text-[11.5px] font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#317d59] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
           >
             <span>OUR COMMITMENT TO IMPACT</span>
             <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />

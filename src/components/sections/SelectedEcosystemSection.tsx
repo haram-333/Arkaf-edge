@@ -75,7 +75,7 @@ export default function SelectedEcosystemSection() {
                     className={`w-9 h-9 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 ${
                       isHeroTile
                         ? "bg-[#051f10] text-[#c6f19d]"
-                        : "bg-white/5 text-[#46946c] group-hover:bg-[#46946c] group-hover:text-[#03120b]"
+                        : "bg-white/5 text-[#66bf92] group-hover:bg-[#276b4b] group-hover:text-white"
                     }`}
                   >
                     {isHeroTile ? (

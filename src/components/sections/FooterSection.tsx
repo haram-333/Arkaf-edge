@@ -171,7 +171,7 @@ export default function FooterSection() {
                 e.preventDefault();
                 scrollToTarget("#contact");
               }}
-              className="group inline-flex items-center gap-4 rounded-[8px] bg-[#46946c] text-[#03120b] pl-5 pr-2 py-2 font-mono-label text-[11px] font-semibold tracking-[0.14em] shadow-[0_10px_28px_rgba(0,0,0,0.4)] hover:bg-[#56a87d] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+              className="group inline-flex items-center gap-4 rounded-[8px] bg-[#276b4b] text-white border border-[#48a377]/35 pl-5 pr-2 py-2 font-mono-label text-[11px] font-semibold tracking-[0.14em] shadow-[0_10px_28px_rgba(0,0,0,0.4)] hover:bg-[#317d59] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
             >
               <span>LET&apos;S TALK</span>
               <span className="w-7 h-7 rounded-[5px] bg-[#03120b] text-[#7cc9a0] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
@@ -392,7 +392,7 @@ export default function FooterSection() {
           {/* Bottom Copyright, Doc Easter Egg & Interactive Back-to-Top */}
           <div className="pt-4 border-t border-[#c6f19d]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#d5eebc]/80">
             <div className="flex items-center gap-2.5">
-              <span className="w-5 h-5 rounded-[4px] bg-[#46946c] text-[#03120b] font-semibold text-[11px] flex items-center justify-center">
+              <span className="w-5 h-5 rounded-[4px] bg-[#276b4b] text-white border border-[#48a377]/35 font-semibold text-[11px] flex items-center justify-center">
                 A
               </span>
               <span className="tracking-[-0.02em]">
