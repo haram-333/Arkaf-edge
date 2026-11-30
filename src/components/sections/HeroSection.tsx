@@ -2,9 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Sparkles } from "lucide-react";
 import HeroVortexCanvas from "@/components/canvas/HeroVortexCanvas";
 import { HERO_CONTENT } from "@/data/content";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /** Renders `" × "`-delimited hero keywords with luminous emerald separators. */
 function DisciplineTokens({ text }: { text: string }) {
@@ -26,26 +30,49 @@ function DisciplineTokens({ text }: { text: string }) {
 }
 
 export default function HeroSection() {
+  const wrapperRef = useRef<HTMLElement | null>(null);
+  const heroLayerRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<number>(0);
 
-  // Gently pulse vortex depth on pointer/wheel interaction while keeping standalone intro crisp on /
   useEffect(() => {
-    const onWheel = (e: WheelEvent) => {
-      progressRef.current = Math.min(
-        0.35,
-        Math.max(0, progressRef.current + e.deltaY * 0.0002)
-      );
-    };
-    window.addEventListener("wheel", onWheel, { passive: true });
-    return () => window.removeEventListener("wheel", onWheel);
+    const wrapper = wrapperRef.current;
+    const heroEl = heroLayerRef.current;
+    if (!wrapper || !heroEl) return;
+
+    const ctx = gsap.context(() => {
+      const st = ScrollTrigger.create({
+        trigger: wrapper,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          progressRef.current = p;
+
+          // 0.00 -> 0.36: Hero copy softly scales & dissolves into the vortex before Sustainability arrives
+          const heroOpacity = Math.max(0, 1 - Math.max(0, (p - 0.03) / 0.30));
+          const heroScale = 1 + Math.min(p / 0.36, 1) * 0.05;
+          const heroBlur = Math.min(Math.max(0, (p - 0.05) / 0.28) * 7, 7);
+          heroEl.style.opacity = String(heroOpacity);
+          heroEl.style.transform = `scale(${heroScale.toFixed(4)})`;
+          heroEl.style.filter = `blur(${heroBlur.toFixed(1)}px)`;
+          heroEl.style.pointerEvents = heroOpacity > 0.25 ? "auto" : "none";
+        },
+      });
+
+      return () => st.kill();
+    }, wrapper);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
       id="hero"
-      className="relative z-10 min-h-[100dvh] w-full flex items-center overflow-hidden bg-[#050b09]"
+      ref={wrapperRef}
+      className="relative z-10 h-[155vh] bg-[#050b09]"
     >
-      <div className="relative min-h-[100dvh] w-full flex items-center bg-[#050b09]">
+      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center bg-[#050b09]">
         {/* Realtime 3D Emerald Particle Vortex Tunnel */}
         <HeroVortexCanvas progressRef={progressRef} />
 
@@ -60,19 +87,20 @@ export default function HeroSection() {
 
         {/* Hero Foreground Stage */}
         <div
-          className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-14 pt-24 pb-6 sm:pb-8 flex flex-col justify-between min-h-[100dvh]"
+          ref={heroLayerRef}
+          className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-14 pt-20 pb-6 sm:pb-8 flex flex-col justify-between h-full will-change-transform"
         >
-          <div className="my-auto py-4">
+          <div className="my-auto">
             {/* Eyebrow pill with crisp emerald spotlight border & contrast */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#14f884]/60 bg-[#05261b]/88 backdrop-blur-md px-3.5 sm:px-5 py-2 sm:py-2.5 mb-5 sm:mb-8 shadow-[0_0_26px_rgba(20,248,132,0.28),inset_0_1px_1px_rgba(255,255,255,0.24)] max-w-full">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#14f884]/60 bg-[#05261b]/88 backdrop-blur-md px-4 sm:px-5 py-2 sm:py-2.5 mb-5 sm:mb-8 shadow-[0_0_26px_rgba(20,248,132,0.28),inset_0_1px_1px_rgba(255,255,255,0.24)] max-w-full">
               <Sparkles className="w-3.5 h-3.5 text-[#14f884] shrink-0 drop-shadow-[0_0_8px_rgba(20,248,132,0.85)]" />
-              <span className="font-mono-label text-[9px] sm:text-[11.5px] font-semibold tracking-[0.12em] sm:tracking-[0.14em] text-[#ecfff5] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+              <span className="font-mono-label text-[9.5px] sm:text-[11.5px] font-semibold tracking-[0.14em] text-[#ecfff5] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                 <DisciplineTokens text={HERO_CONTENT.eyebrow} />
               </span>
             </div>
 
             {/* EXACT 3-Line Display Headline calibrated cleanly across narrow phones and ultrawide screens */}
-            <h1 className="text-[clamp(1.85rem,7.6vw,5.3rem)] sm:text-[clamp(2.4rem,5.6vw,5.3rem)] font-medium tracking-[-0.038em] leading-[1.02] uppercase">
+            <h1 className="text-[clamp(1.78rem,7.2vw,5.3rem)] sm:text-[clamp(2.4rem,5.6vw,5.3rem)] font-medium tracking-[-0.038em] leading-[1.02] uppercase">
               <span className="block text-white whitespace-nowrap">
                 {HERO_CONTENT.line1}
               </span>
@@ -89,7 +117,7 @@ export default function HeroSection() {
               {HERO_CONTENT.subtitle}
             </p>
 
-            {/* The 3 Hero CTAs routed to dedicated Next.js pages */}
+            {/* The 3 Hero CTAs routed to dedicated Next.js pages while full scroll sections remain on / */}
             <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-3.5">
               {/* 1. What We Do */}
               <Link
@@ -127,8 +155,8 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Bottom Utility Row with Transparent Crest & Right Discipline Badge */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
+          {/* Bottom Utility Row with Transparent Crest & Prominent Right Discipline Badge */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <span className="inline-flex items-center gap-2 font-mono-label text-[9.5px] sm:text-[10.5px] font-medium text-[#b8d4c9]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

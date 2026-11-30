@@ -113,28 +113,6 @@ export default function FooterSection() {
     }
   };
 
-  const renderColumn = (title: string, items: { label: string; href: string }[]) => (
-    <div>
-      <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
-        {title}
-      </div>
-      <ul className="space-y-1.5">
-        {items.map((item) => (
-          <li key={item.label}>
-            <Link
-              href={item.href}
-              onClick={(e) => handleRouteClick(e, item.href)}
-              className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
-            >
-              <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
-              <span>{item.label}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-
   return (
     <footer
       ref={footerRef}
@@ -148,7 +126,7 @@ export default function FooterSection() {
         } as React.CSSProperties
       }
     >
-      {/* Nature Video Backdrop Layer */}
+      {/* Nature Video Backdrop Layer (cropped into lush swaying moss & foliage) */}
       <div
         ref={videoWrapRef}
         aria-hidden="true"
@@ -175,7 +153,7 @@ export default function FooterSection() {
         />
       </div>
 
-      {/* Atmospheric Forest Vignettes */}
+      {/* Atmospheric Forest Vignettes & Top Transition From Contact Section */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#041d1a_0%,rgba(4,29,26,0.94)_18%,rgba(5,26,18,0.84)_36%,rgba(8,31,20,0.48)_58%,rgba(6,22,15,0.72)_78%,rgba(3,14,10,0.96)_100%)]"
@@ -190,10 +168,10 @@ export default function FooterSection() {
       />
 
       {/* Foreground Editorial Architecture */}
-      <div className="relative z-10 flex flex-col justify-between pt-18 sm:pt-24 lg:pt-28 pb-8 sm:pb-10">
+      <div className="relative z-10 flex flex-col justify-between pt-20 sm:pt-28 lg:pt-32 pb-8 sm:pb-10">
         {/* Top Centered Seal Showcase, Hook & Tactile CTA Pill */}
         <div className="max-w-[780px] mx-auto px-5 sm:px-8 text-center">
-          {/* Light-variant circular seal stands crisply against deep forest emerald backdrop */}
+          {/* Light-variant circular seal contrasts crisply against deep forest emerald backdrop */}
           <div className="mb-5 flex justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -214,10 +192,15 @@ export default function FooterSection() {
             much they grow — but by what grows because they existed.
           </p>
 
-          <div className="mt-7 sm:mt-8 flex justify-center">
+          <div className="mt-8 sm:mt-9 flex justify-center">
             <Link
               href="/contact"
-              onClick={(e) => handleRouteClick(e, "/contact")}
+              onClick={(e) => {
+                if (pathname === "/" && document.getElementById("contact")) {
+                  e.preventDefault();
+                  scrollToTarget("#contact");
+                }
+              }}
               className="group inline-flex items-center gap-4 rounded-[8px] bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 pl-5 pr-2 py-2 font-mono-label text-[11px] font-semibold tracking-[0.14em] shadow-[0_10px_28px_rgba(0,0,0,0.4)] hover:bg-[#7cd0a5] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
             >
               <span>LET&apos;S TALK</span>
@@ -231,45 +214,42 @@ export default function FooterSection() {
         {/* Monumental Edge-to-Edge Wordmark */}
         <div
           ref={wordmarkRef}
-          onClick={scrollToTop}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              scrollToTop();
-            }
-          }}
-          aria-label="Scroll to top"
-          className="relative w-full my-10 sm:my-14 lg:my-16 px-2 sm:px-6 cursor-pointer group"
-          style={
-            {
-              "--wx": "50%",
-              "--wy": "50%",
-            } as React.CSSProperties
-          }
+          className="group/brand relative w-full overflow-x-clip py-3 sm:py-5 mt-12 sm:mt-16 lg:mt-20 mb-6 sm:mb-10 px-4 sm:px-6 lg:px-10"
         >
-          <div className="flex justify-center overflow-hidden">
-            <span className="block w-full text-center font-medium uppercase leading-[0.82] tracking-[-0.055em] text-[clamp(3.6rem,18.2vw,18.5rem)] text-transparent bg-clip-text bg-[linear-gradient(180deg,#d8f6be_0%,#c6f19d_55%,#8fcf7d_100%)] drop-shadow-[0_18px_60px_rgba(0,0,0,0.4)] transition-transform duration-500 ease-out group-hover:scale-[1.012]">
-              ARKAFEDGE
+          <div
+            onClick={scrollToTop}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                scrollToTop();
+              }
+            }}
+            aria-label="Scroll back to top"
+            className="cursor-pointer w-full text-center transition-transform duration-700 ease-out group-hover/brand:scale-[1.008]"
+          >
+            <span className="inline-block text-[clamp(2.8rem,15.2vw,14.2rem)] font-medium leading-[1.12] pb-[0.08em] tracking-[-0.055em] lowercase whitespace-nowrap text-[#c6f19d] drop-shadow-[0_12px_36px_rgba(2,14,10,0.55)] transition-colors duration-500 group-hover/brand:text-[#d6f9b0]">
+              arkafedge
+              <span className="text-[#14f884] transition-transform duration-500 inline-block group-hover/brand:scale-110">
+                .
+              </span>
             </span>
           </div>
         </div>
 
-        {/* Bottom Glass Directory Matrix & Copyright Strip */}
-        <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 sm:pb-12">
-            {/* Left Direct Contact Block */}
+        {/* Full-Width Hairline Divider & Responsive Navigation Matrix */}
+        <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="border-t border-[#c6f19d]/25 pt-8 sm:pt-10 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
+            {/* Left Statement & Interactive Direct Email */}
             <div className="lg:col-span-4 flex flex-col justify-between gap-6">
               <div>
-                <p className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/55 mb-3">
-                  DIRECT CONVERSATIONS
+                <p className="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-[1.18] text-[#d5eebc]">
+                  You bring the ambition.
+                  <br />
+                  We&apos;ll find the edge.
                 </p>
-                <p className="text-sm text-[#e4f3d5]/85 font-light leading-relaxed max-w-xs">
-                  Prefer skipping forms? Copy our studio email and send a note directly.
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <div className="mt-5 flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={handleCopyEmail}
@@ -298,16 +278,94 @@ export default function FooterSection() {
               </div>
             </div>
 
-            {/* Right Multi-Column Links Matrix */}
+            {/* Right Multi-Column Links Matrix (stacked like editorial index) */}
             <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-9">
+              {/* Col 1: ARKAF EDGE + METHOD stacked */}
               <div className="flex flex-col gap-7">
-                {renderColumn("ARKAF EDGE", COLUMN_PRIMARY)}
-                {renderColumn("METHOD", COLUMN_METHOD)}
+                <div>
+                  <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                    ARKAF EDGE
+                  </div>
+                  <ul className="space-y-1.5">
+                    {COLUMN_PRIMARY.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          onClick={(e) => handleRouteClick(e, item.href)}
+                          className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                          <span>{item.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                    METHOD
+                  </div>
+                  <ul className="space-y-1.5">
+                    {COLUMN_METHOD.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          onClick={(e) => handleRouteClick(e, item.href)}
+                          className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                          <span>{item.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              {renderColumn("DISCIPLINES", COLUMN_DISCIPLINES)}
-              {renderColumn("WORK & NOTES", COLUMN_PERSPECTIVES)}
+              {/* Col 2: DISCIPLINES */}
+              <div>
+                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                  DISCIPLINES
+                </div>
+                <ul className="space-y-1.5">
+                  {COLUMN_DISCIPLINES.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        onClick={(e) => handleRouteClick(e, item.href)}
+                        className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                      >
+                        <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
+              {/* Col 3: WORK & NOTES */}
+              <div>
+                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                  WORK &amp; NOTES
+                </div>
+                <ul className="space-y-1.5">
+                  {COLUMN_PERSPECTIVES.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        onClick={(e) => handleRouteClick(e, item.href)}
+                        className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                      >
+                        <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Col 4: CONNECT */}
               <div>
                 <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
                   CONNECT
@@ -316,7 +374,12 @@ export default function FooterSection() {
                   <li>
                     <Link
                       href="/contact"
-                      onClick={(e) => handleRouteClick(e, "/contact")}
+                      onClick={(e) => {
+                        if (pathname === "/" && document.getElementById("contact")) {
+                          e.preventDefault();
+                          scrollToTarget("#contact");
+                        }
+                      }}
                       className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
                     >
                       <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
@@ -346,7 +409,7 @@ export default function FooterSection() {
             </div>
           </div>
 
-          {/* Bottom Copyright Strip with transparent white crest emblem */}
+          {/* Bottom Copyright, Doc Easter Egg & Interactive Back-to-Top */}
           <div className="pt-4 border-t border-[#c6f19d]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#d5eebc]/80">
             <div className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
