@@ -23,6 +23,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const barRef = useRef<HTMLDivElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
   const [isLight, setIsLight] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,6 +40,50 @@ export default function Navbar() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // Lock background page scroll (Lenis + native wheel/touch) while hamburger drawer is open
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+
+    if (!menuOpen) {
+      html.style.overflow = "";
+      body.style.overflow = "";
+      html.style.overscrollBehavior = "";
+      body.style.overscrollBehavior = "";
+      lenis?.start();
+      return;
+    }
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    body.style.overscrollBehavior = "none";
+    lenis?.stop();
+
+    const preventBgScroll = (e: WheelEvent | TouchEvent) => {
+      const drawer = drawerRef.current;
+      const target = e.target as Node | null;
+      const inDrawer = drawer && target && drawer.contains(target);
+      if (!inDrawer || drawer.scrollHeight <= drawer.clientHeight) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("wheel", preventBgScroll, { passive: false });
+    document.addEventListener("touchmove", preventBgScroll, { passive: false });
+
+    return () => {
+      document.removeEventListener("wheel", preventBgScroll);
+      document.removeEventListener("touchmove", preventBgScroll);
+      html.style.overflow = "";
+      body.style.overflow = "";
+      html.style.overscrollBehavior = "";
+      body.style.overscrollBehavior = "";
+      lenis?.start();
+    };
+  }, [menuOpen]);
 
   const toggleTheme = () => {
     if (!isLight) {
@@ -121,10 +166,15 @@ export default function Navbar() {
     const normTarget = targetPath || "/";
     if (normTarget === pathname && hash) {
       e.preventDefault();
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      document.documentElement.style.overscrollBehavior = "";
+      document.body.style.overscrollBehavior = "";
       const el = document.getElementById(hash);
       if (el) {
-        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+        const lenis = (window as unknown as { __lenis?: { start: () => void; scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
         if (lenis) {
+          lenis.start();
           lenis.scrollTo(el, { duration: 1.2 });
         } else {
           el.scrollIntoView({ behavior: "smooth" });
@@ -244,41 +294,15 @@ export default function Navbar() {
 
       {/* Fullscreen Navigation Drawer */}
       <div
-        className={`fixed inset-0 z-[55] bg-[#041d1a]/96 backdrop-blur-xl transition-all duration-500 flex flex-col justify-between px-5 sm:px-14 pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-y-auto ${
+        ref={drawerRef}
+        data-lenis-prevent
+        className={`fixed inset-0 z-[55] h-[100dvh] bg-[#041d1a]/96 backdrop-blur-xl transition-all duration-500 flex flex-col justify-between px-5 sm:px-14 pt-28 sm:pt-32 pb-8 sm:pb-10 overflow-y-auto overscroll-contain ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="max-w-5xl w-full mx-auto flex items-center justify-between mb-6 sm:mb-8 pb-4 border-b border-white/10">
-          <div className="flex items-center gap-3">
-            {/* White-circle seal badge pairs crisply against deep forest drawer backdrop */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logos/arkaf-seal-light.png"
-              alt="ARKAF Edge Pvt. Ltd. seal"
-              className="w-11 h-11 sm:w-12 sm:h-12 object-contain"
-            />
-            <div>
-              <span className="block font-mono-label text-[9.5px] text-[#C6F29D] tracking-[0.16em]">
-                NAVIGATION DIRECTORY
-              </span>
-              <span className="text-xs sm:text-sm text-[#d5eebc]/85 font-light">
-                Explore ARKAF Edge across dedicated sections
-              </span>
-            </div>
-          </div>
-
-          <Link
-            href="/contact"
-            onClick={() => setMenuOpen(false)}
-            className="sm:hidden inline-flex items-center gap-1.5 rounded-full bg-[#C6F29D] text-[#03120b] font-mono-label text-[9.5px] font-semibold px-3.5 py-1.5"
-          >
-            START A PROJECT
-          </Link>
-        </div>
-
-        <nav className="max-w-5xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-2 sm:gap-y-4">
+        <nav className="max-w-5xl w-full mx-auto my-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-2 sm:gap-y-4">
           {NAV_LINKS.map((item) => {
             const baseHref = item.href.split("#")[0] || "/";
             const isActive =
