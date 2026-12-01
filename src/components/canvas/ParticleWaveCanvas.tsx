@@ -67,12 +67,12 @@ const WAVE_FRAG = `
     float crest = smoothstep(-1.4, 2.0, vElevation);
     float depthFade = smoothstep(3.0, 9.0, vDepth) * (1.0 - smoothstep(26.0, 44.0, vDepth));
 
-    vec3 deepTeal = vec3(0.04, 0.38, 0.28);
-    vec3 neonEmerald = vec3(0.08, 0.97, 0.52);
-    vec3 brightMint = vec3(0.75, 1.0, 0.90);
+    vec3 deepTeal = vec3(0.04, 0.30, 0.24);
+    vec3 neonEmerald = vec3(0.32, 0.70, 0.46);
+    vec3 brightMint = vec3(0.776, 0.949, 0.616);
 
     vec3 col = mix(deepTeal, neonEmerald, crest * 0.85 + 0.15);
-    col = mix(col, brightMint, core * crest * 0.65);
+    col = mix(col, brightMint, core * crest * 0.72);
 
     float alpha = (core + halo) * depthFade * (0.35 + 0.65 * crest);
     gl_FragColor = vec4(col, alpha);
@@ -112,7 +112,7 @@ const BOKEH_FRAG = `
     if (d > 0.5) discard;
     // Soft out-of-focus bokeh disc
     float disc = smoothstep(0.5, 0.14, d);
-    vec3 col = mix(vec3(0.08, 0.97, 0.52), vec3(0.75, 1.0, 0.90), smoothstep(0.35, 0.0, d) * 0.5);
+    vec3 col = mix(vec3(0.32, 0.70, 0.46), vec3(0.776, 0.949, 0.616), smoothstep(0.35, 0.0, d) * 0.6);
     gl_FragColor = vec4(col, disc * vAlpha);
   }
 `;
@@ -136,13 +136,13 @@ export default function ParticleWaveCanvas({ progressRef }: ParticleWaveCanvasPr
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
-      alpha: true,
+      alpha: false,
       powerPreference: "high-performance",
     });
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x031916, 0);
+    renderer.setClearColor(0x041d1a, 1);
     container.appendChild(renderer.domElement);
 
     // 1. 140 x 95 undulating dot-matrix particle terrain

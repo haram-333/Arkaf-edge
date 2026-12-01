@@ -132,24 +132,24 @@ export default function ServicesFlowerSection() {
     <section
       id="services"
       ref={wrapperRef}
-      className="relative z-30 h-[290vh] md:h-[340vh] bg-transparent"
+      className="relative z-30 h-[290vh] md:h-[340vh] bg-[#041d1a]"
     >
-      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden bg-transparent flex flex-col justify-between">
-        {/* Flower fades in gently as section enters focus, screen-blended cleanly onto deep forest backdrop */}
+      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden bg-[#041d1a] flex flex-col justify-between">
+        {/* Flower fades in gently as section enters focus, then animates smoothly across scroll */}
         <div
           ref={flowerFadeRef}
           style={{ opacity: 0 }}
-          className="absolute inset-0 will-change-[opacity,transform] pointer-events-none mix-blend-screen"
+          className="absolute inset-0 will-change-[opacity,transform] pointer-events-none"
         >
           <GlassFlowerCanvas progressRef={progressRef} revealRef={revealRef} />
         </div>
 
-        {/* Subtle botanical pine edge fade */}
+        {/* Subtle footer-green radial edge fade */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 52%, transparent 22%, rgba(3,25,22,0.24) 58%, rgba(3,25,22,0.62) 100%)",
+              "radial-gradient(circle at 50% 52%, transparent 22%, rgba(4,29,26,0.42) 58%, rgba(3,14,10,0.88) 100%)",
           }}
         />
 
@@ -165,18 +165,18 @@ export default function ServicesFlowerSection() {
             className="pointer-events-none absolute -inset-x-10 -top-4 bottom-0 -z-10"
             style={{
               background:
-                "radial-gradient(ellipse 75% 85% at 50% 40%, rgba(3,25,22,0.68) 0%, rgba(4,31,24,0.34) 60%, transparent 100%)",
+                "radial-gradient(ellipse 75% 85% at 50% 40%, rgba(4,29,26,0.84) 0%, rgba(4,29,26,0.45) 60%, transparent 100%)",
             }}
           />
-          <div className="inline-flex items-center gap-2 font-mono-label text-[8.5px] sm:text-[10px] text-[#14f884] mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#14f884] animate-pulse" />
+          <div className="inline-flex items-center gap-2 font-mono-label text-[8.5px] sm:text-[10px] text-[#C6F29D] mb-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C6F29D] animate-pulse" />
             <span>{SERVICES_CONTENT.eyebrow}</span>
           </div>
           <h2 className="text-[clamp(1.3rem,2.5vw,2.2rem)] font-medium tracking-[-0.035em] uppercase leading-tight text-white">
             One partner.{" "}
-            <span className="text-[#14f884] neon-text-glow">Many edges.</span>
+            <span className="text-[#C6F29D] neon-text-glow">Many edges.</span>
           </h2>
-          <p className="mt-1 text-[10.5px] sm:text-xs text-[#b8c7c2] font-light leading-snug max-w-xl mx-auto">
+          <p className="mt-1 text-[10.5px] sm:text-xs text-[#d5eebc]/85 font-light leading-snug max-w-xl mx-auto">
             {SERVICES_CONTENT.subtitle}
           </p>
         </div>
@@ -193,7 +193,7 @@ export default function ServicesFlowerSection() {
                   onClick={() => scrollToDiscipline(idx)}
                   className={`shrink-0 px-3 py-1.5 rounded-full font-mono-label text-[9px] font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/40 shadow-[0_4px_12px_rgba(70,148,108,0.22)]"
+                      ? "bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 shadow-[0_4px_12px_rgba(198,242,157,0.2)]"
                       : "liquid-glass-pill text-white/75"
                   }`}
                 >
@@ -208,14 +208,14 @@ export default function ServicesFlowerSection() {
             className="rounded-2xl liquid-glass p-4 max-h-[43dvh] overflow-y-auto"
           >
             <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="font-mono-label text-[9px] text-[#14f884] font-semibold">
+              <span className="font-mono-label text-[9px] text-[#C6F29D] font-semibold">
                 {activeDiscipline.num} // 05 — {activeDiscipline.label}
               </span>
             </div>
             <p className="text-xs font-semibold text-white mb-1">
               {activeDiscipline.tagline}
             </p>
-            <div className="space-y-1.5 text-[11.5px] text-[#c7d6d1] font-light leading-relaxed">
+            <div className="space-y-1.5 text-[11.5px] text-[#d5eebc]/85 font-light leading-relaxed">
               {activeDiscipline.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -228,7 +228,7 @@ export default function ServicesFlowerSection() {
                 {activeDiscipline.capabilities.map((cap) => (
                   <span
                     key={cap}
-                    className="px-2.5 py-0.5 rounded-full border border-white/15 bg-white/5 font-mono-label text-[8.5px] text-[#d4ede4]"
+                    className="px-2.5 py-0.5 rounded-full border border-[#C6F29D]/20 bg-white/5 font-mono-label text-[8.5px] text-[#C6F29D]"
                   >
                     {cap}
                   </span>
@@ -240,7 +240,7 @@ export default function ServicesFlowerSection() {
 
         {/* DESKTOP VIEW (md+): Frameless High-Fashion Editorial Layout around Open Flower */}
         <div className="hidden md:flex relative z-20 w-full max-w-[1400px] mx-auto px-8 lg:px-14 flex-1 items-center justify-between gap-6 pointer-events-none">
-          {/* LEFT: Weightless Optical Vertical Chapter Index (NO clunky rectangular dashboard boxes!) */}
+          {/* LEFT: Weightless Optical Vertical Chapter Index */}
           <div
             onMouseLeave={() => setHoveredIdx(null)}
             className="relative pl-6 py-2 flex flex-col gap-5 pointer-events-auto"
@@ -248,7 +248,7 @@ export default function ServicesFlowerSection() {
             {/* Vertical subtle optical rail + animated laser indicator */}
             <div className="absolute left-0 top-2 bottom-2 w-[1.5px] bg-white/12 rounded-full">
               <div
-                className="w-[3px] -ml-[0.75px] h-8 rounded-full bg-[#14f884] shadow-[0_0_16px_#14f884] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="w-[3px] -ml-[0.75px] h-8 rounded-full bg-[#C6F29D] shadow-[0_0_16px_#C6F29D] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ transform: `translateY(${activeIdx * 52}px)` }}
               />
             </div>
@@ -266,8 +266,8 @@ export default function ServicesFlowerSection() {
                   <span
                     className={`font-mono-label text-[10px] font-semibold transition-colors duration-300 ${
                       isSelected
-                        ? "text-[#14f884]"
-                        : "text-white/30 group-hover:text-[#14f884]/75"
+                        ? "text-[#C6F29D]"
+                        : "text-white/30 group-hover:text-[#C6F29D]/75"
                     }`}
                   >
                     {item.num}
@@ -275,7 +275,7 @@ export default function ServicesFlowerSection() {
                   <span
                     className={`font-medium uppercase tracking-[-0.03em] transition-all duration-300 origin-left ${
                       isSelected
-                        ? "text-white text-[clamp(1.05rem,1.45vw,1.35rem)] translate-x-1.5 drop-shadow-[0_0_18px_rgba(20,248,132,0.28)]"
+                        ? "text-white text-[clamp(1.05rem,1.45vw,1.35rem)] translate-x-1.5 drop-shadow-[0_0_18px_rgba(198,242,157,0.28)]"
                         : "text-white/35 text-xs lg:text-sm group-hover:text-white/80 group-hover:translate-x-1"
                     }`}
                   >
@@ -291,10 +291,10 @@ export default function ServicesFlowerSection() {
             <div
               key={activeDiscipline.num}
               data-lenis-prevent
-              className="animate-fade-slide-up relative pl-5 lg:pl-6 py-3 pr-3 border-l border-[#14f884]/45 bg-gradient-to-r from-black/78 via-black/62 to-black/25 backdrop-blur-[4px] rounded-r-2xl max-h-[62dvh] overflow-y-auto"
+              className="animate-fade-slide-up relative pl-5 lg:pl-6 py-3 pr-3 border-l border-[#C6F29D]/45 bg-gradient-to-r from-[#041d1a]/88 via-[#041d1a]/72 to-[#041d1a]/28 backdrop-blur-[4px] rounded-r-2xl max-h-[62dvh] overflow-y-auto"
             >
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono-label text-[9.5px] font-semibold text-[#14f884] tracking-[0.16em]">
+                <span className="font-mono-label text-[9.5px] font-semibold text-[#C6F29D] tracking-[0.16em]">
                   [ {activeDiscipline.num} // {activeDiscipline.label} ]
                 </span>
               </div>
@@ -303,7 +303,7 @@ export default function ServicesFlowerSection() {
                 {activeDiscipline.tagline}
               </h3>
 
-              <div className="mt-3 space-y-2 text-xs lg:text-[13.5px] text-[#c7d6d1] font-light leading-[1.58]">
+              <div className="mt-3 space-y-2 text-xs lg:text-[13.5px] text-[#d5eebc]/85 font-light leading-[1.58]">
                 {activeDiscipline.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -317,7 +317,7 @@ export default function ServicesFlowerSection() {
                   {activeDiscipline.capabilities.map((cap) => (
                     <span
                       key={cap}
-                      className="px-2.5 py-1 rounded-full liquid-glass-pill font-mono-label text-[8.5px] lg:text-[9px] text-[#d4ede4]"
+                      className="px-2.5 py-1 rounded-full liquid-glass-pill font-mono-label text-[8.5px] lg:text-[9px] text-[#C6F29D]"
                     >
                       {cap}
                     </span>
@@ -328,7 +328,7 @@ export default function ServicesFlowerSection() {
           </div>
         </div>
 
-        {/* Minimal Optical Sequence Dots (Desktop — no guide text) */}
+        {/* Minimal Optical Sequence Dots */}
         <div className="hidden md:flex relative z-20 w-full max-w-[1400px] mx-auto px-8 lg:px-14 pb-5 items-center justify-center pointer-events-auto">
           <div className="flex items-center gap-2">
             {SERVICES_DISCIPLINES.map((d, i) => (
@@ -338,7 +338,7 @@ export default function ServicesFlowerSection() {
                 onClick={() => scrollToDiscipline(i)}
                 aria-label={`Select ${d.label}`}
                 className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIdx === i ? "w-8 bg-[#46946c]" : "w-3 bg-white/20 hover:bg-white/45"
+                  activeIdx === i ? "w-8 bg-[#C6F29D]" : "w-3 bg-white/20 hover:bg-white/45"
                 }`}
               />
             ))}

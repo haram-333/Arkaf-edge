@@ -289,7 +289,7 @@ export default function SustainabilitySection() {
       <div
         ref={fixedStageRef}
         style={{ opacity: 0, visibility: "hidden", transform: "translate3d(0, 0, 0)" }}
-        className="fixed inset-0 top-0 left-0 w-full h-full z-20 pointer-events-none overflow-hidden bg-[#031916] text-white will-change-[transform,opacity,visibility]"
+        className="fixed inset-0 top-0 left-0 w-full h-full z-20 pointer-events-none overflow-hidden bg-[#041d1a] text-white will-change-[transform,opacity,visibility]"
       >
         {/* =====================================================================
             LAYER 1: NATURE LANDSCAPE IMAGE (2880x1800 UNCOMPRESSED TERRARIUM)
@@ -311,12 +311,12 @@ export default function SustainabilitySection() {
             className="object-cover object-top"
             sizes="100vw"
           />
-          {/* Subtle vignette protecting text legibility without obscuring nature */}
+          {/* Subtle footer-green vignette protecting text legibility */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(3,25,22,0.52) 0%, rgba(4,31,24,0.10) 45%, rgba(3,25,22,0.58) 100%)",
+                "linear-gradient(to bottom, rgba(4,29,26,0.58) 0%, rgba(4,29,26,0.14) 45%, rgba(4,29,26,0.64) 100%)",
             }}
           />
         </div>
@@ -345,12 +345,12 @@ export default function SustainabilitySection() {
           />
         </div>
 
-        {/* Seamless bottom vignette melting into the forest canvas */}
+        {/* Seamless bottom footer-green vignette melting into the next section */}
         <div
           className="absolute inset-x-0 bottom-0 h-28 pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(3,25,22,0) 0%, rgba(3,25,22,0.82) 100%)",
+              "linear-gradient(to bottom, rgba(4,29,26,0) 0%, rgba(4,29,26,0.94) 100%)",
           }}
         />
 
@@ -385,9 +385,9 @@ export default function SustainabilitySection() {
                     onMouseEnter={() => setActiveHotspot(spot.id)}
                     onMouseLeave={() => setActiveHotspot(null)}
                     aria-label={`Inspect ${spot.category}`}
-                    className="group relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#6bbf94] hover:bg-[#7cd0a5] text-[#03120b] border border-[#8cd8b1]/40 shadow-[0_4px_14px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-300 hover:scale-115 focus:outline-none cursor-pointer shrink-0"
+                    className="group relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#C6F29D] hover:bg-[#d5f8b3] text-[#03120b] border border-[#d9f9b8]/50 shadow-[0_4px_14px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-300 hover:scale-115 focus:outline-none cursor-pointer shrink-0"
                   >
-                    <span className="absolute -inset-1 rounded-full bg-[#46946c]/30 animate-ping pointer-events-none" />
+                    <span className="absolute -inset-1 rounded-full bg-[#C6F29D]/30 animate-ping pointer-events-none" />
 
                     <svg
                       viewBox="0 0 24 24"
@@ -404,7 +404,7 @@ export default function SustainabilitySection() {
                   {/* Inline Tag beside dot with Liquid Glass pill */}
                   <div
                     onClick={() => setActiveHotspot(isActive ? null : spot.id)}
-                    className="hidden sm:inline-block cursor-pointer select-none font-mono-label text-[8px] uppercase tracking-wider font-medium text-[#c6f19d] liquid-glass-pill px-2.5 py-1 rounded-full whitespace-nowrap hover:text-[#14f884] hover:scale-105 transition-all"
+                    className="hidden sm:inline-block cursor-pointer select-none font-mono-label text-[8px] uppercase tracking-wider font-medium text-[#C6F29D] liquid-glass-pill px-2.5 py-1 rounded-full whitespace-nowrap hover:text-white hover:scale-105 transition-all"
                   >
                     {spot.metric}
                   </div>
@@ -425,15 +425,15 @@ export default function SustainabilitySection() {
                   }`}
                 >
                   <div className="flex items-center gap-2.5 rounded-2xl liquid-glass px-3.5 py-2.5 min-w-[210px] max-w-[270px]">
-                    <div className="w-2 h-2 rounded-full bg-[#14f884] shrink-0 animate-pulse" />
+                    <div className="w-2 h-2 rounded-full bg-[#C6F29D] shrink-0 animate-pulse" />
                     <div className="text-left">
-                      <span className="block font-mono-label text-[7.5px] text-[#14f884] font-semibold tracking-wider uppercase">
+                      <span className="block font-mono-label text-[7.5px] text-[#C6F29D] font-semibold tracking-wider uppercase">
                         {spot.category}
                       </span>
                       <span className="block text-[10.5px] font-semibold text-white leading-tight mt-0.5">
                         {spot.metric}
                       </span>
-                      <span className="block text-[8.5px] text-[#c7d6d1] font-light leading-snug mt-0.5">
+                      <span className="block text-[8.5px] text-[#d5eebc] font-light leading-snug mt-0.5">
                         {spot.detail}
                       </span>
                     </div>
@@ -456,12 +456,12 @@ export default function SustainabilitySection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-8 items-start">
             {/* Top-Left: Eyebrow + Earliest Ambition Origin Story */}
             <div ref={eyebrowRef} className="lg:col-span-5 pointer-events-auto">
-              <span className="block font-mono-label text-[8.5px] sm:text-[10px] text-[#14f884] font-semibold uppercase tracking-[0.16em] leading-relaxed">
+              <span className="block font-mono-label text-[8.5px] sm:text-[10px] text-[#C6F29D] font-semibold uppercase tracking-[0.16em] leading-relaxed">
                 {SUSTAINABILITY_CONTENT.badge}
               </span>
 
-              <div className="mt-2 sm:mt-3 pl-3 sm:pl-4 border-l border-[#14f884]/55 max-w-md">
-                <p className="text-[11px] sm:text-[12.5px] text-[#c7d6d1] font-light leading-relaxed">
+              <div className="mt-2 sm:mt-3 pl-3 sm:pl-4 border-l border-[#C6F29D]/55 max-w-md">
+                <p className="text-[11px] sm:text-[12.5px] text-[#d5eebc] font-light leading-relaxed">
                   {SUSTAINABILITY_CONTENT.storyLead}
                 </p>
                 <p className="mt-1 text-[11.5px] sm:text-[13px] font-semibold text-white leading-snug">
@@ -482,7 +482,7 @@ export default function SustainabilitySection() {
                   </span>
                 </span>
                 <span className="block overflow-hidden py-0.5 mt-0.5">
-                  <span className="reveal-line block text-[#14f884] font-semibold will-change-transform">
+                  <span className="reveal-line block text-[#C6F29D] font-semibold will-change-transform">
                     {SUSTAINABILITY_CONTENT.headlineGreen}
                   </span>
                 </span>
@@ -490,7 +490,7 @@ export default function SustainabilitySection() {
 
               <p
                 ref={subtextRef}
-                className="mt-2.5 max-w-xl text-[11.5px] sm:text-[13px] text-[#d4e4df] font-light leading-relaxed"
+                className="mt-2.5 max-w-xl text-[11.5px] sm:text-[13px] text-[#d5eebc] font-light leading-relaxed"
               >
                 {SUSTAINABILITY_CONTENT.lead} {SUSTAINABILITY_CONTENT.closing}
               </p>
@@ -499,7 +499,7 @@ export default function SustainabilitySection() {
               <div ref={ctaRef} className="mt-3 sm:mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#who-we-are"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 px-4 sm:px-6 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10.5px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#7cd0a5] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 px-4 sm:px-6 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10.5px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#d5f8b3] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>{SUSTAINABILITY_CONTENT.cta}</span>
                   <span className="text-[8.5px] opacity-75 font-semibold hidden sm:inline">
@@ -511,7 +511,7 @@ export default function SustainabilitySection() {
                 <div className="liquid-glass-btn-wrap">
                   <Link
                     href="/work"
-                    className="liquid-glass-btn px-4 sm:px-5 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10px] font-medium text-white hover:text-[#14f884]"
+                    className="liquid-glass-btn px-4 sm:px-5 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10px] font-medium text-[#C6F29D] hover:text-white"
                   >
                     <span className="liquid-glass-btn-shine" />
                     <span className="relative z-10">CIRCULAR WORK ↗</span>
@@ -524,10 +524,10 @@ export default function SustainabilitySection() {
           {/* Lower Row: Full Affection Copy + 9 Focus Circular Sectors Pills */}
           <div ref={pillsRef} className="pt-2.5 sm:pt-3 pointer-events-auto border-t border-white/10">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-[10.5px] sm:text-xs text-[#d4ede4] font-light leading-snug">
+              <span className="text-[10.5px] sm:text-xs text-[#d5eebc] font-light leading-snug">
                 {SUSTAINABILITY_CONTENT.affection}
               </span>
-              <span className="hidden lg:inline-block font-mono-label text-[8px] text-[#14f884]/75">
+              <span className="hidden lg:inline-block font-mono-label text-[8px] text-[#C6F29D]/80">
                 CIRCULAR &amp; REGENERATIVE VERTICALS
               </span>
             </div>
@@ -536,7 +536,7 @@ export default function SustainabilitySection() {
               {SUSTAINABILITY_CONTENT.industries.map((ind) => (
                 <span
                   key={ind}
-                  className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full liquid-glass-pill font-mono-label text-[8px] sm:text-[9px] text-[#d4ede4] hover:text-[#14f884] transition-colors"
+                  className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full liquid-glass-pill font-mono-label text-[8px] sm:text-[9px] text-[#C6F29D] hover:text-white transition-colors"
                 >
                   {ind}
                 </span>

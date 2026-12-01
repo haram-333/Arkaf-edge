@@ -117,13 +117,13 @@ const FRAGMENT_SHADER = `
       // Soft anti-aliased leaf perimeter
       float edgeSoftness = smoothstep(0.0, 0.14, (leafProfile - x) / max(leafProfile, 0.001));
 
-      // Lush eco-friendly botanical foliage palette
-      vec3 deepForest = vec3(0.015, 0.34, 0.18);
-      vec3 radiantEmerald = vec3(0.08, 0.94, 0.48);
-      vec3 sunlitSprout = vec3(0.58, 0.98, 0.44);
+      // Lush eco-friendly botanical foliage palette aligned to footer green + #C6F29D
+      vec3 deepForest = vec3(0.03, 0.32, 0.22);
+      vec3 radiantEmerald = vec3(0.28, 0.68, 0.44);
+      vec3 sunlitSprout = vec3(0.776, 0.949, 0.616);
 
       vec3 col = mix(deepForest, radiantEmerald, 0.38 + 0.62 * vGlow);
-      col = mix(col, sunlitSprout, spine * 0.65 + veins);
+      col = mix(col, sunlitSprout, spine * 0.68 + veins);
 
       float alpha = edgeSoftness * vAlpha * (0.82 + 0.18 * spine);
       gl_FragColor = vec4(col, alpha);
@@ -137,12 +137,12 @@ const FRAGMENT_SHADER = `
       float halo = smoothstep(0.5, 0.0, d) * 0.55;
       float intensity = core + halo;
 
-      vec3 deepGreen = vec3(0.02, 0.42, 0.24);
-      vec3 neonLeaf = vec3(0.10, 0.96, 0.50);
-      vec3 limeGlow = vec3(0.68, 1.0, 0.58);
+      vec3 deepGreen = vec3(0.04, 0.38, 0.26);
+      vec3 neonLeaf = vec3(0.32, 0.72, 0.46);
+      vec3 limeGlow = vec3(0.776, 0.949, 0.616);
 
       vec3 col = mix(deepGreen, neonLeaf, clamp(vGlow, 0.0, 1.0));
-      col = mix(col, limeGlow, core * 0.5);
+      col = mix(col, limeGlow, core * 0.55);
 
       gl_FragColor = vec4(col, intensity * vAlpha * 0.75);
     }
@@ -173,7 +173,7 @@ export default function HeroVortexCanvas({ progressRef }: HeroVortexCanvasProps)
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x031916, 0);
+    renderer.setClearColor(0x041d1a, 1);
     container.appendChild(renderer.domElement);
 
     // Balanced leaf density placed on the flanks/sides, keeping the center 100% clear for text
@@ -292,7 +292,7 @@ export default function HeroVortexCanvas({ progressRef }: HeroVortexCanvasProps)
           float fade = 1.0 - smoothstep(0.45, 0.80, uProgress);
 
           float alpha = radialFalloff * centerAttenuation * wisps * outerClip * 0.19 * pulse * fade;
-          vec3 col = mix(vec3(0.03, 0.55, 0.32), vec3(0.08, 0.97, 0.52), smoothstep(0.08, 0.65, organicR));
+          vec3 col = mix(vec3(0.06, 0.36, 0.25), vec3(0.776, 0.949, 0.616), smoothstep(0.08, 0.65, organicR) * 0.85);
           gl_FragColor = vec4(col, alpha);
         }
       `,
@@ -353,6 +353,14 @@ export default function HeroVortexCanvas({ progressRef }: HeroVortexCanvasProps)
       camera.position.y = -pointer.y * 0.32;
       camera.position.z = (container.clientWidth < 768 ? 14.5 : 12) - p * 1.6;
       camera.lookAt(0.25 * uniforms.uPortalOffsetX.value * (1 - p), 0, -14);
+
+      // Blend smoothly into unified deep footer forest green at section handoff
+      const endBlend = Math.max(0, Math.min(1, (p - 0.82) / 0.18));
+      const bgColor = new THREE.Color(0x041d1a).lerp(
+        new THREE.Color(0x031814),
+        endBlend
+      );
+      renderer.setClearColor(bgColor, 1);
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);

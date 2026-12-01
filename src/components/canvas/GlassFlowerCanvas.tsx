@@ -51,9 +51,9 @@ const STUDIO_ENV_GLSL = `
     float lowerArc = smoothstep(0.42, 0.88, dot(r, normalize(vec3(0.08, -0.58, 0.81))));
 
     vec3 env = vec3(0.0);
-    env += vec3(0.84, 1.0, 0.94) * (overheadBox * 1.15 + rightStrip * 1.20);
-    env += vec3(0.32, 0.96, 0.76) * (leftStrip * 0.95 + overheadBox * 0.35);
-    env += vec3(0.05, 0.62, 0.46) * (lowerArc * 0.55 + leftStrip * 0.30);
+    env += vec3(0.88, 0.98, 0.78) * (overheadBox * 1.12 + rightStrip * 1.15);
+    env += vec3(0.62, 0.92, 0.58) * (leftStrip * 0.92 + overheadBox * 0.35);
+    env += vec3(0.14, 0.55, 0.40) * (lowerArc * 0.55 + leftStrip * 0.30);
     return env;
   }
 `;
@@ -78,7 +78,7 @@ const PETAL_FRAG = `
     vec3 R = reflect(-V, N);
 
     float ndotv = clamp(dot(N, V), 0.0, 1.0);
-    // Razor thin crystal edge contour leaving 80% of the curved petal center deep dark obsidian crystal
+    // Razor thin crystal edge contour leaving 80% of the curved petal center deep pine crystal
     float fresnelRim = pow(1.0 - ndotv, 3.3);
     float fresnelRazor = pow(1.0 - ndotv, 6.2);
 
@@ -89,17 +89,17 @@ const PETAL_FRAG = `
     float envShift = uPointer.x * 0.38 + sin(uProgress * 3.14159) * 0.45 + uTime * 0.06;
     vec3 studioRefl = sampleStudioEnv(R, envShift);
 
-    // Clear glossy Fresnel reflectance weighting (crystal low Reflectance at normal incidence -> strong at grazing/strips)
+    // Clear glossy Fresnel reflectance weighting
     float fresnelReflectWeight = 0.06 + 0.94 * pow(1.0 - ndotv, 2.2);
 
     float rippleWave =
       exp(-pow((vUv.y - fract(uRipple * 0.85)) * 6.0, 2.0)) * step(0.001, uRipple) * 0.42;
     float tipFade = smoothstep(0.02, 0.25, vUv.y);
 
-    // Pitch-deep emerald-obsidian glass interior + studio chrome reflections + thin glowing rim contour
-    vec3 obsidianCore = vec3(0.002, 0.015, 0.012);
-    vec3 emeraldEdge = vec3(0.04, 0.68, 0.50);
-    vec3 mintRim = vec3(0.35, 0.96, 0.78);
+    // Deep footer-green crystal core + studio chrome reflections + #C6F29D rim contour
+    vec3 obsidianCore = vec3(0.012, 0.095, 0.082);
+    vec3 emeraldEdge = vec3(0.24, 0.62, 0.44);
+    vec3 mintRim = vec3(0.776, 0.949, 0.616);
 
     vec3 col = obsidianCore;
     col += studioRefl * fresnelReflectWeight * (0.45 + 0.55 * tipFade);
@@ -145,10 +145,10 @@ const STEM_FRAG = `
     // Double coaxial glass refraction rail down center of stem tube
     float innerRail = pow(max(ndotv, 0.0), 10.0) * 0.28 * (0.85 + 0.15 * sin(vUv.y * 8.0 - uTime));
 
-    vec3 col = vec3(0.002, 0.014, 0.011);
+    vec3 col = vec3(0.012, 0.095, 0.082);
     col += studioRefl * (0.08 + 0.92 * fresnel);
-    col += vec3(0.04, 0.68, 0.50) * (fresnel * 0.85 + innerRail);
-    col += vec3(0.40, 0.98, 0.80) * (razor * 1.15);
+    col += vec3(0.24, 0.62, 0.44) * (fresnel * 0.85 + innerRail);
+    col += vec3(0.776, 0.949, 0.616) * (razor * 1.15);
 
     col = col / (1.0 + col * 0.50);
     col *= mix(0.20, 1.02, clamp(uReveal, 0.0, 1.0));
@@ -158,7 +158,7 @@ const STEM_FRAG = `
   }
 `;
 
-// Large crisp Fibonacci chrome-glass pearls with stark dark gaps and liquid studio reflections
+// Large crisp Fibonacci chrome-glass pearls with deep forest gaps and liquid studio reflections
 const BEAD_FRAG = `
   uniform float uReveal;
   uniform float uProgress;
@@ -182,9 +182,9 @@ const BEAD_FRAG = `
     float envShift = uPointer.x * 0.35 + uProgress * 0.45;
     vec3 studioRefl = sampleStudioEnv(R, envShift);
 
-    vec3 col = vec3(0.002, 0.012, 0.010);
+    vec3 col = vec3(0.012, 0.088, 0.075);
     col += studioRefl * (0.28 + 0.72 * fresnel) * (0.35 + 0.65 * ao);
-    col += vec3(0.05, 0.62, 0.46) * (fresnel * 0.75) * ao;
+    col += vec3(0.28, 0.64, 0.46) * (fresnel * 0.75) * ao;
 
     col = col / (1.0 + col * 0.48);
     col *= mix(0.22, 1.04, clamp(uReveal, 0.0, 1.0));
@@ -340,7 +340,7 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x000000, 1);
+    renderer.setClearColor(0x041d1a, 1);
     renderer.toneMapping = THREE.NoToneMapping;
     container.appendChild(renderer.domElement);
 
@@ -403,7 +403,7 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       uniforms: sharedUniforms,
     });
 
-    const obsidianCoreMat = new THREE.MeshBasicMaterial({ color: 0x010604 });
+    const obsidianCoreMat = new THREE.MeshBasicMaterial({ color: 0x031815 });
 
     const flowerRoot = new THREE.Group();
     flowerRoot.position.set(-0.22, -0.96, 0);
@@ -636,7 +636,7 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
+      className="absolute inset-0 w-full h-full pointer-events-none bg-[#041d1a]"
       aria-hidden="true"
     />
   );

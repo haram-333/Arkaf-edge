@@ -58,7 +58,7 @@ const PARTICLE_FRAG = `
       float profile = (0.24 - y * y) * (1.3 - y * 0.4);
       if (y < -0.45 || y > 0.45 || x > profile || profile <= 0.0) discard;
       float edge = smoothstep(0.0, 0.16, (profile - x) / max(profile, 0.001));
-      vec3 col = mix(vec3(0.04, 0.52, 0.28), vec3(0.14, 0.96, 0.54), 0.55 + 0.45 * sin(vPhase));
+      vec3 col = mix(vec3(0.06, 0.44, 0.28), vec3(0.776, 0.949, 0.616), 0.45 + 0.55 * sin(vPhase));
       gl_FragColor = vec4(col, edge * vAlpha * 0.55);
     } else {
       // Soft glowing firefly / dew spores
@@ -66,7 +66,7 @@ const PARTICLE_FRAG = `
       if (d > 0.5) discard;
       float core = exp(-d * d * 18.0);
       float halo = smoothstep(0.5, 0.0, d) * 0.4;
-      vec3 col = mix(vec3(0.08, 0.88, 0.48), vec3(0.72, 1.0, 0.62), core);
+      vec3 col = mix(vec3(0.24, 0.66, 0.42), vec3(0.776, 0.949, 0.616), core);
       gl_FragColor = vec4(col, (core + halo) * vAlpha * 0.65);
     }
   }
@@ -99,7 +99,7 @@ const WAVE_FRAG = `
     float crest = smoothstep(-0.3, 0.7, vElev);
     float edgeFade = smoothstep(0.0, 0.25, vUv.x) * (1.0 - smoothstep(0.75, 1.0, vUv.x))
                    * smoothstep(0.0, 0.3, vUv.y) * (1.0 - smoothstep(0.7, 1.0, vUv.y));
-    vec3 col = mix(vec3(0.02, 0.28, 0.18), vec3(0.08, 0.96, 0.52), crest);
+    vec3 col = mix(vec3(0.04, 0.28, 0.22), vec3(0.776, 0.949, 0.616), crest * 0.78);
     float alpha = (linePattern * 0.22 + crest * 0.06) * edgeFade;
     gl_FragColor = vec4(col, alpha);
   }
@@ -129,7 +129,7 @@ export default function ContactNatureCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x031916, 0);
+    renderer.setClearColor(0x041d1a, 0);
     container.appendChild(renderer.domElement);
 
     // 1. Undulating silk emerald canopy ribbon plane (gives Liquid Glass rich refractive motion)

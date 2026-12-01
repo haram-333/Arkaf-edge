@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Poppins, JetBrains_Mono } from "next/font/google";
 import LiquidGlassFilter from "@/components/chrome/LiquidGlassFilter";
 import RouteProgressBar from "@/components/chrome/RouteProgressBar";
-import ForestAmbientBackdrop from "@/components/chrome/ForestAmbientBackdrop";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -35,8 +34,7 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="bg-[#041f1a] text-white antialiased selection:bg-[#14f884] selection:text-[#031916] overflow-x-clip">
-        <ForestAmbientBackdrop />
+      <body className="bg-[#041d1a] text-white antialiased selection:bg-[#C6F29D] selection:text-[#03120b] overflow-x-clip">
         <RouteProgressBar />
         <LiquidGlassFilter />
         {children}

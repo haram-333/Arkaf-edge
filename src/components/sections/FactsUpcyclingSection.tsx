@@ -114,13 +114,13 @@ export default function FactsUpcyclingSection() {
     <section
       id="facts"
       ref={sectionRef}
-      className="relative z-30 bg-[#041f18]/45 text-white py-16 sm:py-24 border-t border-white/10 overflow-hidden"
+      className="relative z-30 bg-[#041d1a] text-white py-16 sm:py-24 border-t border-white/10 overflow-hidden"
     >
-      {/* Subtle atmospheric emerald wash transitioning downward */}
+      {/* Subtle botanical ambient glow harmonizing seamlessly into Phenomenon */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
         style={{
-          background: "linear-gradient(to bottom, transparent, rgba(20,248,132,0.03))",
+          background: "linear-gradient(to bottom, transparent, rgba(198,242,157,0.04))",
         }}
       />
 
@@ -128,18 +128,18 @@ export default function FactsUpcyclingSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
-            <span className="inline-block rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[9.5px] text-[#14f884] mb-4">
+            <span className="inline-block rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[9.5px] text-[#C6F29D] mb-4">
               {FACTS_CONTENT.badge}
             </span>
             <h2 className="text-[clamp(2rem,4.5vw,3.8rem)] font-medium tracking-[-0.035em] leading-[0.98] uppercase">
               <span className="text-white">{FACTS_CONTENT.headlineWhite} </span>
-              <span className="text-[#14f884] neon-text-glow">
+              <span className="text-[#C6F29D] neon-text-glow">
                 {FACTS_CONTENT.headlineGreen}
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-xs sm:text-sm text-[#a8beb8] font-light leading-relaxed">
+          <p className="max-w-md text-xs sm:text-sm text-[#d5eebc]/80 font-light leading-relaxed">
             {FACTS_CONTENT.subtitle}
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function FactsUpcyclingSection() {
           <div className="lg:col-span-8 rounded-[24px] liquid-glass p-5 sm:p-8 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
-                <span className="font-mono-label text-[9px] text-[#14f884] block">
+                <span className="font-mono-label text-[9px] text-[#C6F29D] block">
                   GROWTH INDEX TRAJECTORY (2020 = 100)
                 </span>
                 <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
@@ -170,8 +170,8 @@ export default function FactsUpcyclingSection() {
                     onClick={() => setRegionView(tab.key)}
                     className={`px-3 py-1 rounded-full font-mono-label text-[9px] font-semibold transition-all cursor-pointer ${
                       regionView === tab.key
-                        ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35"
-                        : "border border-white/15 bg-white/5 text-white/70 hover:text-white"
+                        ? "bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50"
+                        : "border border-white/15 bg-white/5 text-white/70 hover:text-[#C6F29D]"
                     }`}
                   >
                     {tab.label}
@@ -190,8 +190,8 @@ export default function FactsUpcyclingSection() {
               >
                 <defs>
                   <linearGradient id="indiaAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#14f884" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#14f884" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#C6F29D" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#C6F29D" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -226,25 +226,25 @@ export default function FactsUpcyclingSection() {
                   }`}
                 />
 
-                {/* Global Curve (Lime Dashed/Soft) */}
+                {/* Global Curve (Soft Mist Sage) */}
                 <path
                   ref={globalPathRef}
                   d={globalD}
                   fill="none"
-                  stroke="#a9f5cf"
+                  stroke="#e3f6cf"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   className={`transition-opacity duration-500 ${
-                    showGlobal ? "opacity-85" : "opacity-15"
+                    showGlobal ? "opacity-80" : "opacity-15"
                   }`}
                 />
 
-                {/* India Curve (Vibrant Neon Emerald) */}
+                {/* India Curve (#C6F29D Accent) */}
                 <path
                   ref={indiaPathRef}
                   d={indiaD}
                   fill="none"
-                  stroke="#14f884"
+                  stroke="#C6F29D"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                   className={`transition-opacity duration-500 ${
@@ -274,7 +274,7 @@ export default function FactsUpcyclingSection() {
                           y1={padTop}
                           x2={cx}
                           y2={H - padBottom}
-                          stroke="rgba(20,248,132,0.35)"
+                          stroke="rgba(198,242,157,0.35)"
                           strokeWidth="1"
                         />
                       )}
@@ -284,8 +284,8 @@ export default function FactsUpcyclingSection() {
                           cx={cx}
                           cy={gy}
                           r={isFocused ? 5.5 : 3.5}
-                          fill="#041f16"
-                          stroke="#a9f5cf"
+                          fill="#041d1a"
+                          stroke="#e3f6cf"
                           strokeWidth="2"
                         />
                       )}
@@ -295,8 +295,8 @@ export default function FactsUpcyclingSection() {
                           cx={cx}
                           cy={iy}
                           r={isFocused ? 6.5 : 4.2}
-                          fill="#14f884"
-                          stroke="#041f16"
+                          fill="#C6F29D"
+                          stroke="#041d1a"
                           strokeWidth="2"
                         />
                       )}
@@ -306,7 +306,7 @@ export default function FactsUpcyclingSection() {
                         y={H - 12}
                         textAnchor="middle"
                         className={`text-[11px] font-mono ${
-                          isFocused ? "fill-[#14f884] font-semibold" : "fill-white/55"
+                          isFocused ? "fill-[#C6F29D] font-semibold" : "fill-white/55"
                         }`}
                       >
                         {pt.year}
@@ -329,12 +329,12 @@ export default function FactsUpcyclingSection() {
             {/* Clean Legend Footer */}
             <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[10px] font-mono-label">
               <div className="flex items-center gap-5">
-                <span className="inline-flex items-center gap-2 text-[#14f884]">
-                  <span className="w-3 h-[3px] rounded-full bg-[#14f884]" />
+                <span className="inline-flex items-center gap-2 text-[#C6F29D]">
+                  <span className="w-3 h-[3px] rounded-full bg-[#C6F29D]" />
                   INDIA CIRCULAR VELOCITY
                 </span>
-                <span className="inline-flex items-center gap-2 text-[#a9f5cf]">
-                  <span className="w-3 h-[2.5px] rounded-full bg-[#a9f5cf]" />
+                <span className="inline-flex items-center gap-2 text-[#e3f6cf]">
+                  <span className="w-3 h-[2.5px] rounded-full bg-[#e3f6cf]" />
                   GLOBAL UPCYCLING INDEX
                 </span>
               </div>
@@ -344,24 +344,20 @@ export default function FactsUpcyclingSection() {
 
           {/* BENTO COLUMN 2 (4 Cols): Dual Stacked Data Bento Cards */}
           <div className="lg:col-span-4 flex flex-col gap-4 sm:gap-5">
-            {FACTS_CONTENT.metrics.map((m, idx) => (
+            {FACTS_CONTENT.metrics.map((m) => (
               <div
                 key={m.label}
                 className="flex-1 rounded-[24px] liquid-glass p-6 sm:p-7 flex flex-col justify-between"
               >
-                <span className="font-mono-label text-[9.5px] text-[#14f884]">
+                <span className="font-mono-label text-[9.5px] text-[#C6F29D]">
                   {m.label}
                 </span>
                 <div className="my-3">
-                  <span
-                    className={`block text-[clamp(2.2rem,4vw,3.4rem)] font-medium tracking-[-0.035em] leading-none ${
-                      idx === 0 ? "text-[#14f884] neon-text-glow" : "text-[#c6f19d]"
-                    }`}
-                  >
+                  <span className="block text-[clamp(2.2rem,4vw,3.4rem)] font-medium tracking-[-0.035em] leading-none text-[#C6F29D] neon-text-glow">
                     {m.value}
                   </span>
                 </div>
-                <p className="text-xs sm:text-[13px] text-[#c7d6d1] font-light leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#d5eebc]/85 font-light leading-relaxed">
                   {m.detail}
                 </p>
               </div>
@@ -385,7 +381,7 @@ export default function FactsUpcyclingSection() {
                   aria-label={img.label}
                   className={`group relative overflow-hidden rounded-[20px] transition-[flex,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none ${
                     isFocused
-                      ? "flex-[3.4] border border-[#14f884]/55 shadow-[0_18px_45px_rgba(20,248,132,0.12)]"
+                      ? "flex-[3.4] border border-[#C6F29D]/60 shadow-[0_18px_45px_rgba(198,242,157,0.12)]"
                       : "flex-[0.65] sm:flex-[0.85] border border-white/12"
                   }`}
                 >
@@ -405,18 +401,18 @@ export default function FactsUpcyclingSection() {
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
                       isFocused ? "opacity-25" : "opacity-65"
                     }`}
-                      style={{
-                        background:
-                          "linear-gradient(180deg, rgba(3,25,22,0.2) 0%, rgba(3,25,22,0.82) 100%)",
-                      }}
-                    />
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(4,29,26,0.2) 0%, rgba(4,29,26,0.85) 100%)",
+                    }}
+                  />
 
-                    <span
-                      className={`absolute bottom-3 left-3 font-mono-label text-[9px] font-semibold px-2.5 py-0.5 rounded-full transition-all duration-500 ${
-                        isFocused
-                          ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35"
-                          : "bg-[#041d14]/75 text-white/60 border border-white/15"
-                      }`}
+                  <span
+                    className={`absolute bottom-3 left-3 font-mono-label text-[9px] font-semibold px-2.5 py-0.5 rounded-full transition-all duration-500 ${
+                      isFocused
+                        ? "bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50"
+                        : "bg-[#041d1a]/75 text-white/60 border border-white/15"
+                    }`}
                   >
                     0{i + 1}
                   </span>

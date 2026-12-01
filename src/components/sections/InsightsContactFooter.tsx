@@ -98,25 +98,25 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
   }, [activeNote]);
 
   return (
-    <div className="relative z-30 text-white">
+    <div className="bg-[#041d1a] text-white">
       <section
         id="insights"
         ref={insightsRef}
-        className={`relative z-30 ${standalone ? "pt-24 sm:pt-28 pb-16 sm:pb-24" : "py-14 sm:py-20 border-t border-white/20"}`}
+        className={`${standalone ? "pt-24 sm:pt-28 pb-16 sm:pb-24" : "py-14 sm:py-20 border-t border-white/20"}`}
       >
         <div className="max-w-[1140px] mx-auto px-5 sm:px-10">
-          <span className="inline-block rounded-full border border-[#14f884]/25 bg-[#072924] font-mono-label text-[10px] text-[#14f884] px-4 py-1.5 mb-4">
+          <span className="inline-block rounded-full border border-[#C6F29D]/30 bg-[#05231d] font-mono-label text-[10px] text-[#C6F29D] px-4 py-1.5 mb-4">
             {EDGE_NOTES_CONTENT.badge}
           </span>
 
           <h2 className="text-[clamp(1.65rem,3.3vw,3.15rem)] font-medium tracking-[-0.035em] uppercase leading-[1.04] mb-3">
             <span className="text-white">{EDGE_NOTES_CONTENT.headlineWhite} </span>
-            <span className="text-[#14f884] neon-text-glow">
+            <span className="text-[#C6F29D] neon-text-glow">
               {EDGE_NOTES_CONTENT.headlineGreen}
             </span>
           </h2>
 
-          <p className="max-w-xl text-xs sm:text-sm text-[#99b3ab] font-light mb-5">
+          <p className="max-w-xl text-xs sm:text-sm text-[#d5eebc]/80 font-light mb-5">
             {EDGE_NOTES_CONTENT.subtitle}
           </p>
 
@@ -124,7 +124,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
             {EDGE_NOTES_CONTENT.intersections.map((topic) => (
               <span
                 key={topic}
-                className="px-3 py-1 rounded-full liquid-glass-pill font-mono-label text-[9.5px] sm:text-[10px] text-[#c7f5dd] tracking-wider"
+                className="px-3 py-1 rounded-full liquid-glass-pill font-mono-label text-[9.5px] sm:text-[10px] text-[#C6F29D] tracking-wider"
               >
                 {topic}
               </span>
@@ -146,12 +146,12 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
                   style={{
                     transitionDelay: cardsVisible && !isHovered ? `${idx * 90}ms` : "0ms",
                   }}
-                  className={`group relative cursor-pointer rounded-[22px] border border-white/25 bg-[#041f16]/78 backdrop-blur-md overflow-hidden p-6 sm:p-7 flex flex-col justify-between min-h-[275px] transition-all duration-500 ease-out focus:outline-none select-none shadow-xl ${
+                  className={`group relative cursor-pointer rounded-[22px] border border-white/25 bg-[#041e1b] overflow-hidden p-6 sm:p-7 flex flex-col justify-between min-h-[275px] transition-all duration-500 ease-out focus:outline-none select-none shadow-xl ${
                     cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}
                 >
                   <div
-                    className="pointer-events-none absolute inset-0 z-10 bg-[#c6f19d] transition-[clip-path] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="pointer-events-none absolute inset-0 z-10 bg-[#C6F29D] transition-[clip-path] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
                       clipPath: isHovered
                         ? "circle(165% at calc(100% - 40px) 40px)"
@@ -164,8 +164,8 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
                       <span
                         className={`font-mono-label text-[9.5px] px-2.5 py-1 rounded-full border transition-colors duration-500 ${
                           isHovered
-                            ? "border-[#051f10]/25 bg-white/45 text-[#051f10] font-semibold"
-                            : "border-[#14f884]/35 bg-[#051a12]/80 text-[#14f884]"
+                            ? "border-[#03120b]/25 bg-white/45 text-[#03120b] font-semibold"
+                            : "border-[#C6F29D]/35 bg-[#041d1a]/80 text-[#C6F29D]"
                         }`}
                       >
                         {note.category}
@@ -174,8 +174,8 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
                       <div
                         className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-500 shrink-0 ${
                           isHovered
-                            ? "bg-[#051f10] text-[#c6f19d] scale-105"
-                            : "bg-[#14f884]/15 text-[#14f884]"
+                            ? "bg-[#03120b] text-[#C6F29D] scale-105"
+                            : "bg-[#C6F29D]/15 text-[#C6F29D]"
                         }`}
                       >
                         <ArrowRight
@@ -188,7 +188,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
 
                     <h3
                       className={`text-[clamp(1.15rem,1.65vw,1.48rem)] font-medium tracking-[-0.025em] leading-[1.24] transition-colors duration-500 ${
-                        isHovered ? "text-[#051f10]" : "text-white"
+                        isHovered ? "text-[#03120b]" : "text-white"
                       }`}
                     >
                       {note.title}
@@ -196,7 +196,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
 
                     <p
                       className={`mt-3 text-[clamp(0.8rem,1vw,0.92rem)] font-light leading-[1.58] transition-colors duration-500 ${
-                        isHovered ? "text-[#0b3322] font-normal" : "text-[#99b0aa]"
+                        isHovered ? "text-[#0b3322] font-normal" : "text-[#d5eebc]/80"
                       }`}
                     >
                       {note.excerpt}
@@ -205,12 +205,12 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
 
                   <div
                     className={`relative z-20 mt-7 pt-3 border-t flex items-center justify-end transition-colors duration-500 ${
-                      isHovered ? "border-[#051f10]/15" : "border-white/10"
+                      isHovered ? "border-[#03120b]/15" : "border-white/10"
                     }`}
                   >
                     <ArrowUpRight
                       className={`w-4 h-4 transition-all duration-500 ${
-                        isHovered ? "text-[#051f10] translate-x-0.5 -translate-y-0.5" : "text-[#14f884]"
+                        isHovered ? "text-[#03120b] translate-x-0.5 -translate-y-0.5" : "text-[#C6F29D]"
                       }`}
                     />
                   </div>
@@ -229,7 +229,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
               ? `circle(165vmax at ${noteOrigin.x} ${noteOrigin.y})`
               : `circle(0px at ${noteOrigin.x} ${noteOrigin.y})`,
           }}
-          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#031c15] text-white will-change-[clip-path] transition-[clip-path] ${
+          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#041d1a] text-white will-change-[clip-path] transition-[clip-path] ${
             noteExpanded
               ? "duration-[1350ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               : "duration-[950ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
@@ -239,12 +239,12 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
             className="pointer-events-none fixed inset-0 opacity-30"
             style={{
               background:
-                "radial-gradient(circle at 25% 20%, rgba(20,248,132,0.2) 0%, transparent 55%), radial-gradient(circle at 80% 80%, rgba(198,241,157,0.12) 0%, transparent 50%)",
+                "radial-gradient(circle at 25% 20%, rgba(198,242,157,0.18) 0%, transparent 55%), radial-gradient(circle at 80% 80%, rgba(198,242,157,0.12) 0%, transparent 50%)",
             }}
           />
 
-          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#031c15]/85 backdrop-blur-xl border-b border-white/10">
-            <span className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884] font-semibold">
+          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#041d1a]/85 backdrop-blur-xl border-b border-white/10">
+            <span className="font-mono-label text-[10px] sm:text-[11px] text-[#C6F29D] font-semibold">
               [ EDGE NOTES — {activeNote.category} ]
             </span>
 
@@ -252,7 +252,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
               type="button"
               onClick={closeNoteOverlay}
               aria-label="Close note"
-              className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[10px] text-white hover:text-[#14f884] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[10px] text-white hover:text-[#C6F29D] cursor-pointer transition-colors"
             >
               <span>CLOSE</span>
               <X className="w-3.5 h-3.5" />
@@ -264,7 +264,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
               noteExpanded ? "opacity-100 delay-300" : "opacity-0"
             }`}
           >
-            <span className="inline-block rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10px] font-semibold px-3.5 py-1 mb-5">
+            <span className="inline-block rounded-full bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[10px] font-semibold px-3.5 py-1 mb-5">
               {activeNote.category}
             </span>
 
@@ -272,11 +272,11 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
               {activeNote.title}
             </h3>
 
-            <p className="mt-6 text-lg sm:text-xl text-[#c6f19d] font-normal leading-relaxed">
+            <p className="mt-6 text-lg sm:text-xl text-[#C6F29D] font-normal leading-relaxed">
               {activeNote.excerpt}
             </p>
 
-            <div className="mt-8 pt-8 border-t border-white/15 text-base sm:text-lg text-[#d8e9e3] font-light leading-[1.82]">
+            <div className="mt-8 pt-8 border-t border-white/15 text-base sm:text-lg text-[#d5eebc]/90 font-light leading-[1.82]">
               <p>{activeNote.fullText}</p>
             </div>
 
@@ -287,7 +287,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
                     key={other.title}
                     type="button"
                     onClick={() => setActiveNote(other)}
-                    className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] hover:border-[#14f884]/60 font-mono-label text-[9.5px] text-[#c7f5dd] cursor-pointer transition-colors"
+                    className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] hover:border-[#C6F29D]/60 font-mono-label text-[9.5px] text-[#C6F29D] cursor-pointer transition-colors"
                   >
                     {other.category} →
                   </button>
@@ -297,7 +297,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
               <button
                 type="button"
                 onClick={closeNoteOverlay}
-                className="rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10.5px] font-semibold px-5 py-2.5 cursor-pointer hover:bg-[#7cd0a5] transition-colors"
+                className="rounded-full bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[10.5px] font-semibold px-5 py-2.5 cursor-pointer hover:bg-[#d5f8b3] transition-colors"
               >
                 BACK TO PAGE
               </button>
@@ -340,7 +340,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
   return (
     <section
       id="contact"
-      className={`relative z-30 overflow-hidden bg-transparent text-white ${
+      className={`relative overflow-hidden bg-[#041d1a] text-white ${
         standalone ? "pt-24 sm:pt-28 pb-16 sm:pb-24" : "border-t border-white/15 py-16 sm:py-24"
       }`}
     >
@@ -350,7 +350,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "linear-gradient(180deg, rgba(3,25,22,0.58) 0%, rgba(4,31,24,0.14) 25%, rgba(4,31,24,0.18) 78%, rgba(3,25,22,0.68) 100%)",
+            "linear-gradient(180deg, rgba(4,29,26,0.85) 0%, rgba(4,29,26,0.22) 25%, rgba(4,29,26,0.22) 78%, rgba(4,29,26,0.92) 100%)",
         }}
       />
 
@@ -358,21 +358,21 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-4 py-1.5 mb-5 sm:mb-6">
-              <Sparkles className="w-3 h-3 text-[#14f884]" />
-              <span className="font-mono-label text-[10px] text-[#14f884]">
+              <Sparkles className="w-3 h-3 text-[#C6F29D]" />
+              <span className="font-mono-label text-[10px] text-[#C6F29D]">
                 09. CONTACT
               </span>
             </div>
 
             <h2 className="text-[clamp(2rem,3.6vw,3.35rem)] font-medium tracking-[-0.035em] leading-[1.03] uppercase">
               <span className="block text-white">YOU BRING</span>
-              <span className="block text-[#14f884] neon-text-glow">
+              <span className="block text-[#C6F29D] neon-text-glow">
                 THE AMBITION.
               </span>
               <span className="block text-white">WE&apos;LL FIND THE EDGE.</span>
             </h2>
 
-            <p className="mt-5 text-sm sm:text-base text-[#cde0da] font-light leading-[1.65] max-w-md">
+            <p className="mt-5 text-sm sm:text-base text-[#d5eebc]/85 font-light leading-[1.65] max-w-md">
               Whether you&apos;re launching something new, rebuilding something old or trying to take a good business somewhere it has never been before:
             </p>
 
@@ -384,7 +384,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               <button
                 type="button"
                 onClick={focusForm}
-                className="inline-flex items-center gap-2 rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[10px] font-semibold px-4 py-2 shadow-[0_4px_12px_rgba(70,148,108,0.20)] hover:bg-[#7cd0a5] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[10px] font-semibold px-4 py-2 shadow-[0_4px_12px_rgba(198,242,157,0.2)] hover:bg-[#d5f8b3] cursor-pointer transition-colors"
               >
                 START A PROJECT
                 <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -395,7 +395,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               <div className="flex items-center gap-2">
                 <a
                   href="mailto:hello@arkafedge.com"
-                  className="font-mono-label text-[11px] text-[#14f884] hover:underline"
+                  className="font-mono-label text-[11px] text-[#C6F29D] hover:underline"
                 >
                   hello@arkafedge.com
                 </a>
@@ -403,12 +403,12 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full liquid-glass-pill text-[9.5px] font-mono text-[#c7f5dd] hover:text-[#14f884] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full liquid-glass-pill text-[9.5px] font-mono text-[#C6F29D] hover:text-white transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3 h-3 text-[#14f884]" />
-                      <span className="text-[#14f884]">COPIED</span>
+                      <Check className="w-3 h-3 text-[#C6F29D]" />
+                      <span className="text-[#C6F29D]">COPIED</span>
                     </>
                   ) : (
                     <>
@@ -427,16 +427,16 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                 <h3 className="text-xl sm:text-2xl font-medium text-white tracking-[-0.025em]">
                   Start a Conversation
                 </h3>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#14f884] shadow-[0_0_10px_#14f884] animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C6F29D] shadow-[0_0_10px_#C6F29D] animate-pulse" />
               </div>
 
               {submitted ? (
                 <div className="py-12 text-center">
-                  <CheckCircle2 className="w-12 h-12 text-[#14f884] mx-auto mb-4" />
+                  <CheckCircle2 className="w-12 h-12 text-[#C6F29D] mx-auto mb-4" />
                   <h4 className="text-2xl font-medium text-white tracking-[-0.025em]">
                     Sent to the Edge.
                   </h4>
-                  <p className="mt-2.5 text-sm sm:text-base text-[#cde0da] font-light max-w-md mx-auto">
+                  <p className="mt-2.5 text-sm sm:text-base text-[#d5eebc]/85 font-light max-w-md mx-auto">
                     Thanks, {name}. We&apos;ll reach out soon at {contactInfo} to explore your {selectedService} initiative.
                   </p>
                   <button
@@ -448,7 +448,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                       setCompany("");
                       setBrief("");
                     }}
-                    className="mt-6 rounded-full liquid-glass-pill px-5 py-2 font-mono-label text-[10px] text-[#14f884] cursor-pointer"
+                    className="mt-6 rounded-full liquid-glass-pill px-5 py-2 font-mono-label text-[10px] text-[#C6F29D] cursor-pointer"
                   >
                     SEND ANOTHER NOTE
                   </button>
@@ -457,7 +457,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-mono-label text-[9.5px] text-[#a9f5cf] mb-1.5">
+                      <label className="block font-mono-label text-[9.5px] text-[#C6F29D] mb-1.5">
                         WHAT SHOULD WE CALL YOU?
                       </label>
                       <input
@@ -467,12 +467,12 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Name"
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#14f884] focus:bg-[#04241c]/60 focus:outline-none transition-all"
+                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#C6F29D] focus:bg-[#04241c]/60 focus:outline-none transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-mono-label text-[9.5px] text-[#a9f5cf] mb-1.5">
+                      <label className="block font-mono-label text-[9.5px] text-[#C6F29D] mb-1.5">
                         WHERE CAN WE REACH YOU?
                       </label>
                       <input
@@ -481,13 +481,13 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                         value={contactInfo}
                         onChange={(e) => setContactInfo(e.target.value)}
                         placeholder="Email / Phone"
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#14f884] focus:bg-[#04241c]/60 focus:outline-none transition-all"
+                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#C6F29D] focus:bg-[#04241c]/60 focus:outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-mono-label text-[9.5px] text-[#a9f5cf] mb-1.5">
+                    <label className="block font-mono-label text-[9.5px] text-[#C6F29D] mb-1.5">
                       TELL US ABOUT THE COMPANY.
                     </label>
                     <input
@@ -495,12 +495,12 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Company"
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#14f884] focus:bg-[#04241c]/60 focus:outline-none transition-all"
+                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#C6F29D] focus:bg-[#04241c]/60 focus:outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-mono-label text-[9.5px] text-[#a9f5cf] mb-2">
+                    <label className="block font-mono-label text-[9.5px] text-[#C6F29D] mb-2">
                       WHAT ARE WE BUILDING TOGETHER?
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -513,8 +513,8 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                             onClick={() => setSelectedService(chip)}
                             className={`px-3.5 py-1.5 rounded-full font-mono-label text-[9px] sm:text-[9.5px] font-medium transition-all cursor-pointer ${
                               active
-                                ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/40 font-semibold shadow-[0_4px_12px_rgba(70,148,108,0.20)]"
-                                : "liquid-glass-pill text-white/75 hover:text-[#14f884]"
+                                ? "bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 font-semibold shadow-[0_4px_12px_rgba(198,242,157,0.2)]"
+                                : "liquid-glass-pill text-white/75 hover:text-[#C6F29D]"
                             }`}
                           >
                             {chip}
@@ -525,7 +525,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                   </div>
 
                   <div>
-                    <label className="block font-mono-label text-[9.5px] text-[#a9f5cf] mb-1.5">
+                    <label className="block font-mono-label text-[9.5px] text-[#C6F29D] mb-1.5">
                       FORGET THE FORMAL BRIEF. WHAT&apos;S THE PROBLEM YOU&apos;RE TRYING TO SOLVE?
                     </label>
                     <textarea
@@ -533,14 +533,14 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
                       placeholder="Tell us everything..."
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#14f884] focus:bg-[#04241c]/60 focus:outline-none transition-all resize-none"
+                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-sm text-white placeholder:text-white/35 hover:border-white/30 focus:border-[#C6F29D] focus:bg-[#04241c]/60 focus:outline-none transition-all resize-none"
                     />
                   </div>
 
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#6bbf94] hover:bg-[#7cd0a5] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[11px] sm:text-xs font-semibold px-7 py-4 neon-box-glow hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#C6F29D] hover:bg-[#d5f8b3] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[11px] sm:text-xs font-semibold px-7 py-4 neon-box-glow hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
                     >
                       <span>SEND IT TO THE EDGE</span>
                       <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -558,7 +558,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
 export default function InsightsContactFooter() {
   return (
-    <div className="relative z-30 text-white">
+    <div className="bg-[#041d1a] text-white">
       <EdgeNotesSection />
       <ContactSection />
       <FooterSection />

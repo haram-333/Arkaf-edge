@@ -172,19 +172,19 @@ export default function ImpactFoundersSection() {
     <section
       id="impact"
       ref={sectionRef}
-      className="relative z-30 bg-transparent text-white border-t border-b border-white/20"
+      className="relative bg-[#041d1a] text-white border-t border-b border-white/20"
     >
       {/* =========================================================================
           PART 1: IMPACT & NUMBERS COUNTER
       ========================================================================= */}
       <div className="max-w-[1140px] mx-auto px-5 sm:px-10 pt-12 sm:pt-16 pb-10 sm:pb-12">
         <div className="text-center mb-7 sm:mb-9">
-          <p className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884] mb-1.5 sm:mb-2">
+          <p className="font-mono-label text-[10px] sm:text-[11px] text-[#C6F29D] mb-1.5 sm:mb-2">
             06. IMPACT &amp; NUMBERS
           </p>
           <h2 className="text-[clamp(1.75rem,3.4vw,2.9rem)] font-medium tracking-[-0.035em] uppercase leading-tight">
             <span className="text-white">MEASURED BY </span>
-            <span className="text-[#14f884] neon-text-glow">RESULTS.</span>
+            <span className="text-[#C6F29D] neon-text-glow">RESULTS.</span>
           </h2>
         </div>
 
@@ -192,17 +192,17 @@ export default function ImpactFoundersSection() {
           {IMPACT_STATS.map((stat, idx) => (
             <div
               key={stat.label}
-              className="rounded-[18px] liquid-glass py-5 sm:py-6 px-3 sm:px-4 text-center hover:border-[#14f884]/55 transition-colors"
+              className="rounded-[18px] liquid-glass py-5 sm:py-6 px-3 sm:px-4 text-center hover:border-[#C6F29D]/55 transition-colors"
             >
               <span
                 ref={(el) => {
                   numberRefs.current[idx] = el;
                 }}
-                className="block text-[clamp(1.85rem,3.6vw,3.1rem)] font-medium text-[#14f884] neon-text-glow tracking-[-0.03em] leading-none"
+                className="block text-[clamp(1.85rem,3.6vw,3.1rem)] font-medium text-[#C6F29D] neon-text-glow tracking-[-0.03em] leading-none"
               >
                 {stat.display}
               </span>
-              <span className="mt-1.5 block font-mono-label text-[8.5px] sm:text-[9.5px] text-[#c7d6d1]">
+              <span className="mt-1.5 block font-mono-label text-[8.5px] sm:text-[9.5px] text-[#d5eebc]/85">
                 {stat.label}
               </span>
             </div>
@@ -212,20 +212,16 @@ export default function ImpactFoundersSection() {
 
       {/* =========================================================================
           PART 3: INTERACTIVE FOUNDER CARDS
-          - Exact doc heading (NO patronizing hover guide text!)
-          - Slow, silky circular wave on hover (1200ms)
-          - Responsive mobile auto-height + CSS Grid crossfade (zero clipping!)
-          - Clicking launches slow 1.35s full-viewport circular-wave monograph
       ========================================================================= */}
       <div className="max-w-[1140px] mx-auto px-5 sm:px-10 py-10 sm:py-16">
         <div className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 font-mono-label text-[10px] text-[#14f884] mb-2 uppercase">
+          <div className="inline-flex items-center gap-2 font-mono-label text-[10px] text-[#C6F29D] mb-2 uppercase">
             <Sparkles className="w-3.5 h-3.5" />
             <span>THE FOUNDERS</span>
           </div>
           <h3 className="text-2xl sm:text-4xl font-medium uppercase tracking-[-0.035em]">
             <span className="text-white">TWO JOURNEYS. </span>
-            <span className="text-[#14f884] neon-text-glow">ONE EDGE.</span>
+            <span className="text-[#C6F29D] neon-text-glow">ONE EDGE.</span>
           </h3>
         </div>
 
@@ -242,7 +238,7 @@ export default function ImpactFoundersSection() {
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => e.key === "Enter" && openFounderOverlay(founder)}
-                className="group relative rounded-[24px] sm:rounded-[28px] border border-white/20 bg-[#041f16]/80 backdrop-blur-md overflow-hidden p-6 sm:p-8 lg:p-9 min-h-[430px] h-auto md:h-[600px] lg:h-[615px] flex flex-col justify-between transition-all duration-700 shadow-2xl cursor-pointer select-none focus:outline-none"
+                className="group relative rounded-[24px] sm:rounded-[28px] border border-white/20 bg-[#051e17] overflow-hidden p-6 sm:p-8 lg:p-9 min-h-[430px] h-auto md:h-[600px] lg:h-[615px] flex flex-col justify-between transition-all duration-700 shadow-2xl cursor-pointer select-none focus:outline-none"
               >
                 {/* Visual Background Photography Layer */}
                 <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -253,12 +249,12 @@ export default function ImpactFoundersSection() {
                     className="object-cover opacity-20 group-hover:opacity-10 scale-100 group-hover:scale-105 transition-all duration-1000 ease-out"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#031914] via-[#041f16]/80 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#041d1a] via-[#051e17]/80 to-transparent" />
                 </div>
 
-                {/* Slow & Smooth Circular Wave Fill on Hover (1200ms) */}
+                {/* Slow & Smooth Circular Wave Fill on Hover */}
                 <div
-                  className="pointer-events-none absolute inset-0 z-10 bg-[#c6f19d] transition-[clip-path] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="pointer-events-none absolute inset-0 z-10 bg-[#C6F29D] transition-[clip-path] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
                     clipPath: isHovered
                       ? "circle(165% at calc(100% - 56px) 56px)"
@@ -271,8 +267,8 @@ export default function ImpactFoundersSection() {
                   <span
                     className={`font-mono-label text-[10px] sm:text-[11px] font-semibold px-3 py-1 rounded-full border transition-colors duration-700 ${
                       isHovered
-                        ? "border-[#051f10]/30 bg-white/45 text-[#051f10]"
-                        : "border-[#14f884]/40 bg-[#051a12]/80 text-[#14f884]"
+                        ? "border-[#03120b]/30 bg-white/45 text-[#03120b]"
+                        : "border-[#C6F29D]/40 bg-[#041d1a]/80 text-[#C6F29D]"
                     }`}
                   >
                     {founder.tag}
@@ -281,8 +277,8 @@ export default function ImpactFoundersSection() {
                   <div
                     className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-700 shadow-md ${
                       isHovered
-                        ? "bg-[#051f10] text-[#7cc9a0] scale-105"
-                        : "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 shadow-[0_4px_12px_rgba(70,148,108,0.22)]"
+                        ? "bg-[#03120b] text-[#C6F29D] scale-105"
+                        : "bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 shadow-[0_4px_12px_rgba(198,242,157,0.2)]"
                     }`}
                   >
                     <ArrowRight
@@ -297,7 +293,7 @@ export default function ImpactFoundersSection() {
                 <div className="relative z-20 mt-auto">
                   <h4
                     className={`text-2xl sm:text-3xl font-medium uppercase tracking-[-0.03em] transition-colors duration-700 ${
-                      isHovered ? "text-[#051f10]" : "text-white"
+                      isHovered ? "text-[#03120b]" : "text-white"
                     }`}
                   >
                     {founder.name}
@@ -305,7 +301,7 @@ export default function ImpactFoundersSection() {
 
                   <p
                     className={`mt-1 font-mono-label text-[11px] sm:text-[12px] italic transition-colors duration-700 ${
-                      isHovered ? "text-[#0b3322] font-semibold" : "text-[#c7f5dd]/90"
+                      isHovered ? "text-[#0b3322] font-semibold" : "text-[#C6F29D]"
                     }`}
                   >
                     &ldquo;{founder.hook}&rdquo;
@@ -321,14 +317,14 @@ export default function ImpactFoundersSection() {
                           : "opacity-100 translate-y-0 pointer-events-auto"
                       }`}
                     >
-                      <p className="text-xs sm:text-sm font-light leading-relaxed text-[#a8beb8]">
+                      <p className="text-xs sm:text-sm font-light leading-relaxed text-[#d5eebc]/85">
                         {founder.preview}
                       </p>
                       <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
                         <span className="font-mono-label text-[9.5px] text-white/50">
                           {founder.role}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-[#14f884]" />
+                        <ArrowUpRight className="w-4 h-4 text-[#C6F29D]" />
                       </div>
                     </div>
 
@@ -340,20 +336,20 @@ export default function ImpactFoundersSection() {
                           : "opacity-0 translate-y-3 pointer-events-none"
                       }`}
                     >
-                      <div className="space-y-1.5 text-[11px] sm:text-[12px] text-[#051f10] font-medium leading-snug sm:leading-relaxed">
+                      <div className="space-y-1.5 text-[11px] sm:text-[12px] text-[#03120b] font-medium leading-snug sm:leading-relaxed">
                         {founder.revealedHighlights.map((hl, i) => (
                           <div key={i} className="flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#051f10] shrink-0 mt-1.5" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#03120b] shrink-0 mt-1.5" />
                             <span>{hl}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#051f10]/15 flex items-center justify-between gap-2">
-                        <span className="font-mono-label text-[9.5px] text-[#051f10]/70">
+                      <div className="mt-4 pt-3 border-t border-[#03120b]/15 flex items-center justify-between gap-2">
+                        <span className="font-mono-label text-[9.5px] text-[#03120b]/75">
                           {founder.role}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-[#051f10] stroke-[2.5]" />
+                        <ArrowUpRight className="w-4 h-4 text-[#03120b] stroke-[2.5]" />
                       </div>
                     </div>
                   </div>
@@ -366,48 +362,46 @@ export default function ImpactFoundersSection() {
 
       {/* =========================================================================
           PART 2: ABOUT — OPEN ARCHITECTURAL PROSE + LUMINOUS CONVERGENCE SPINE
-          - Frameless sculptural typography (zero admin filter boxes or truncated text!)
-          - Scroll-drawn central emerald spine tracing two paths merging into one edge
       ========================================================================= */}
-      <div className="relative border-t border-white/10 bg-gradient-to-b from-[#031916]/35 via-[#041f18]/30 to-[#041f18]/45 py-16 sm:py-24 overflow-hidden">
+      <div className="relative border-t border-white/10 bg-gradient-to-b from-[#041d1a] via-[#051e18] to-[#041d1a] py-16 sm:py-24 overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-35"
           style={{
             background:
-              "radial-gradient(ellipse 65% 40% at 50% 10%, rgba(20,248,132,0.08) 0%, transparent 70%)",
+              "radial-gradient(ellipse 65% 40% at 50% 10%, rgba(198,242,157,0.08) 0%, transparent 70%)",
           }}
         />
 
         <div className="relative z-10 max-w-[1140px] mx-auto px-5 sm:px-10">
-          {/* Open Manifesto Header — Zero boxed clutter */}
+          {/* Open Manifesto Header */}
           <div className="max-w-4xl">
-            <span className="inline-block font-mono-label text-[10px] text-[#14f884] tracking-[0.2em] mb-4">
+            <span className="inline-block font-mono-label text-[10px] text-[#C6F29D] tracking-[0.2em] mb-4">
               ABOUT
             </span>
 
             <h2 className="text-[clamp(1.85rem,4.2vw,3.75rem)] font-medium uppercase tracking-[-0.038em] leading-[1.03]">
               <span className="block text-white">{ABOUT_CONTENT.sublead.split(".")[0]}.</span>
-              <span className="block text-[#14f884] neon-text-glow">
+              <span className="block text-[#C6F29D] neon-text-glow">
                 We were built through detours.
               </span>
             </h2>
           </div>
 
-          {/* Spacious 2-Column Editorial Narrative (ZERO crushed boxes) */}
+          {/* Spacious 2-Column Editorial Narrative */}
           <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-14 sm:pb-16 border-b border-white/10">
-            <p className="lg:col-span-6 text-base sm:text-lg text-[#cde0da] font-light leading-[1.72]">
+            <p className="lg:col-span-6 text-base sm:text-lg text-[#d5eebc]/90 font-light leading-[1.72]">
               {ABOUT_CONTENT.body}
             </p>
 
-            <div className="lg:col-span-6 lg:border-l lg:border-[#14f884]/30 lg:pl-8 space-y-2.5">
-              <p className="text-sm sm:text-base text-[#9abbb0] font-light">
+            <div className="lg:col-span-6 lg:border-l lg:border-[#C6F29D]/30 lg:pl-8 space-y-2.5">
+              <p className="text-sm sm:text-base text-[#d5eebc]/75 font-light">
                 {ABOUT_CONTENT.sharedIdeaLabel}
               </p>
               <div className="space-y-1">
                 <p className="text-xl sm:text-2xl font-semibold text-white tracking-[-0.025em]">
                   {ABOUT_CONTENT.sharedIdeaPillars[0]}
                 </p>
-                <p className="text-xl sm:text-2xl font-semibold text-[#14f884] tracking-[-0.025em]">
+                <p className="text-xl sm:text-2xl font-semibold text-[#C6F29D] tracking-[-0.025em]">
                   {ABOUT_CONTENT.sharedIdeaPillars[1]}
                 </p>
               </div>
@@ -418,24 +412,24 @@ export default function ImpactFoundersSection() {
           <div ref={timelineWrapRef} className="relative pt-14 sm:pt-18">
             {/* Top Track Legend Labels */}
             <div className="hidden md:grid grid-cols-2 gap-16 mb-10 text-xs font-mono-label">
-              <div className="text-right pr-6 text-[#8eb6a8]">ANURAG RAVIKUMAR</div>
-              <div className="text-left pl-6 text-[#8eb6a8]">FAIYAZ ANSARI</div>
+              <div className="text-right pr-6 text-[#C6F29D]/75">ANURAG RAVIKUMAR</div>
+              <div className="text-left pl-6 text-[#C6F29D]/75">FAIYAZ ANSARI</div>
             </div>
 
             {/* Vertical Spine Conduit capped above Convergence Keystone */}
             <div className="relative">
               {/* Background static track */}
               <div className="absolute left-3 md:left-1/2 top-2 bottom-0 w-[1.5px] bg-white/10 -translate-x-1/2" />
-              {/* Active scroll-drawn emerald laser line */}
+              {/* Active scroll-drawn pine glow spine line */}
               <div
                 ref={spineProgressRef}
                 style={{ transformOrigin: "top center" }}
-                className="absolute left-3 md:left-1/2 top-2 bottom-0 w-[2px] bg-gradient-to-b from-[#14f884] via-[#14f884] to-[#c6f19d] shadow-[0_0_14px_rgba(20,248,132,0.85)] -translate-x-1/2 will-change-transform"
+                className="absolute left-3 md:left-1/2 top-2 bottom-0 w-[2px] bg-[#C6F29D] shadow-[0_0_14px_rgba(198,242,157,0.7)] -translate-x-1/2 will-change-transform"
               />
-              {/* Terminal convergence node anchored right at spine end */}
+              {/* Terminal convergence node */}
               <span
                 aria-hidden="true"
-                className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10 w-3.5 h-3.5 rounded-full bg-[#14f884] border-2 border-[#041f18] shadow-[0_0_16px_rgba(20,248,132,0.9)]"
+                className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10 w-3.5 h-3.5 rounded-full bg-[#C6F29D] border-2 border-[#041d1a] shadow-[0_0_14px_rgba(198,242,157,0.8)]"
               />
 
               <div className="space-y-10 sm:space-y-12 pb-10 sm:pb-14">
@@ -459,8 +453,8 @@ export default function ImpactFoundersSection() {
                       <div
                         className={`absolute left-3 md:left-1/2 top-2 -translate-x-1/2 z-10 w-3 h-3 rounded-full border transition-all duration-500 ${
                           isActive
-                            ? "bg-[#14f884] border-white scale-125 shadow-[0_0_16px_#14f884]"
-                            : "bg-[#041f16] border-[#14f884]/75 group-hover:bg-[#14f884]"
+                            ? "bg-[#C6F29D] border-white scale-125 shadow-[0_0_14px_#C6F29D]"
+                            : "bg-[#041d1a] border-[#C6F29D]/75 group-hover:bg-[#C6F29D]"
                         }`}
                       />
 
@@ -472,10 +466,9 @@ export default function ImpactFoundersSection() {
                       >
                         {isLeft && (
                           <div className="relative transition-transform duration-500 group-hover:-translate-x-1">
-                            {/* Subtle horizontal connector line on desktop */}
                             <div
                               className={`hidden md:block absolute top-3.5 -right-8 w-8 h-[1px] transition-colors duration-500 ${
-                                isActive ? "bg-[#14f884]" : "bg-white/15 group-hover:bg-[#14f884]/60"
+                                isActive ? "bg-[#C6F29D]" : "bg-white/15 group-hover:bg-[#C6F29D]/60"
                               }`}
                             />
                             <div className="flex flex-wrap items-center md:justify-end gap-2.5 mb-1.5">
@@ -485,14 +478,14 @@ export default function ImpactFoundersSection() {
                               <span className="font-mono-label text-[10px] text-white/50">
                                 {item.badge}
                               </span>
-                              <span className="font-mono-label text-[10.5px] font-semibold text-[#14f884]">
+                              <span className="font-mono-label text-[10.5px] font-semibold text-[#C6F29D]">
                                 {item.year}
                               </span>
                             </div>
-                            <h3 className="text-xl sm:text-2xl font-medium text-white group-hover:text-[#c6f19d] transition-colors leading-tight tracking-[-0.025em]">
+                            <h3 className="text-xl sm:text-2xl font-medium text-white group-hover:text-[#C6F29D] transition-colors leading-tight tracking-[-0.025em]">
                               {item.title}
                             </h3>
-                            <p className="mt-2 text-sm sm:text-[15px] text-[#b8cec6] font-light leading-relaxed md:ml-auto max-w-md">
+                            <p className="mt-2 text-sm sm:text-[15px] text-[#d5eebc]/80 font-light leading-relaxed md:ml-auto max-w-md">
                               {item.subtitle}
                             </p>
                           </div>
@@ -509,11 +502,11 @@ export default function ImpactFoundersSection() {
                           <div className="relative transition-transform duration-500 group-hover:translate-x-1">
                             <div
                               className={`hidden md:block absolute top-3.5 -left-8 w-8 h-[1px] transition-colors duration-500 ${
-                                isActive ? "bg-[#14f884]" : "bg-white/15 group-hover:bg-[#14f884]/60"
+                                isActive ? "bg-[#C6F29D]" : "bg-white/15 group-hover:bg-[#C6F29D]/60"
                               }`}
                             />
                             <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
-                              <span className="font-mono-label text-[10.5px] font-semibold text-[#14f884]">
+                              <span className="font-mono-label text-[10.5px] font-semibold text-[#C6F29D]">
                                 {item.year}
                               </span>
                               <span className="font-mono-label text-[10px] text-white/50">
@@ -523,10 +516,10 @@ export default function ImpactFoundersSection() {
                                 · {item.founderName}
                               </span>
                             </div>
-                            <h3 className="text-xl sm:text-2xl font-medium text-white group-hover:text-[#c6f19d] transition-colors leading-tight tracking-[-0.025em]">
+                            <h3 className="text-xl sm:text-2xl font-medium text-white group-hover:text-[#C6F29D] transition-colors leading-tight tracking-[-0.025em]">
                               {item.title}
                             </h3>
-                            <p className="mt-2 text-sm sm:text-[15px] text-[#b8cec6] font-light leading-relaxed max-w-md">
+                            <p className="mt-2 text-sm sm:text-[15px] text-[#d5eebc]/80 font-light leading-relaxed max-w-md">
                               {item.subtitle}
                             </p>
                           </div>
@@ -538,17 +531,17 @@ export default function ImpactFoundersSection() {
               </div>
             </div>
 
-            {/* Luminous Convergence Keystone — Spacious architectural glass card below spine */}
+            {/* Luminous Convergence Keystone */}
             {convergenceBeat && (
               <div className="convergence-beat relative pt-12 sm:pt-16 flex justify-center">
                 <div className="w-full max-w-2xl rounded-2xl sm:rounded-[24px] liquid-glass px-6 sm:px-10 py-6 sm:py-8 text-left sm:text-center">
-                  <span className="inline-block font-mono-label text-[10px] text-[#14f884] tracking-[0.2em] mb-2">
+                  <span className="inline-block font-mono-label text-[10px] text-[#C6F29D] tracking-[0.2em] mb-2">
                     {convergenceBeat.badge}
                   </span>
                   <p className="text-lg sm:text-2xl font-semibold text-white tracking-[-0.025em] leading-snug">
                     {convergenceBeat.title}
                   </p>
-                  <p className="mt-2.5 text-sm sm:text-[15px] text-[#c7d6d1] font-light leading-relaxed max-w-xl sm:mx-auto">
+                  <p className="mt-2.5 text-sm sm:text-[15px] text-[#d5eebc]/85 font-light leading-relaxed max-w-xl sm:mx-auto">
                     {convergenceBeat.subtitle}
                   </p>
                 </div>
@@ -562,35 +555,35 @@ export default function ImpactFoundersSection() {
           PART 4: OUR VISION BANNER
       ========================================================================= */}
       <div className="max-w-[1140px] mx-auto px-5 sm:px-10 pb-12 sm:pb-16">
-        <div className="rounded-[22px] border border-[#14f884]/35 bg-[#031c15]/85 backdrop-blur-md p-7 sm:p-12 text-center relative overflow-hidden shadow-2xl">
+        <div className="rounded-[22px] border border-[#C6F29D]/30 bg-[#05221d] p-7 sm:p-12 text-center relative overflow-hidden shadow-2xl">
           <div
             className="pointer-events-none absolute inset-0 opacity-25"
             style={{
               background:
-                "radial-gradient(ellipse at 50% 50%, rgba(20,248,132,0.4) 0%, transparent 70%)",
+                "radial-gradient(ellipse at 50% 50%, rgba(198,242,157,0.32) 0%, transparent 70%)",
             }}
           />
           <div className="relative z-10 max-w-3xl mx-auto">
-            <span className="inline-block rounded-full border border-[#14f884]/40 bg-[#051a12] px-3.5 py-1 font-mono-label text-[9.5px] text-[#14f884] mb-3.5">
+            <span className="inline-block rounded-full border border-[#C6F29D]/40 bg-[#041d1a] px-3.5 py-1 font-mono-label text-[9.5px] text-[#C6F29D] mb-3.5">
               OUR VISION
             </span>
             <h4 className="text-xl sm:text-3xl font-medium tracking-[-0.03em] text-white uppercase leading-snug">
               {VISION_CONTENT.headline}
             </h4>
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-5 font-mono-label text-[10.5px] sm:text-xs text-[#a9f5cf]">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-5 font-mono-label text-[10.5px] sm:text-xs text-[#C6F29D]">
               {VISION_CONTENT.pillars.map((p) => (
                 <span
                   key={p}
-                  className="flex items-center gap-1.5 bg-[#05261f]/80 px-3 py-1 rounded-full border border-[#14f884]/25"
+                  className="flex items-center gap-1.5 bg-[#041d1a]/80 px-3 py-1 rounded-full border border-[#C6F29D]/25"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#14f884]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C6F29D]" />
                   {p}
                 </span>
               ))}
             </div>
 
-            <p className="mt-6 pt-5 border-t border-white/10 text-xs sm:text-sm text-[#c5ded5] font-light leading-relaxed italic">
+            <p className="mt-6 pt-5 border-t border-white/10 text-xs sm:text-sm text-[#d5eebc]/85 font-light leading-relaxed italic">
               &ldquo;{VISION_CONTENT.quote}&rdquo;
             </p>
           </div>
@@ -598,8 +591,7 @@ export default function ImpactFoundersSection() {
       </div>
 
       {/* =========================================================================
-          PART 5: SLOW, SILKY FULL-VIEWPORT CIRCULAR-WAVE BIOGRAPHY OVERLAY
-          1.35s smooth circular flood from exact click coordinates
+          PART 5: FULL-VIEWPORT CIRCULAR-WAVE BIOGRAPHY OVERLAY
       ========================================================================= */}
       {activeFounder && (
         <div
@@ -609,7 +601,7 @@ export default function ImpactFoundersSection() {
               ? `circle(165vmax at ${expandOrigin.x} ${expandOrigin.y})`
               : `circle(0px at ${expandOrigin.x} ${expandOrigin.y})`,
           }}
-          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#031c15] text-white will-change-[clip-path] transition-[clip-path] ${
+          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#041d1a] text-white will-change-[clip-path] transition-[clip-path] ${
             isExpanded
               ? "duration-[1350ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               : "duration-[950ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
@@ -619,12 +611,12 @@ export default function ImpactFoundersSection() {
             className="pointer-events-none fixed inset-0 opacity-30"
             style={{
               background:
-                "radial-gradient(circle at 20% 20%, rgba(20,248,132,0.22) 0%, transparent 55%), radial-gradient(circle at 85% 85%, rgba(198,241,157,0.12) 0%, transparent 50%)",
+                "radial-gradient(circle at 20% 20%, rgba(198,242,157,0.18) 0%, transparent 55%), radial-gradient(circle at 85% 85%, rgba(198,242,157,0.12) 0%, transparent 50%)",
             }}
           />
 
-          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#031c15]/85 backdrop-blur-xl border-b border-white/10">
-            <span className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884] font-semibold">
+          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#041d1a]/85 backdrop-blur-xl border-b border-white/10">
+            <span className="font-mono-label text-[10px] sm:text-[11px] text-[#C6F29D] font-semibold">
               [ {activeFounder.role} — {activeFounder.name} ]
             </span>
 
@@ -632,7 +624,7 @@ export default function ImpactFoundersSection() {
               type="button"
               onClick={closeFounderOverlay}
               aria-label="Close biography"
-              className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[10px] text-white hover:text-[#14f884] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[10px] text-white hover:text-[#C6F29D] cursor-pointer transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -652,8 +644,8 @@ export default function ImpactFoundersSection() {
                   className="object-cover opacity-80"
                   sizes="(max-width: 1024px) 100vw, 420px"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#031c15] via-[#031c15]/30 to-transparent" />
-                <span className="absolute bottom-4 left-4 rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[9.5px] font-semibold px-3 py-1">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#041d1a] via-[#041d1a]/30 to-transparent" />
+                <span className="absolute bottom-4 left-4 rounded-full bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[9.5px] font-semibold px-3 py-1">
                   {activeFounder.tag}
                 </span>
               </div>
@@ -662,13 +654,13 @@ export default function ImpactFoundersSection() {
                 <h3 className="text-3xl sm:text-5xl font-medium text-white uppercase tracking-[-0.035em] leading-none">
                   {activeFounder.name}
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-[#c6f19d] italic font-medium leading-snug">
+                <p className="mt-3 text-sm sm:text-base text-[#C6F29D] italic font-medium leading-snug">
                   &ldquo;{activeFounder.hook}&rdquo;
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[#d8e9e3] font-light leading-[1.78]">
+            <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[#d5eebc]/90 font-light leading-[1.78]">
               {activeFounder.bio.map((paragraph, i) => (
                 <p
                   key={i}
@@ -676,7 +668,7 @@ export default function ImpactFoundersSection() {
                     i === 0
                       ? "text-white font-normal text-lg sm:text-xl leading-relaxed"
                       : i === activeFounder.bio.length - 1
-                      ? "text-[#c6f19d] font-medium pt-4 border-t border-white/10"
+                      ? "text-[#C6F29D] font-medium pt-4 border-t border-white/10"
                       : ""
                   }
                 >
@@ -690,7 +682,7 @@ export default function ImpactFoundersSection() {
                     key={other.name}
                     type="button"
                     onClick={() => setActiveFounder(other)}
-                    className="inline-flex items-center gap-2 font-mono-label text-[10.5px] text-[#14f884] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-2 font-mono-label text-[10.5px] text-[#C6F29D] hover:underline cursor-pointer"
                   >
                     {other.name}
                     <ArrowRight className="w-3.5 h-3.5" />

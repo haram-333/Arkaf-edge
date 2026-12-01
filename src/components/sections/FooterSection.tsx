@@ -118,7 +118,7 @@ export default function FooterSection() {
       ref={footerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative z-30 overflow-hidden bg-[#031916] text-[#d5eebc] select-none"
+      className="relative overflow-hidden bg-[#041d1a] text-[#d5eebc] select-none"
       style={
         {
           "--fx": "50%",
@@ -153,17 +153,17 @@ export default function FooterSection() {
         />
       </div>
 
-      {/* Atmospheric Forest Vignettes & Seamless Botanical Top Transition */}
+      {/* Atmospheric Forest Vignettes & Top Transition From Contact Section */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,25,22,0.88)_0%,rgba(4,31,24,0.78)_18%,rgba(5,29,20,0.68)_38%,rgba(11,35,22,0.46)_60%,rgba(8,29,18,0.68)_80%,rgba(5,26,17,0.92)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#041d1a_0%,rgba(4,29,26,0.94)_18%,rgba(5,26,18,0.84)_36%,rgba(8,31,20,0.48)_58%,rgba(6,22,15,0.72)_78%,rgba(3,14,10,0.96)_100%)]"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           background:
-            "radial-gradient(680px circle at var(--fx) var(--fy), rgba(198, 241, 157, 0.14), rgba(20, 248, 132, 0.05) 38%, transparent 72%)",
+            "radial-gradient(680px circle at var(--fx) var(--fy), rgba(198, 242, 157, 0.14), rgba(198, 242, 157, 0.04) 38%, transparent 72%)",
         }}
       />
 
@@ -181,13 +181,13 @@ export default function FooterSection() {
             />
           </div>
 
-          <h2 className="text-[clamp(1.85rem,4.1vw,3.1rem)] font-medium tracking-[-0.04em] leading-[1.02] text-[#c6f19d]">
+          <h2 className="text-[clamp(1.85rem,4.1vw,3.1rem)] font-medium tracking-[-0.04em] leading-[1.02] text-[#C6F29D]">
             Growth Should Leave
             <br />
             Something Better Behind.
           </h2>
 
-          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#c6f19d]/85 max-w-[460px] mx-auto leading-[1.45] tracking-[-0.015em]">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#C6F29D]/85 max-w-[460px] mx-auto leading-[1.45] tracking-[-0.015em]">
             The next generation of great companies won&apos;t be measured only by how
             much they grow — but by what grows because they existed.
           </p>
@@ -201,10 +201,10 @@ export default function FooterSection() {
                   scrollToTarget("#contact");
                 }
               }}
-              className="group inline-flex items-center gap-4 rounded-[8px] bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 pl-5 pr-2 py-2 font-mono-label text-[11px] font-semibold tracking-[0.14em] shadow-[0_10px_28px_rgba(0,0,0,0.4)] hover:bg-[#7cd0a5] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+              className="group inline-flex items-center gap-4 rounded-[8px] bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 pl-5 pr-2 py-2 font-mono-label text-[11px] font-semibold tracking-[0.14em] shadow-[0_10px_28px_rgba(0,0,0,0.4)] hover:bg-[#d5f8b3] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
             >
               <span>LET&apos;S TALK</span>
-              <span className="w-7 h-7 rounded-[5px] bg-[#03120b] text-[#7cc9a0] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+              <span className="w-7 h-7 rounded-[5px] bg-[#03120b] text-[#C6F29D] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
                 <ChevronRight className="w-4 h-4 stroke-[2.5]" />
               </span>
             </Link>
@@ -229,9 +229,9 @@ export default function FooterSection() {
             aria-label="Scroll back to top"
             className="cursor-pointer w-full text-center transition-transform duration-700 ease-out group-hover/brand:scale-[1.008]"
           >
-            <span className="inline-block text-[clamp(2.8rem,15.2vw,14.2rem)] font-medium leading-[1.12] pb-[0.08em] tracking-[-0.055em] lowercase whitespace-nowrap text-[#c6f19d] drop-shadow-[0_12px_36px_rgba(2,14,10,0.55)] transition-colors duration-500 group-hover/brand:text-[#d6f9b0]">
+            <span className="inline-block text-[clamp(2.8rem,15.2vw,14.2rem)] font-medium leading-[1.12] pb-[0.08em] tracking-[-0.055em] lowercase whitespace-nowrap text-[#C6F29D] drop-shadow-[0_12px_36px_rgba(2,14,10,0.55)] transition-colors duration-500 group-hover/brand:text-[#d5f8b3]">
               arkafedge
-              <span className="text-[#14f884] transition-transform duration-500 inline-block group-hover/brand:scale-110">
+              <span className="text-[#C6F29D] transition-transform duration-500 inline-block group-hover/brand:scale-110">
                 .
               </span>
             </span>
@@ -240,11 +240,11 @@ export default function FooterSection() {
 
         {/* Full-Width Hairline Divider & Responsive Navigation Matrix */}
         <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="border-t border-[#c6f19d]/25 pt-8 sm:pt-10 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
+          <div className="border-t border-[#C6F29D]/25 pt-8 sm:pt-10 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
             {/* Left Statement & Interactive Direct Email */}
             <div className="lg:col-span-4 flex flex-col justify-between gap-6">
               <div>
-                <p className="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-[1.18] text-[#d5eebc]">
+                <p className="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-[1.18] text-white">
                   You bring the ambition.
                   <br />
                   We&apos;ll find the edge.
@@ -253,16 +253,16 @@ export default function FooterSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#c6f19d]/25 bg-[#041610]/70 backdrop-blur-md px-3.5 py-2 font-mono-label text-[10px] tracking-[0.12em] text-[#d5eebc] hover:border-[#c6f19d]/60 hover:bg-[#c6f19d]/15 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#C6F29D]/30 bg-[#041610]/70 backdrop-blur-md px-3.5 py-2 font-mono-label text-[10px] tracking-[0.12em] text-[#C6F29D] hover:border-[#C6F29D]/70 hover:bg-[#C6F29D]/15 transition-all cursor-pointer"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#14f884]" />
-                        <span className="text-[#14f884]">COPIED EMAIL</span>
+                        <Check className="w-3.5 h-3.5 text-[#C6F29D]" />
+                        <span className="text-[#C6F29D]">COPIED EMAIL</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-[#c6f19d]/75" />
+                        <Copy className="w-3.5 h-3.5 text-[#C6F29D]/80" />
                         <span>HELLO@ARKAFEDGE.COM</span>
                       </>
                     )}
@@ -270,7 +270,7 @@ export default function FooterSection() {
                   <a
                     href="mailto:hello@arkafedge.com"
                     aria-label="Open mail client for hello@arkafedge.com"
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#c6f19d]/25 bg-[#041610]/70 text-[#d5eebc] hover:border-[#14f884] hover:text-[#14f884] transition-colors"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#C6F29D]/30 bg-[#041610]/70 text-[#C6F29D] hover:border-[#C6F29D] hover:text-white transition-colors"
                   >
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
@@ -283,7 +283,7 @@ export default function FooterSection() {
               {/* Col 1: ARKAF EDGE + METHOD stacked */}
               <div className="flex flex-col gap-7">
                 <div>
-                  <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                  <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#C6F29D]/55 mb-2.5">
                     ARKAF EDGE
                   </div>
                   <ul className="space-y-1.5">
@@ -292,9 +292,9 @@ export default function FooterSection() {
                         <Link
                           href={item.href}
                           onClick={(e) => handleRouteClick(e, item.href)}
-                          className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                          className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#C6F29D]/90 hover:text-white transition-colors"
                         >
-                          <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                          <span className="w-1 h-1 rounded-full bg-[#C6F29D] opacity-0 group-hover/link:opacity-100 transition-opacity" />
                           <span>{item.label}</span>
                         </Link>
                       </li>
@@ -303,7 +303,7 @@ export default function FooterSection() {
                 </div>
 
                 <div>
-                  <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                  <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#C6F29D]/55 mb-2.5">
                     METHOD
                   </div>
                   <ul className="space-y-1.5">
@@ -312,9 +312,9 @@ export default function FooterSection() {
                         <Link
                           href={item.href}
                           onClick={(e) => handleRouteClick(e, item.href)}
-                          className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                          className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#C6F29D]/90 hover:text-white transition-colors"
                         >
-                          <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                          <span className="w-1 h-1 rounded-full bg-[#C6F29D] opacity-0 group-hover/link:opacity-100 transition-opacity" />
                           <span>{item.label}</span>
                         </Link>
                       </li>
@@ -325,7 +325,7 @@ export default function FooterSection() {
 
               {/* Col 2: DISCIPLINES */}
               <div>
-                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#C6F29D]/55 mb-2.5">
                   DISCIPLINES
                 </div>
                 <ul className="space-y-1.5">
@@ -334,9 +334,9 @@ export default function FooterSection() {
                       <Link
                         href={item.href}
                         onClick={(e) => handleRouteClick(e, item.href)}
-                        className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                        className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#C6F29D]/90 hover:text-white transition-colors"
                       >
-                        <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                        <span className="w-1 h-1 rounded-full bg-[#C6F29D] opacity-0 group-hover/link:opacity-100 transition-opacity" />
                         <span>{item.label}</span>
                       </Link>
                     </li>
@@ -346,7 +346,7 @@ export default function FooterSection() {
 
               {/* Col 3: WORK & NOTES */}
               <div>
-                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#C6F29D]/55 mb-2.5">
                   WORK &amp; NOTES
                 </div>
                 <ul className="space-y-1.5">
@@ -355,9 +355,9 @@ export default function FooterSection() {
                       <Link
                         href={item.href}
                         onClick={(e) => handleRouteClick(e, item.href)}
-                        className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                        className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#C6F29D]/90 hover:text-white transition-colors"
                       >
-                        <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                        <span className="w-1 h-1 rounded-full bg-[#C6F29D] opacity-0 group-hover/link:opacity-100 transition-opacity" />
                         <span>{item.label}</span>
                       </Link>
                     </li>
@@ -367,7 +367,7 @@ export default function FooterSection() {
 
               {/* Col 4: CONNECT */}
               <div>
-                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#c6f19d]/45 mb-2.5">
+                <div className="font-mono-label text-[10px] tracking-[0.14em] text-[#C6F29D]/55 mb-2.5">
                   CONNECT
                 </div>
                 <ul className="space-y-1.5">
@@ -380,27 +380,27 @@ export default function FooterSection() {
                           scrollToTarget("#contact");
                         }
                       }}
-                      className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                      className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#C6F29D]/90 hover:text-white transition-colors"
                     >
-                      <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                      <span className="w-1 h-1 rounded-full bg-[#C6F29D] opacity-0 group-hover/link:opacity-100 transition-opacity" />
                       <span>Start a Project</span>
                     </Link>
                   </li>
                   <li>
                     <a
                       href="mailto:hello@arkafedge.com?subject=Curious%20Explorer%20—%20Careers"
-                      className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                      className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#C6F29D]/90 hover:text-white transition-colors"
                     >
-                      <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                      <span className="w-1 h-1 rounded-full bg-[#C6F29D] opacity-0 group-hover/link:opacity-100 transition-opacity" />
                       <span>Careers</span>
                     </a>
                   </li>
                   <li>
                     <a
                       href="mailto:hello@arkafedge.com"
-                      className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#d5eebc]/90 hover:text-[#14f884] transition-colors"
+                      className="group/link inline-flex items-center gap-1.5 font-mono-label text-[11px] tracking-[0.1em] text-[#C6F29D]/90 hover:text-white transition-colors"
                     >
-                      <span className="w-1 h-1 rounded-full bg-[#14f884] opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                      <span className="w-1 h-1 rounded-full bg-[#C6F29D] opacity-0 group-hover/link:opacity-100 transition-opacity" />
                       <span>Say Hello</span>
                     </a>
                   </li>
@@ -410,7 +410,7 @@ export default function FooterSection() {
           </div>
 
           {/* Bottom Copyright, Doc Easter Egg & Interactive Back-to-Top */}
-          <div className="pt-4 border-t border-[#c6f19d]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#d5eebc]/80">
+          <div className="pt-4 border-t border-[#C6F29D]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#C6F29D]/80">
             <div className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -425,10 +425,10 @@ export default function FooterSection() {
 
             <a
               href="mailto:hello@arkafedge.com?subject=Curious%20Explorer%20—%20Saying%20Hello"
-              className="font-mono-label text-[10px] tracking-[0.1em] text-[#c6f19d]/75 hover:text-[#14f884] transition-colors text-center"
+              className="font-mono-label text-[10px] tracking-[0.1em] text-[#C6F29D]/80 hover:text-white transition-colors text-center"
             >
               Still scrolling? We like curious people. →{" "}
-              <span className="text-[#c6f19d] underline decoration-[#14f884]/50 underline-offset-4">
+              <span className="text-[#C6F29D] underline decoration-[#C6F29D]/50 underline-offset-4">
                 Careers / Say Hello
               </span>
             </a>
@@ -436,10 +436,10 @@ export default function FooterSection() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-1.5 tracking-[-0.02em] text-[#d5eebc]/85 hover:text-[#c6f19d] transition-colors cursor-pointer py-1"
+              className="group inline-flex items-center gap-1.5 tracking-[-0.02em] text-[#C6F29D]/85 hover:text-white transition-colors cursor-pointer py-1"
             >
               <span>Back to top</span>
-              <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 text-[#c6f19d]" />
+              <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 text-[#C6F29D]" />
             </button>
           </div>
         </div>

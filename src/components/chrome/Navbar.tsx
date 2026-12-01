@@ -137,14 +137,14 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Adaptive Frosted Navbar switching cleanly between weightless top fade, dark frost, and light frost */}
+      {/* Adaptive Frosted Navbar matching footer forest palette and #C6F29D accents */}
       <header
         className={`fixed top-0 left-0 right-0 z-[60] px-4 sm:px-9 py-3 sm:py-3.5 flex items-center justify-between transition-all duration-300 ${
           lightSurface
             ? "liquid-glass-nav-light"
             : isScrolled || menuOpen
               ? "liquid-glass-nav"
-              : "bg-gradient-to-b from-[#031916]/80 via-[#041f18]/32 to-transparent border-b border-transparent"
+              : "bg-gradient-to-b from-[#041d1a]/82 via-[#041d1a]/38 to-transparent border-b border-transparent"
         }`}
       >
         {/* Brand Lockup using transparent upscaled ARKAF crest variation matched to nav background */}
@@ -156,7 +156,7 @@ export default function Navbar() {
             className={`relative w-9 h-9 rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105 ${
               lightSurface
                 ? "bg-[#093524]/8 border border-[#093524]/15"
-                : "bg-white/[0.06] border border-[#6bbf94]/35"
+                : "bg-[#C6F29D]/[0.08] border border-[#C6F29D]/35"
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -174,7 +174,7 @@ export default function Navbar() {
             >
               ARKAF
             </span>
-            <span className={lightSurface ? "text-[#06a65a]" : "text-[#14f884]"}>
+            <span className={lightSurface ? "text-[#06a65a]" : "text-[#C6F29D]"}>
               EDGE.
             </span>
           </span>
@@ -186,15 +186,11 @@ export default function Navbar() {
             href="/contact"
             className={`hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono-label text-[9.5px] font-semibold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${
               lightSurface
-                ? "bg-[#093524]/[0.08] hover:bg-[#093524]/[0.14] border border-[#093524]/20 text-[#083823] hover:text-[#042416]"
-                : "bg-white/[0.06] hover:bg-white/[0.11] border border-[#6bbf94]/35 hover:border-[#14f884]/60 text-[#c9f0db] hover:text-[#eafff4]"
+                ? "bg-[#C6F29D] hover:bg-[#d5f8b3] border border-[#093524]/20 text-[#03120b]"
+                : "bg-[#C6F29D] hover:bg-[#d5f8b3] border border-[#d9f9b8]/45 text-[#03120b] shadow-[0_4px_14px_rgba(0,0,0,0.28)]"
             }`}
           >
-            <Sparkles
-              className={`w-3 h-3 shrink-0 ${
-                lightSurface ? "text-[#096b3d]" : "text-[#14f884]"
-              }`}
-            />
+            <Sparkles className="w-3 h-3 shrink-0 text-[#03120b]" />
             <span>START A PROJECT</span>
           </Link>
 
@@ -205,7 +201,7 @@ export default function Navbar() {
             className={`w-8 h-8 rounded-full hidden sm:flex items-center justify-center border transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
               lightSurface
                 ? "bg-[#093524]/[0.07] hover:bg-[#093524]/[0.14] border-[#093524]/20 text-[#086e3f]"
-                : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 hover:border-[#14f884]/55 text-[#14f884]"
+                : "bg-white/[0.06] hover:bg-white/[0.12] border-[#C6F29D]/25 hover:border-[#C6F29D]/65 text-[#C6F29D]"
             }`}
           >
             {isLight ? (
@@ -222,11 +218,11 @@ export default function Navbar() {
             className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95 ${
               lightSurface
                 ? "bg-[#093524]/[0.07] hover:bg-[#093524]/[0.14] border-[#093524]/20 text-[#091412]"
-                : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 hover:border-[#14f884]/55 text-white"
+                : "bg-white/[0.06] hover:bg-white/[0.12] border-[#C6F29D]/25 hover:border-[#C6F29D]/65 text-[#C6F29D]"
             }`}
           >
             {menuOpen ? (
-              <X className="w-3.5 h-3.5 text-[#14f884]" />
+              <X className="w-3.5 h-3.5 text-[#C6F29D]" />
             ) : (
               <Menu className="w-3.5 h-3.5" />
             )}
@@ -237,10 +233,10 @@ export default function Navbar() {
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] opacity-65 overflow-hidden">
           <div
             ref={barRef}
-            className="w-full h-full origin-left bg-[#14f884] will-change-transform"
+            className="w-full h-full origin-left bg-[#C6F29D] will-change-transform"
             style={{
               transform: "scaleX(0)",
-              boxShadow: "0 0 8px rgba(20, 248, 132, 0.65)",
+              boxShadow: "0 0 8px rgba(198, 242, 157, 0.65)",
             }}
           />
         </div>
@@ -248,7 +244,7 @@ export default function Navbar() {
 
       {/* Fullscreen Navigation Drawer */}
       <div
-        className={`fixed inset-0 z-[55] bg-[#031916]/95 backdrop-blur-xl transition-all duration-500 flex flex-col justify-between px-5 sm:px-14 pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-y-auto ${
+        className={`fixed inset-0 z-[55] bg-[#041d1a]/96 backdrop-blur-xl transition-all duration-500 flex flex-col justify-between px-5 sm:px-14 pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-y-auto ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -256,7 +252,7 @@ export default function Navbar() {
       >
         <div className="max-w-5xl w-full mx-auto flex items-center justify-between mb-6 sm:mb-8 pb-4 border-b border-white/10">
           <div className="flex items-center gap-3">
-            {/* White-circle seal badge pairs crisply against deep obsidian drawer backdrop */}
+            {/* White-circle seal badge pairs crisply against deep forest drawer backdrop */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logos/arkaf-seal-light.png"
@@ -264,10 +260,10 @@ export default function Navbar() {
               className="w-11 h-11 sm:w-12 sm:h-12 object-contain"
             />
             <div>
-              <span className="block font-mono-label text-[9.5px] text-[#6bbf94] tracking-[0.16em]">
+              <span className="block font-mono-label text-[9.5px] text-[#C6F29D] tracking-[0.16em]">
                 NAVIGATION DIRECTORY
               </span>
-              <span className="text-xs sm:text-sm text-white/75 font-light">
+              <span className="text-xs sm:text-sm text-[#d5eebc]/85 font-light">
                 Explore ARKAF Edge across dedicated sections
               </span>
             </div>
@@ -276,7 +272,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMenuOpen(false)}
-            className="sm:hidden inline-flex items-center gap-1.5 rounded-full bg-[#6bbf94] text-[#03120b] font-mono-label text-[9.5px] font-semibold px-3.5 py-1.5"
+            className="sm:hidden inline-flex items-center gap-1.5 rounded-full bg-[#C6F29D] text-[#03120b] font-mono-label text-[9.5px] font-semibold px-3.5 py-1.5"
           >
             START A PROJECT
           </Link>
@@ -296,35 +292,35 @@ export default function Navbar() {
                 onClick={(e) => handleLinkClick(e, item.href)}
                 className={`group flex items-baseline gap-4 py-2.5 sm:py-3 border-b transition-colors ${
                   isActive
-                    ? "border-[#14f884]"
-                    : "border-white/10 hover:border-[#14f884]"
+                    ? "border-[#C6F29D]"
+                    : "border-white/10 hover:border-[#C6F29D]"
                 }`}
               >
-                <span className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884]">
+                <span className="font-mono-label text-[10px] sm:text-[11px] text-[#C6F29D]">
                   {item.num}
                 </span>
                 <span
                   className={`text-xl sm:text-3xl font-medium tracking-[-0.03em] transition-colors ${
                     isActive
-                      ? "text-[#14f884]"
-                      : "text-white group-hover:text-[#14f884]"
+                      ? "text-[#C6F29D]"
+                      : "text-white group-hover:text-[#C6F29D]"
                   }`}
                 >
                   {item.label}
                 </span>
-                <ArrowUpRight className="w-4 h-4 ml-auto text-white/30 group-hover:text-[#14f884] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 ml-auto text-white/30 group-hover:text-[#C6F29D] transition-colors" />
               </Link>
             );
           })}
         </nav>
 
-        <div className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-[#b8c7c2]">
+        <div className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-[#d5eebc]/80">
           <p className="font-mono-label text-[11px]">
             GROWTH SHOULD LEAVE SOMETHING GOOD BEHIND.
           </p>
           <a
             href="mailto:hello@arkafedge.com"
-            className="font-mono-label text-[11px] text-[#14f884] hover:underline"
+            className="font-mono-label text-[11px] text-[#C6F29D] hover:underline"
           >
             hello@arkafedge.com
           </a>

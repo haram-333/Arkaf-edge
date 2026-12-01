@@ -68,10 +68,10 @@ export default function CustomCursor() {
       aria-hidden="true"
       className="fixed top-0 left-0 z-[80] w-[42px] h-[42px] rounded-full pointer-events-none opacity-0 transition-[opacity,background-color] duration-200 hidden md:block"
       style={{
-        border: "1.5px solid rgba(20, 248, 132, 0.85)",
-        backgroundColor: "rgba(20, 248, 132, 0.08)",
+        border: "1.5px solid rgba(198, 242, 157, 0.82)",
+        backgroundColor: "rgba(198, 242, 157, 0.08)",
         boxShadow:
-          "0 0 18px rgba(20, 248, 132, 0.35), inset 0 0 10px rgba(20, 248, 132, 0.12)",
+          "0 0 18px rgba(198, 242, 157, 0.28), inset 0 0 10px rgba(198, 242, 157, 0.1)",
       }}
     />
   );

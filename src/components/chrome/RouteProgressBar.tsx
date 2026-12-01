@@ -228,9 +228,9 @@ export default function RouteProgressBar() {
           opacity: 0,
           transform: "scaleX(0)",
           background:
-            "linear-gradient(90deg, #14f884 0%, #6bbf94 65%, #d9fff0 100%)",
+            "linear-gradient(90deg, #9ed870 0%, #c6f29d 65%, #e8fad4 100%)",
           boxShadow:
-            "0 0 12px rgba(20, 248, 132, 0.9), 0 0 4px rgba(217, 255, 240, 0.95)",
+            "0 0 12px rgba(198, 242, 157, 0.85), 0 0 4px rgba(232, 250, 212, 0.92)",
         }}
       />
     </div>

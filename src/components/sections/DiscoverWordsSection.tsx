@@ -18,21 +18,21 @@ export default function DiscoverWordsSection() {
   return (
     <section
       id="discover-us"
-      className="relative z-40 bg-gradient-to-b from-[#031916]/65 via-[#041f18]/45 to-[#041f18]/55 text-white py-20 sm:py-28 border-t border-white/10 overflow-hidden"
+      className="relative z-40 bg-gradient-to-b from-[#041d1a] via-[#051e18] to-[#041d1a] text-white py-20 sm:py-28 border-t border-white/10 overflow-hidden"
     >
       {/* Subtle ambient glow centered behind kinetic word reel */}
       <div
         className="pointer-events-none absolute inset-0 opacity-45"
         style={{
           background:
-            "radial-gradient(ellipse 55% 60% at 62% 50%, rgba(20,248,132,0.12) 0%, transparent 70%)",
+            "radial-gradient(ellipse 55% 60% at 62% 50%, rgba(198,242,157,0.12) 0%, transparent 70%)",
         }}
       />
 
       <div className="relative z-10 max-w-[1220px] mx-auto px-5 sm:px-10">
         <div className="mb-6 sm:mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[9.5px] text-[#14f884]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#14f884] animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-4 py-1.5 font-mono-label text-[9.5px] text-[#C6F29D]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C6F29D] animate-pulse" />
             <span>DISCOVER US</span>
           </span>
         </div>
@@ -54,8 +54,8 @@ export default function DiscoverWordsSection() {
                   key={word}
                   className={`h-[1.08em] flex items-center transition-opacity duration-500 ${
                     activeIndex === idx
-                      ? "text-[#14f884] neon-text-glow opacity-100"
-                      : "text-[#14f884]/25 opacity-30"
+                      ? "text-[#C6F29D] neon-text-glow opacity-100"
+                      : "text-[#C6F29D]/25 opacity-30"
                   }`}
                 >
                   {word}
@@ -86,8 +86,8 @@ export default function DiscoverWordsSection() {
                 }}
                 className={`px-4 py-2 rounded-full font-mono-label text-[10px] sm:text-[11px] font-semibold transition-all duration-300 cursor-pointer ${
                   active
-                    ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/40 shadow-[0_4px_12px_rgba(70,148,108,0.22)] scale-105"
-                    : "liquid-glass-pill text-white/65 hover:text-white"
+                    ? "bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 shadow-[0_4px_12px_rgba(198,242,157,0.2)] scale-105"
+                    : "liquid-glass-pill text-white/70 hover:text-[#C6F29D]"
                 }`}
               >
                 0{idx + 1} · {word}
