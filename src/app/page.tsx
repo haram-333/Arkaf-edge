@@ -1,4 +1,5 @@
 import SmoothScroll from "@/components/chrome/SmoothScroll";
+import LandingLoader from "@/components/chrome/LandingLoader";
 import Navbar from "@/components/chrome/Navbar";
 import CustomCursor from "@/components/chrome/CustomCursor";
 import HeroSection from "@/components/sections/HeroSection";
@@ -19,6 +20,7 @@ import InsightsContactFooter from "@/components/sections/InsightsContactFooter";
 export default function HomePage() {
   return (
     <SmoothScroll>
+      <LandingLoader />
       <Navbar />
       <CustomCursor />
       <main>

@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Sparkles } from "lucide-react";
 import HeroVortexCanvas from "@/components/canvas/HeroVortexCanvas";
+import { LANDING_READY_EVENT } from "@/components/chrome/LandingLoader";
 import { HERO_CONTENT } from "@/data/content";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,6 +33,13 @@ function DisciplineTokens({ text }: { text: string }) {
 export default function HeroSection() {
   const wrapperRef = useRef<HTMLElement | null>(null);
   const heroLayerRef = useRef<HTMLDivElement | null>(null);
+  const eyebrowRef = useRef<HTMLDivElement | null>(null);
+  const line1Ref = useRef<HTMLSpanElement | null>(null);
+  const line2Ref = useRef<HTMLSpanElement | null>(null);
+  const line3Ref = useRef<HTMLSpanElement | null>(null);
+  const subtitleRef = useRef<HTMLParagraphElement | null>(null);
+  const ctasRef = useRef<HTMLDivElement | null>(null);
+  const bottomRowRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<number>(0);
 
   useEffect(() => {
@@ -39,7 +47,21 @@ export default function HeroSection() {
     const heroEl = heroLayerRef.current;
     if (!wrapper || !heroEl) return;
 
+    const lines = [line1Ref.current, line2Ref.current, line3Ref.current].filter(Boolean);
+    const ctaItems = ctasRef.current ? Array.from(ctasRef.current.children) : [];
+    const blockTargets = [
+      eyebrowRef.current,
+      subtitleRef.current,
+      bottomRowRef.current,
+    ].filter(Boolean);
+    const allTargets = [...lines, ...ctaItems, ...blockTargets];
+
+    let revealed = false;
+    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    let onLandingReady: (() => void) | null = null;
+
     const ctx = gsap.context(() => {
+      // Scroll scrub dissolve (operates strictly on outer heroEl)
       const st = ScrollTrigger.create({
         trigger: wrapper,
         start: "top top",
@@ -60,10 +82,122 @@ export default function HeroSection() {
         },
       });
 
-      return () => st.kill();
+      const prefersReduced =
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+      if (prefersReduced) {
+        gsap.set(allTargets, { clearProps: "transform,opacity" });
+        return () => st.kill();
+      }
+
+      // Prepare initial masked reveal positions on inner elements
+      gsap.set(lines, { yPercent: 118, opacity: 0 });
+      gsap.set([eyebrowRef.current, subtitleRef.current, bottomRowRef.current].filter(Boolean), {
+        y: 20,
+        opacity: 0,
+      });
+      if (ctaItems.length > 0) {
+        gsap.set(ctaItems, { y: 18, opacity: 0 });
+      }
+
+      const playEntrance = (delaySec: number) => {
+        if (revealed) return;
+        revealed = true;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        if (onLandingReady) {
+          window.removeEventListener(LANDING_READY_EVENT, onLandingReady);
+        }
+
+        const tl = gsap.timeline({ delay: delaySec });
+        if (eyebrowRef.current) {
+          tl.to(eyebrowRef.current, {
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
+        }
+        if (lines.length > 0) {
+          tl.to(
+            lines,
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.94,
+              stagger: 0.11,
+              ease: "power4.out",
+              clearProps: "transform,opacity",
+            },
+            eyebrowRef.current ? "-=0.46" : 0
+          );
+        }
+        if (subtitleRef.current) {
+          tl.to(
+            subtitleRef.current,
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+            "-=0.54"
+          );
+        }
+        if (ctaItems.length > 0) {
+          tl.to(
+            ctaItems,
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.68,
+              stagger: 0.085,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+            "-=0.46"
+          );
+        }
+        if (bottomRowRef.current) {
+          tl.to(
+            bottomRowRef.current,
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.68,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+            "-=0.44"
+          );
+        }
+      };
+
+      const win = window as unknown as { __arkafHomeLoaded?: boolean };
+      if (win.__arkafHomeLoaded) {
+        playEntrance(0.06);
+      } else {
+        onLandingReady = () => playEntrance(0.18);
+        window.addEventListener(LANDING_READY_EVENT, onLandingReady, { once: true });
+        fallbackTimer = setTimeout(() => playEntrance(0.05), 3200);
+      }
+
+      return () => {
+        st.kill();
+      };
     }, wrapper);
 
-    return () => ctx.revert();
+    return () => {
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      if (onLandingReady) {
+        window.removeEventListener(LANDING_READY_EVENT, onLandingReady);
+      }
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -92,33 +226,48 @@ export default function HeroSection() {
         >
           <div className="my-auto">
             {/* Eyebrow pill with crisp #C6F29D spotlight border & contrast */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C6F29D]/55 bg-[#04241e]/88 backdrop-blur-md px-4 sm:px-5 py-2 sm:py-2.5 mb-5 sm:mb-8 shadow-[0_0_24px_rgba(198,242,157,0.20),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-full">
+            <div
+              ref={eyebrowRef}
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#C6F29D]/55 bg-[#04241e]/88 backdrop-blur-md px-4 sm:px-5 py-2 sm:py-2.5 mb-5 sm:mb-8 shadow-[0_0_24px_rgba(198,242,157,0.20),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-full"
+            >
               <Sparkles className="w-3.5 h-3.5 text-[#C6F29D] shrink-0 drop-shadow-[0_0_8px_rgba(198,242,157,0.75)]" />
               <span className="font-mono-label text-[9.5px] sm:text-[11.5px] font-semibold tracking-[0.14em] text-[#edf8e3] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                 <DisciplineTokens text={HERO_CONTENT.eyebrow} />
               </span>
             </div>
 
-            {/* EXACT 3-Line Display Headline calibrated cleanly across narrow phones and ultrawide screens */}
+            {/* EXACT 3-Line Masked Display Headline calibrated cleanly across narrow phones and ultrawide screens */}
             <h1 className="text-[clamp(1.78rem,7.2vw,5.3rem)] sm:text-[clamp(2.4rem,5.6vw,5.3rem)] font-medium tracking-[-0.038em] leading-[1.02] uppercase">
-              <span className="block text-white whitespace-nowrap">
-                {HERO_CONTENT.line1}
+              <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
+                <span ref={line1Ref} className="block text-white whitespace-nowrap will-change-transform">
+                  {HERO_CONTENT.line1}
+                </span>
               </span>
-              <span className="block text-white whitespace-nowrap">
-                {HERO_CONTENT.line2}
+              <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
+                <span ref={line2Ref} className="block text-white whitespace-nowrap will-change-transform">
+                  {HERO_CONTENT.line2}
+                </span>
               </span>
-              <span className="block text-[#C6F29D] neon-text-glow whitespace-nowrap">
-                {HERO_CONTENT.line3Accent}
+              <span className="block overflow-hidden py-[0.06em] -my-[0.06em]">
+                <span
+                  ref={line3Ref}
+                  className="block text-[#C6F29D] neon-text-glow whitespace-nowrap will-change-transform"
+                >
+                  {HERO_CONTENT.line3Accent}
+                </span>
               </span>
             </h1>
 
             {/* Generous Editorial Subtitle */}
-            <p className="mt-4 sm:mt-6 max-w-[680px] text-[clamp(0.92rem,1.55vw,1.25rem)] text-[#d5eebc] font-light leading-[1.54]">
+            <p
+              ref={subtitleRef}
+              className="mt-4 sm:mt-6 max-w-[680px] text-[clamp(0.92rem,1.55vw,1.25rem)] text-[#d5eebc] font-light leading-[1.54]"
+            >
               {HERO_CONTENT.subtitle}
             </p>
 
             {/* The 3 Hero CTAs routed to dedicated Next.js pages while full scroll sections remain on / */}
-            <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-3.5">
+            <div ref={ctasRef} className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-3.5">
               {/* 1. What We Do */}
               <Link
                 href="/services"
@@ -156,7 +305,7 @@ export default function HeroSection() {
           </div>
 
           {/* Bottom Utility Row with Transparent Crest & Prominent Right Discipline Badge */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div ref={bottomRowRef} className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <span className="inline-flex items-center gap-2 font-mono-label text-[9.5px] sm:text-[10.5px] font-medium text-[#d5eebc]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

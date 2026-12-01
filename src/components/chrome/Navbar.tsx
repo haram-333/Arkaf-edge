@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { Menu, X, ArrowUpRight, Sparkles, Sun, Moon } from "lucide-react";
+import { LANDING_READY_EVENT } from "@/components/chrome/LandingLoader";
 
 const NAV_LINKS = [
   { num: "01", label: "Home", href: "/" },
@@ -98,6 +99,85 @@ export default function Navbar() {
       lenis?.start();
     };
   }, [menuOpen]);
+
+  // Choreographed navbar reveal animation synchronized with Hero on `/`
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    if (pathname !== "/") {
+      gsap.set(header, { clearProps: "transform,opacity" });
+      gsap.set(header.querySelectorAll("[data-nav-reveal]"), {
+        clearProps: "transform,opacity",
+      });
+      return;
+    }
+
+    const prefersReduced =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const innerItems = Array.from(header.querySelectorAll("[data-nav-reveal]"));
+
+    if (prefersReduced) {
+      gsap.set([header, ...innerItems], { clearProps: "transform,opacity" });
+      return;
+    }
+
+    let revealed = false;
+    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    let onReady: (() => void) | null = null;
+
+    const ctx = gsap.context(() => {
+      gsap.set(header, { y: -28, opacity: 0 });
+      gsap.set(innerItems, { y: -10, opacity: 0 });
+
+      const playNavReveal = (delaySec: number) => {
+        if (revealed) return;
+        revealed = true;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        if (onReady) {
+          window.removeEventListener(LANDING_READY_EVENT, onReady);
+        }
+
+        const tl = gsap.timeline({ delay: delaySec });
+        tl.to(header, {
+          y: 0,
+          opacity: 1,
+          duration: 0.78,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        }).to(
+          innerItems,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.52"
+        );
+      };
+
+      const win = window as unknown as { __arkafHomeLoaded?: boolean };
+      if (win.__arkafHomeLoaded) {
+        playNavReveal(0.05);
+      } else {
+        onReady = () => playNavReveal(0.18);
+        window.addEventListener(LANDING_READY_EVENT, onReady, { once: true });
+        fallbackTimer = setTimeout(() => playNavReveal(0.05), 3200);
+      }
+    }, header);
+
+    return () => {
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      if (onReady) window.removeEventListener(LANDING_READY_EVENT, onReady);
+      ctx.revert();
+    };
+  }, [pathname]);
 
   const toggleTheme = () => {
     if (!isLight) {
@@ -215,6 +295,7 @@ export default function Navbar() {
         {/* Brand Lockup using transparent upscaled ARKAF crest variation matched to nav background */}
         <Link
           href="/"
+          data-nav-reveal
           className="inline-flex items-center gap-2.5 group focus:outline-none"
         >
           <span
@@ -246,7 +327,7 @@ export default function Navbar() {
         </Link>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5">
+        <div data-nav-reveal className="flex items-center gap-2.5">
           <Link
             href="/contact"
             className={`hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono-label text-[9.5px] font-semibold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${
