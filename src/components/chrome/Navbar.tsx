@@ -23,6 +23,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const barRef = useRef<HTMLDivElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const [isLight, setIsLight] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,10 +42,11 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Lock background page scroll (Lenis + native wheel/touch) while hamburger drawer is open
+  // Lock background scroll cleanly (scrollbar-gutter: stable in CSS + fixed-header width guard)
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
+    const header = headerRef.current;
     const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
 
     if (!menuOpen) {
@@ -52,15 +54,26 @@ export default function Navbar() {
       body.style.overflow = "";
       html.style.overscrollBehavior = "";
       body.style.overscrollBehavior = "";
+      if (header) header.style.right = "";
       lenis?.start();
       return;
     }
+
+    const headerWidthBefore = header?.getBoundingClientRect().width ?? 0;
 
     html.style.overflow = "hidden";
     body.style.overflow = "hidden";
     html.style.overscrollBehavior = "none";
     body.style.overscrollBehavior = "none";
     lenis?.stop();
+
+    if (header) {
+      const headerWidthAfter = header.getBoundingClientRect().width;
+      const diff = headerWidthAfter - headerWidthBefore;
+      if (diff > 0.25) {
+        header.style.right = `${diff}px`;
+      }
+    }
 
     const preventBgScroll = (e: WheelEvent | TouchEvent) => {
       const drawer = drawerRef.current;
@@ -81,6 +94,7 @@ export default function Navbar() {
       body.style.overflow = "";
       html.style.overscrollBehavior = "";
       body.style.overscrollBehavior = "";
+      if (header) header.style.right = "";
       lenis?.start();
     };
   }, [menuOpen]);
@@ -189,7 +203,8 @@ export default function Navbar() {
     <>
       {/* Adaptive Frosted Navbar matching footer forest palette and #C6F29D accents */}
       <header
-        className={`fixed top-0 left-0 right-0 z-[60] px-4 sm:px-9 py-3 sm:py-3.5 flex items-center justify-between transition-all duration-300 ${
+        ref={headerRef}
+        className={`fixed top-0 left-0 right-0 z-[60] px-4 sm:px-9 py-3 sm:py-3.5 flex items-center justify-between transition-[background,border-color,box-shadow] duration-300 ${
           lightSurface
             ? "liquid-glass-nav-light"
             : isScrolled || menuOpen
@@ -296,13 +311,13 @@ export default function Navbar() {
       <div
         ref={drawerRef}
         data-lenis-prevent
-        className={`fixed inset-0 z-[55] h-[100dvh] bg-[#041d1a]/96 backdrop-blur-xl transition-all duration-500 flex flex-col justify-between px-5 sm:px-14 pt-28 sm:pt-32 pb-8 sm:pb-10 overflow-y-auto overscroll-contain ${
+        className={`fixed inset-0 z-[55] h-[100dvh] bg-[#041d1a]/96 backdrop-blur-xl transition-opacity duration-500 flex flex-col justify-between px-6 sm:px-14 pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-y-auto overscroll-contain ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
       >
-        <nav className="max-w-5xl w-full mx-auto my-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-2 sm:gap-y-4">
+        <nav className="max-w-6xl w-full mx-auto my-auto grid grid-cols-1 md:grid-cols-2 md:grid-flow-col md:grid-rows-5 gap-x-14 lg:gap-x-24 gap-y-2 sm:gap-y-3.5 py-4">
           {NAV_LINKS.map((item) => {
             const baseHref = item.href.split("#")[0] || "/";
             const isActive =
@@ -314,17 +329,17 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className={`group flex items-baseline gap-4 py-2.5 sm:py-3 border-b transition-colors ${
+                className={`group flex items-center gap-4 sm:gap-5 py-3 sm:py-3.5 border-b transition-colors ${
                   isActive
                     ? "border-[#C6F29D]"
-                    : "border-white/10 hover:border-[#C6F29D]"
+                    : "border-white/10 hover:border-[#C6F29D]/65"
                 }`}
               >
-                <span className="font-mono-label text-[10px] sm:text-[11px] text-[#C6F29D]">
+                <span className="w-6 shrink-0 font-mono-label text-[10.5px] sm:text-[11px] text-[#C6F29D]/80 group-hover:text-[#C6F29D]">
                   {item.num}
                 </span>
                 <span
-                  className={`text-xl sm:text-3xl font-medium tracking-[-0.03em] transition-colors ${
+                  className={`text-xl sm:text-2xl lg:text-[26px] font-medium tracking-[-0.025em] sm:whitespace-nowrap transition-colors ${
                     isActive
                       ? "text-[#C6F29D]"
                       : "text-white group-hover:text-[#C6F29D]"
@@ -332,13 +347,13 @@ export default function Navbar() {
                 >
                   {item.label}
                 </span>
-                <ArrowUpRight className="w-4 h-4 ml-auto text-white/30 group-hover:text-[#C6F29D] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 shrink-0 ml-auto text-white/30 group-hover:text-[#C6F29D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </Link>
             );
           })}
         </nav>
 
-        <div className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-[#d5eebc]/80">
+        <div className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-[#d5eebc]/80">
           <p className="font-mono-label text-[11px]">
             GROWTH SHOULD LEAVE SOMETHING GOOD BEHIND.
           </p>
