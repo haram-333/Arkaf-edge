@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +10,9 @@ import { LANDING_READY_EVENT } from "@/components/chrome/LandingLoader";
 import { HERO_CONTENT } from "@/data/content";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /** Renders `" × "`-delimited hero keywords with luminous emerald separators. */
 function DisciplineTokens({ text }: { text: string }) {
@@ -42,7 +45,7 @@ export default function HeroSection() {
   const bottomRowRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<number>(0);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const wrapper = wrapperRef.current;
     const heroEl = heroLayerRef.current;
     if (!wrapper || !heroEl) return;
@@ -90,10 +93,10 @@ export default function HeroSection() {
         return () => st.kill();
       }
 
-      // Prepare initial masked reveal positions on inner elements
-      gsap.set(lines, { yPercent: 118, opacity: 0 });
+      // Prepare initial masked reveal positions synchronously before paint
+      gsap.set(lines, { yPercent: 115, opacity: 0 });
       gsap.set([eyebrowRef.current, subtitleRef.current, bottomRowRef.current].filter(Boolean), {
-        y: 20,
+        y: 18,
         opacity: 0,
       });
       if (ctaItems.length > 0) {
@@ -111,12 +114,13 @@ export default function HeroSection() {
           window.removeEventListener(LANDING_READY_EVENT, onLandingReady);
         }
 
+        // Strict sequential wave: Eyebrow -> Headline Lines -> Subtitle -> Buttons -> Bottom Bar
         const tl = gsap.timeline({ delay: delaySec });
         if (eyebrowRef.current) {
           tl.to(eyebrowRef.current, {
             y: 0,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.56,
             ease: "power3.out",
             clearProps: "transform,opacity",
           });
@@ -127,12 +131,12 @@ export default function HeroSection() {
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.94,
-              stagger: 0.11,
+              duration: 0.72,
+              stagger: 0.09,
               ease: "power4.out",
               clearProps: "transform,opacity",
             },
-            eyebrowRef.current ? "-=0.46" : 0
+            eyebrowRef.current ? "-=0.28" : 0
           );
         }
         if (subtitleRef.current) {
@@ -141,11 +145,11 @@ export default function HeroSection() {
             {
               y: 0,
               opacity: 1,
-              duration: 0.78,
+              duration: 0.58,
               ease: "power3.out",
               clearProps: "transform,opacity",
             },
-            "-=0.54"
+            "-=0.32"
           );
         }
         if (ctaItems.length > 0) {
@@ -154,12 +158,12 @@ export default function HeroSection() {
             {
               y: 0,
               opacity: 1,
-              duration: 0.68,
-              stagger: 0.085,
+              duration: 0.54,
+              stagger: 0.09,
               ease: "power3.out",
               clearProps: "transform,opacity",
             },
-            "-=0.46"
+            "-=0.26"
           );
         }
         if (bottomRowRef.current) {
@@ -168,11 +172,11 @@ export default function HeroSection() {
             {
               y: 0,
               opacity: 1,
-              duration: 0.68,
+              duration: 0.50,
               ease: "power3.out",
               clearProps: "transform,opacity",
             },
-            "-=0.44"
+            "-=0.18"
           );
         }
       };
@@ -181,7 +185,7 @@ export default function HeroSection() {
       if (win.__arkafHomeLoaded) {
         playEntrance(0.06);
       } else {
-        onLandingReady = () => playEntrance(0.18);
+        onLandingReady = () => playEntrance(0.24);
         window.addEventListener(LANDING_READY_EVENT, onLandingReady, { once: true });
         fallbackTimer = setTimeout(() => playEntrance(0.05), 3200);
       }
@@ -266,40 +270,46 @@ export default function HeroSection() {
               {HERO_CONTENT.subtitle}
             </p>
 
-            {/* The 3 Hero CTAs routed to dedicated Next.js pages while full scroll sections remain on / */}
+            {/* The 3 Hero CTAs wrapped cleanly with zero CSS transition fighting GSAP */}
             <div ref={ctasRef} className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-3.5">
               {/* 1. What We Do */}
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6F29D] hover:bg-[#d5f8b3] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4 neon-box-glow hover:scale-[1.03] active:scale-[0.99] transition-all"
-              >
-                {HERO_CONTENT.primaryCta}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-
-              {/* 2. Discover ARKAF Edge */}
-              <div className="liquid-glass-btn-wrap">
+              <div>
                 <Link
-                  href="/discover"
-                  className="liquid-glass-btn text-[#C6F29D] hover:text-white font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4"
+                  href="/services"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6F29D] hover:bg-[#d5f8b3] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4 neon-box-glow hover:scale-[1.03] active:scale-[0.99] transition-all"
                 >
-                  <span className="liquid-glass-btn-shine" />
-                  <span className="relative z-10 flex items-center gap-2">
-                    {HERO_CONTENT.discoverCta}
-                    <ArrowRight className="w-3.5 h-3.5 text-[#C6F29D]" />
-                  </span>
+                  {HERO_CONTENT.primaryCta}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
+              {/* 2. Discover ARKAF Edge */}
+              <div>
+                <div className="liquid-glass-btn-wrap">
+                  <Link
+                    href="/discover"
+                    className="liquid-glass-btn text-[#C6F29D] hover:text-white font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4"
+                  >
+                    <span className="liquid-glass-btn-shine" />
+                    <span className="relative z-10 flex items-center gap-2">
+                      {HERO_CONTENT.discoverCta}
+                      <ArrowRight className="w-3.5 h-3.5 text-[#C6F29D]" />
+                    </span>
+                  </Link>
+                </div>
+              </div>
+
               {/* 3. Explore Our Work */}
-              <div className="liquid-glass-btn-wrap">
-                <Link
-                  href="/work"
-                  className="liquid-glass-btn text-[#C6F29D] hover:text-white font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4"
-                >
-                  <span className="liquid-glass-btn-shine" />
-                  <span className="relative z-10">{HERO_CONTENT.secondaryCta}</span>
-                </Link>
+              <div>
+                <div className="liquid-glass-btn-wrap">
+                  <Link
+                    href="/work"
+                    className="liquid-glass-btn text-[#C6F29D] hover:text-white font-mono-label text-[10px] sm:text-[11.5px] font-semibold px-5 sm:px-6 py-3.5 sm:py-4"
+                  >
+                    <span className="liquid-glass-btn-shine" />
+                    <span className="relative z-10">{HERO_CONTENT.secondaryCta}</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

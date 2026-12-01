@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { Menu, X, ArrowUpRight, Sparkles, Sun, Moon } from "lucide-react";
 import { LANDING_READY_EVENT } from "@/components/chrome/LandingLoader";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const NAV_LINKS = [
   { num: "01", label: "Home", href: "/" },
@@ -101,7 +104,7 @@ export default function Navbar() {
   }, [menuOpen]);
 
   // Choreographed navbar reveal animation synchronized with Hero on `/`
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const header = headerRef.current;
     if (!header) return;
 
@@ -127,8 +130,8 @@ export default function Navbar() {
     let onReady: (() => void) | null = null;
 
     const ctx = gsap.context(() => {
-      gsap.set(header, { y: -28, opacity: 0 });
-      gsap.set(innerItems, { y: -10, opacity: 0 });
+      gsap.set(header, { y: -24, opacity: 0 });
+      gsap.set(innerItems, { y: -8, opacity: 0 });
 
       const playNavReveal = (delaySec: number) => {
         if (revealed) return;
@@ -145,7 +148,7 @@ export default function Navbar() {
         tl.to(header, {
           y: 0,
           opacity: 1,
-          duration: 0.78,
+          duration: 0.65,
           ease: "power3.out",
           clearProps: "transform,opacity",
         }).to(
@@ -153,20 +156,20 @@ export default function Navbar() {
           {
             y: 0,
             opacity: 1,
-            duration: 0.65,
+            duration: 0.55,
             stagger: 0.08,
             ease: "power3.out",
             clearProps: "transform,opacity",
           },
-          "-=0.52"
+          "-=0.45"
         );
       };
 
       const win = window as unknown as { __arkafHomeLoaded?: boolean };
       if (win.__arkafHomeLoaded) {
-        playNavReveal(0.05);
+        playNavReveal(0.03);
       } else {
-        onReady = () => playNavReveal(0.18);
+        onReady = () => playNavReveal(0.14);
         window.addEventListener(LANDING_READY_EVENT, onReady, { once: true });
         fallbackTimer = setTimeout(() => playNavReveal(0.05), 3200);
       }
