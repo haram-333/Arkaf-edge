@@ -6,11 +6,11 @@
   --color-emerald-neon: #14f884;
   --color-emerald-cta: #0ffa7f;
   --color-emerald-logo: #17f888;
-  --color-bg-hero: #031916;
-  --color-bg-flower: #031916;
-  --color-bg-light: #f1f5f4;
+  --color-bg-hero: #031c19;
+  --color-bg-flower: #041f1a;
+  --color-bg-light: #041f1a;
   --color-bg-wave: #041f18;
-  --color-bg-lower: #041f18;
+  --color-bg-lower: #041f1a;
   --color-card-surface: #04251c;
   --color-cta-surface: #031d16;
 }
@@ -38,7 +38,7 @@ html.lenis body {
 
 body {
   font-family: var(--font-poppins), "Poppins", sans-serif;
-  background-color: #031916;
+  background-color: #041f1a;
   color: #ffffff;
 }
 

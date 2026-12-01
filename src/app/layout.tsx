@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="bg-[#031916] text-white antialiased selection:bg-[#14f884] selection:text-[#031916] overflow-x-clip">
+      <body className="bg-[#041f1a] text-white antialiased selection:bg-[#14f884] selection:text-[#031916] overflow-x-clip">
         <ForestAmbientBackdrop />
         <RouteProgressBar />
         <LiquidGlassFilter />

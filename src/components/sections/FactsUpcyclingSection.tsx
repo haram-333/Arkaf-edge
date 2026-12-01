@@ -116,11 +116,11 @@ export default function FactsUpcyclingSection() {
       ref={sectionRef}
       className="relative z-30 bg-[#041f18]/45 text-white py-16 sm:py-24 border-t border-white/10 overflow-hidden"
     >
-      {/* Ambient gradient easing down smoothly toward the light Phenomenon section */}
+      {/* Subtle atmospheric emerald wash transitioning downward */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
         style={{
-          background: "linear-gradient(to bottom, transparent, rgba(241,245,244,0.06))",
+          background: "linear-gradient(to bottom, transparent, rgba(20,248,132,0.03))",
         }}
       />
 

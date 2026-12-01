@@ -84,8 +84,7 @@ export default function PhenomenonHorizontalSection() {
     <section
       id="phenomenon"
       ref={sectionRef}
-      data-theme="light"
-      className="relative z-30 h-screen w-full overflow-hidden bg-[#f1f5f4] text-[#091412] flex flex-col justify-center"
+      className="relative z-30 h-screen w-full overflow-hidden bg-transparent text-white flex flex-col justify-center"
     >
       {/* Oversized faint parallax background typography behind the cards */}
       <div
@@ -93,18 +92,18 @@ export default function PhenomenonHorizontalSection() {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-y-0 left-0 flex items-center whitespace-nowrap will-change-transform"
       >
-        <span className="text-[30vh] font-medium tracking-[-0.04em] text-[#091412]/[0.055] uppercase">
+        <span className="text-[30vh] font-medium tracking-[-0.04em] text-white/[0.045] uppercase">
           ARKAF EDGE · STRATEGIC INSIGHT
         </span>
       </div>
 
-      {/* Top Header Row with Eyebrow + Dark Seal Badge and Slider Navigation Controls */}
+      {/* Top Header Row with Eyebrow + Light Seal Badge and Slider Navigation Controls */}
       <div className="relative z-10 px-4 sm:px-10 pt-20 sm:pt-22 pb-3 sm:pb-4 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2.5 font-mono-label text-[10px] sm:text-[10.5px] font-semibold text-[#091412]/80">
-          {/* Dark-fill logo seal contrasts cleanly on light sage surface */}
+        <div className="inline-flex items-center gap-2.5 font-mono-label text-[10px] sm:text-[10.5px] font-semibold text-white/85">
+          {/* Light-variant seal matches deep emerald background cleanly */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logos/arkaf-seal-dark.png"
+            src="/logos/arkaf-seal-light.png"
             alt="ARKAF Edge seal"
             className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
           />
@@ -118,7 +117,7 @@ export default function PhenomenonHorizontalSection() {
             type="button"
             onClick={() => stepTrack(-1)}
             aria-label="Previous artwork"
-            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-[#dfe9e5]/90 hover:bg-[#091412] hover:text-[#7cc9a0] flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-8 h-8 rounded-full border border-white/15 bg-[#041f16]/85 text-white hover:bg-[#14f884]/15 hover:text-[#14f884] hover:border-[#14f884]/50 flex items-center justify-center transition-all cursor-pointer shadow-sm"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -126,7 +125,7 @@ export default function PhenomenonHorizontalSection() {
             type="button"
             onClick={() => stepTrack(1)}
             aria-label="Next artwork"
-            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-[#dfe9e5]/90 hover:bg-[#091412] hover:text-[#7cc9a0] flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-8 h-8 rounded-full border border-white/15 bg-[#041f16]/85 text-white hover:bg-[#14f884]/15 hover:text-[#14f884] hover:border-[#14f884]/50 flex items-center justify-center transition-all cursor-pointer shadow-sm"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -139,8 +138,8 @@ export default function PhenomenonHorizontalSection() {
           ref={trackRef}
           className="flex items-stretch gap-4 sm:gap-6 pl-4 sm:pl-10 pr-8 sm:pr-16 will-change-transform"
         >
-          {/* Card 00: Dark Lead Manifesto Card (#0b0f0e) — exact unified height across all cards */}
-          <div className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] bg-[#0b0f0e] text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(9,20,18,0.14)]">
+          {/* Card 00: Deep Pine Lead Manifesto Card — exact unified height across all cards */}
+          <div className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] border border-[#14f884]/25 bg-[#041f16]/92 backdrop-blur-md text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(2,14,10,0.45)]">
             <div>
               <span className="inline-block rounded-[5px] bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[9.5px] font-semibold px-3 py-1 mb-4 sm:mb-5">
                 {PHENOMENON_LEAD.badge}
@@ -172,7 +171,7 @@ export default function PhenomenonHorizontalSection() {
           {PHENOMENON_CARDS.map((card, idx) => (
             <div
               key={card.num}
-              className={`group shrink-0 relative w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] overflow-hidden bg-gradient-to-br ${card.fallbackGradient} shadow-[0_24px_60px_rgba(9,20,18,0.13)]`}
+              className={`group shrink-0 relative w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] border border-white/15 overflow-hidden bg-gradient-to-br ${card.fallbackGradient} shadow-[0_24px_60px_rgba(2,14,10,0.45)]`}
             >
               <div className={`w-full h-full ${idx === 5 ? "[transform:scaleX(-1)]" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -191,12 +190,12 @@ export default function PhenomenonHorizontalSection() {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(6,17,14,0.12) 0%, rgba(6,17,14,0.10) 42%, rgba(4,16,13,0.88) 78%, rgba(3,12,10,0.97) 100%)",
+                    "linear-gradient(180deg, rgba(3,25,22,0.12) 0%, rgba(3,25,22,0.10) 42%, rgba(4,28,20,0.88) 78%, rgba(3,21,16,0.96) 100%)",
                 }}
               />
 
               {/* Top-left compact dark pill badge */}
-              <span className="absolute top-5 left-5 inline-flex items-center justify-center rounded-full bg-[#0b1311]/90 text-[#14f884] font-mono-label text-[10.5px] font-semibold px-3.5 py-1.5 border border-[#14f884]/25">
+              <span className="absolute top-5 left-5 inline-flex items-center justify-center rounded-full bg-[#031914]/90 text-[#14f884] font-mono-label text-[10.5px] font-semibold px-3.5 py-1.5 border border-[#14f884]/25">
                 {card.num}
               </span>
 
