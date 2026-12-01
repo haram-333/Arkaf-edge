@@ -84,40 +84,31 @@ export default function PhenomenonHorizontalSection() {
     <section
       id="phenomenon"
       ref={sectionRef}
-      className="relative h-screen w-full overflow-hidden bg-[#041d1a] text-white border-t border-white/10 flex flex-col justify-center"
+      data-theme="light"
+      className="relative h-screen w-full overflow-hidden bg-white text-[#091412] flex flex-col justify-center"
     >
-      {/* Subtle botanical ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 58% at 50% 48%, rgba(198,242,157,0.09) 0%, rgba(4,29,26,0.45) 58%, rgba(3,14,10,0.88) 100%)",
-        }}
-      />
-
       {/* Oversized faint parallax background typography behind the cards */}
       <div
         ref={watermarkRef}
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-y-0 left-0 flex items-center whitespace-nowrap will-change-transform"
       >
-        <span className="text-[30vh] font-medium tracking-[-0.04em] text-[#C6F29D]/[0.045] uppercase">
+        <span className="text-[30vh] font-medium tracking-[-0.04em] text-[#091412]/[0.055] uppercase">
           ARKAF EDGE · STRATEGIC INSIGHT
         </span>
       </div>
 
-      {/* Top Header Row with Eyebrow + Light Seal Badge and Slider Navigation Controls */}
+      {/* Top Header Row with Eyebrow + Dark Seal Badge and Slider Navigation Controls */}
       <div className="relative z-10 px-4 sm:px-10 pt-20 sm:pt-22 pb-3 sm:pb-4 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2.5 font-mono-label text-[10px] sm:text-[10.5px] font-semibold text-[#C6F29D]">
-          {/* Light-variant seal matches deep footer-green surface cleanly */}
+        <div className="inline-flex items-center gap-2.5 font-mono-label text-[10px] sm:text-[10.5px] font-semibold text-[#091412]/80">
+          {/* Dark-variant seal contrasts cleanly on white background */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logos/arkaf-seal-light.png"
+            src="/logos/arkaf-seal-dark.png"
             alt="ARKAF Edge seal"
             className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
           />
-          <span className="w-2 h-2 rounded-full bg-[#C6F29D]" />
+          <span className="w-2 h-2 rounded-full bg-[#096b3d]" />
           <span>04. THE ARKAF EDGE — PHENOMENON</span>
         </div>
 
@@ -127,7 +118,7 @@ export default function PhenomenonHorizontalSection() {
             type="button"
             onClick={() => stepTrack(-1)}
             aria-label="Previous artwork"
-            className="w-8 h-8 rounded-full border border-[#C6F29D]/30 bg-[#05241e]/85 text-[#C6F29D] hover:bg-[#C6F29D] hover:text-[#03120b] flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-[#f2f6f4] text-[#091412] hover:bg-[#041d1a] hover:text-[#C6F29D] flex items-center justify-center transition-all cursor-pointer shadow-sm"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -135,7 +126,7 @@ export default function PhenomenonHorizontalSection() {
             type="button"
             onClick={() => stepTrack(1)}
             aria-label="Next artwork"
-            className="w-8 h-8 rounded-full border border-[#C6F29D]/30 bg-[#05241e]/85 text-[#C6F29D] hover:bg-[#C6F29D] hover:text-[#03120b] flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-8 h-8 rounded-full border border-[#091412]/20 bg-[#f2f6f4] text-[#091412] hover:bg-[#041d1a] hover:text-[#C6F29D] flex items-center justify-center transition-all cursor-pointer shadow-sm"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -149,7 +140,7 @@ export default function PhenomenonHorizontalSection() {
           className="flex items-stretch gap-4 sm:gap-6 pl-4 sm:pl-10 pr-8 sm:pr-16 will-change-transform"
         >
           {/* Card 00: Deep Pine Lead Manifesto Card — exact unified height across all cards */}
-          <div className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] border border-[#C6F29D]/25 bg-[#05221d]/92 backdrop-blur-md text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(2,14,10,0.45)]">
+          <div className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] bg-[#041d1a] text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(9,20,18,0.16)]">
             <div>
               <span className="inline-block rounded-[5px] bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 font-mono-label text-[9.5px] font-semibold px-3 py-1 mb-4 sm:mb-5">
                 {PHENOMENON_LEAD.badge}
@@ -181,7 +172,7 @@ export default function PhenomenonHorizontalSection() {
           {PHENOMENON_CARDS.map((card, idx) => (
             <div
               key={card.num}
-              className={`group shrink-0 relative w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] border border-white/15 overflow-hidden bg-gradient-to-br ${card.fallbackGradient} shadow-[0_24px_60px_rgba(2,14,10,0.45)]`}
+              className={`group shrink-0 relative w-[84vw] sm:w-[400px] lg:w-[435px] h-[58vh] sm:h-[65vh] min-h-[385px] sm:min-h-[410px] max-h-[480px] sm:max-h-[520px] rounded-[20px] sm:rounded-[22px] overflow-hidden bg-gradient-to-br ${card.fallbackGradient} shadow-[0_24px_60px_rgba(9,20,18,0.14)]`}
             >
               <div className={`w-full h-full ${idx === 5 ? "[transform:scaleX(-1)]" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
