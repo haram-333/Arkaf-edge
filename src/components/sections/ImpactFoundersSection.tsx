@@ -172,7 +172,7 @@ export default function ImpactFoundersSection() {
     <section
       id="impact"
       ref={sectionRef}
-      className="relative bg-[#041d1a] text-white border-t border-b border-white/20"
+      className="relative z-30 bg-transparent text-white border-t border-b border-white/20"
     >
       {/* =========================================================================
           PART 1: IMPACT & NUMBERS COUNTER
@@ -242,7 +242,7 @@ export default function ImpactFoundersSection() {
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => e.key === "Enter" && openFounderOverlay(founder)}
-                className="group relative rounded-[24px] sm:rounded-[28px] border border-white/20 bg-[#051e17] overflow-hidden p-6 sm:p-8 lg:p-9 min-h-[430px] h-auto md:h-[600px] lg:h-[615px] flex flex-col justify-between transition-all duration-700 shadow-2xl cursor-pointer select-none focus:outline-none"
+                className="group relative rounded-[24px] sm:rounded-[28px] border border-white/20 bg-[#041f16]/80 backdrop-blur-md overflow-hidden p-6 sm:p-8 lg:p-9 min-h-[430px] h-auto md:h-[600px] lg:h-[615px] flex flex-col justify-between transition-all duration-700 shadow-2xl cursor-pointer select-none focus:outline-none"
               >
                 {/* Visual Background Photography Layer */}
                 <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -253,7 +253,7 @@ export default function ImpactFoundersSection() {
                     className="object-cover opacity-20 group-hover:opacity-10 scale-100 group-hover:scale-105 transition-all duration-1000 ease-out"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#041d1a] via-[#051e17]/80 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#031914] via-[#041f16]/80 to-transparent" />
                 </div>
 
                 {/* Slow & Smooth Circular Wave Fill on Hover (1200ms) */}
@@ -369,7 +369,7 @@ export default function ImpactFoundersSection() {
           - Frameless sculptural typography (zero admin filter boxes or truncated text!)
           - Scroll-drawn central emerald spine tracing two paths merging into one edge
       ========================================================================= */}
-      <div className="relative border-t border-white/10 bg-gradient-to-b from-[#031613] via-[#041d1a] to-[#041d1a] py-16 sm:py-24 overflow-hidden">
+      <div className="relative border-t border-white/10 bg-gradient-to-b from-[#031916]/35 via-[#041f18]/30 to-[#041f18]/45 py-16 sm:py-24 overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-35"
           style={{
@@ -435,7 +435,7 @@ export default function ImpactFoundersSection() {
               {/* Terminal convergence node anchored right at spine end */}
               <span
                 aria-hidden="true"
-                className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10 w-3.5 h-3.5 rounded-full bg-[#14f884] border-2 border-[#041d1a] shadow-[0_0_16px_rgba(20,248,132,0.9)]"
+                className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10 w-3.5 h-3.5 rounded-full bg-[#14f884] border-2 border-[#041f18] shadow-[0_0_16px_rgba(20,248,132,0.9)]"
               />
 
               <div className="space-y-10 sm:space-y-12 pb-10 sm:pb-14">
@@ -460,7 +460,7 @@ export default function ImpactFoundersSection() {
                         className={`absolute left-3 md:left-1/2 top-2 -translate-x-1/2 z-10 w-3 h-3 rounded-full border transition-all duration-500 ${
                           isActive
                             ? "bg-[#14f884] border-white scale-125 shadow-[0_0_16px_#14f884]"
-                            : "bg-[#041d1a] border-[#14f884]/75 group-hover:bg-[#14f884]"
+                            : "bg-[#041f16] border-[#14f884]/75 group-hover:bg-[#14f884]"
                         }`}
                       />
 
@@ -562,7 +562,7 @@ export default function ImpactFoundersSection() {
           PART 4: OUR VISION BANNER
       ========================================================================= */}
       <div className="max-w-[1140px] mx-auto px-5 sm:px-10 pb-12 sm:pb-16">
-        <div className="rounded-[22px] border border-[#14f884]/35 bg-[#031c19] p-7 sm:p-12 text-center relative overflow-hidden shadow-2xl">
+        <div className="rounded-[22px] border border-[#14f884]/35 bg-[#031c15]/85 backdrop-blur-md p-7 sm:p-12 text-center relative overflow-hidden shadow-2xl">
           <div
             className="pointer-events-none absolute inset-0 opacity-25"
             style={{
@@ -609,7 +609,7 @@ export default function ImpactFoundersSection() {
               ? `circle(165vmax at ${expandOrigin.x} ${expandOrigin.y})`
               : `circle(0px at ${expandOrigin.x} ${expandOrigin.y})`,
           }}
-          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#031612] text-white will-change-[clip-path] transition-[clip-path] ${
+          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#031c15] text-white will-change-[clip-path] transition-[clip-path] ${
             isExpanded
               ? "duration-[1350ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               : "duration-[950ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
@@ -623,7 +623,7 @@ export default function ImpactFoundersSection() {
             }}
           />
 
-          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#031612]/80 backdrop-blur-xl border-b border-white/10">
+          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#031c15]/85 backdrop-blur-xl border-b border-white/10">
             <span className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884] font-semibold">
               [ {activeFounder.role} — {activeFounder.name} ]
             </span>
@@ -652,7 +652,7 @@ export default function ImpactFoundersSection() {
                   className="object-cover opacity-80"
                   sizes="(max-width: 1024px) 100vw, 420px"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#031612] via-[#031612]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#031c15] via-[#031c15]/30 to-transparent" />
                 <span className="absolute bottom-4 left-4 rounded-full bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35 font-mono-label text-[9.5px] font-semibold px-3 py-1">
                   {activeFounder.tag}
                 </span>

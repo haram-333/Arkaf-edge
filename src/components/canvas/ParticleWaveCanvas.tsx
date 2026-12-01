@@ -136,13 +136,13 @@ export default function ParticleWaveCanvas({ progressRef }: ParticleWaveCanvasPr
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
-      alpha: false,
+      alpha: true,
       powerPreference: "high-performance",
     });
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x0b1f18, 1);
+    renderer.setClearColor(0x031916, 0);
     container.appendChild(renderer.domElement);
 
     // 1. 140 x 95 undulating dot-matrix particle terrain

@@ -8,7 +8,7 @@ export default function SelectedEcosystemSection() {
   return (
     <section
       id="ecosystem"
-      className="relative bg-[#041d1a] text-white py-14 sm:py-22 border-t border-white/15"
+      className="relative z-30 bg-transparent text-white py-14 sm:py-22 border-t border-white/15"
     >
       <div className="max-w-[1140px] mx-auto px-5 sm:px-10">
         {/* Header */}
@@ -57,7 +57,7 @@ export default function SelectedEcosystemSection() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#031613] via-[#031613]/75 to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#031914] via-[#041f16]/75 to-transparent" />
                   </>
                 )}
 

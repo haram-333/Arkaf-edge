@@ -7,15 +7,15 @@ export default function WhoWeAreSection() {
   return (
     <section
       id="who-we-are"
-      className="relative z-30 min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 py-24 sm:py-32 bg-[#050b09] text-white overflow-hidden"
+      className="relative z-30 min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 py-24 sm:py-32 bg-transparent text-white overflow-hidden"
     >
-      {/* Subtle dark emerald radial atmosphere matching original Who We Are stage */}
+      {/* Subtle botanical forest radial atmosphere matching global forest backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 65% at 50% 50%, rgba(20,248,132,0.09) 0%, rgba(5,11,9,0.35) 55%, rgba(0,0,0,0.88) 100%)",
+            "radial-gradient(ellipse 65% 65% at 50% 50%, rgba(198,241,157,0.08) 0%, rgba(4,31,24,0.34) 55%, rgba(3,25,22,0.72) 100%)",
         }}
       />
 

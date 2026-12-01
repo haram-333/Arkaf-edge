@@ -70,18 +70,18 @@ export default function HeroSection() {
     <section
       id="hero"
       ref={wrapperRef}
-      className="relative z-10 h-[155vh] bg-[#050b09]"
+      className="relative z-10 h-[155vh] bg-transparent"
     >
-      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center bg-[#050b09]">
+      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center bg-transparent">
         {/* Realtime 3D Emerald Particle Vortex Tunnel */}
         <HeroVortexCanvas progressRef={progressRef} />
 
-        {/* Subtle dark readability vignette */}
+        {/* Subtle botanical pine readability vignette */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 65% 70% at 24% 52%, rgba(5,11,9,0.62) 0%, rgba(5,11,9,0.14) 60%, rgba(5,11,9,0.48) 100%)",
+              "radial-gradient(ellipse 65% 70% at 24% 52%, rgba(3,25,22,0.52) 0%, rgba(4,31,24,0.14) 60%, rgba(3,25,22,0.44) 100%)",
           }}
         />
 

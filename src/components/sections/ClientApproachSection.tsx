@@ -9,7 +9,7 @@ export default function ClientApproachSection() {
   return (
     <section
       id="client-approach"
-      className="relative bg-[#041d1a] text-white py-16 sm:py-24 border-t border-white/15"
+      className="relative z-30 bg-transparent text-white py-16 sm:py-24 border-t border-white/15"
     >
       <div className="max-w-[1140px] mx-auto px-5 sm:px-10">
         {/* Header */}
@@ -30,7 +30,7 @@ export default function ClientApproachSection() {
         {/* Contrast Bento Architecture: Old Agency Loop vs Deeper Partnership */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Left Bento: Traditional Relationship */}
-          <div className="lg:col-span-5 rounded-[24px] border border-white/10 bg-[#031310]/95 p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-[24px] border border-white/10 bg-[#041b13]/78 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between">
             <p className="text-base sm:text-lg text-[#9bb3ab] font-light leading-relaxed mb-8">
               {CLIENT_APPROACH_CONTENT.traditionalLead}
             </p>

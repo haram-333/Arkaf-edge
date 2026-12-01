@@ -98,11 +98,11 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
   }, [activeNote]);
 
   return (
-    <div className="bg-[#041d1a] text-white">
+    <div className="relative z-30 text-white">
       <section
         id="insights"
         ref={insightsRef}
-        className={`${standalone ? "pt-24 sm:pt-28 pb-16 sm:pb-24" : "py-14 sm:py-20 border-t border-white/20"}`}
+        className={`relative z-30 ${standalone ? "pt-24 sm:pt-28 pb-16 sm:pb-24" : "py-14 sm:py-20 border-t border-white/20"}`}
       >
         <div className="max-w-[1140px] mx-auto px-5 sm:px-10">
           <span className="inline-block rounded-full border border-[#14f884]/25 bg-[#072924] font-mono-label text-[10px] text-[#14f884] px-4 py-1.5 mb-4">
@@ -146,7 +146,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
                   style={{
                     transitionDelay: cardsVisible && !isHovered ? `${idx * 90}ms` : "0ms",
                   }}
-                  className={`group relative cursor-pointer rounded-[22px] border border-white/25 bg-[#041e1b] overflow-hidden p-6 sm:p-7 flex flex-col justify-between min-h-[275px] transition-all duration-500 ease-out focus:outline-none select-none shadow-xl ${
+                  className={`group relative cursor-pointer rounded-[22px] border border-white/25 bg-[#041f16]/78 backdrop-blur-md overflow-hidden p-6 sm:p-7 flex flex-col justify-between min-h-[275px] transition-all duration-500 ease-out focus:outline-none select-none shadow-xl ${
                     cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}
                 >
@@ -229,7 +229,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
               ? `circle(165vmax at ${noteOrigin.x} ${noteOrigin.y})`
               : `circle(0px at ${noteOrigin.x} ${noteOrigin.y})`,
           }}
-          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#031612] text-white will-change-[clip-path] transition-[clip-path] ${
+          className={`fixed inset-0 z-[110] w-screen h-[100dvh] overflow-y-auto bg-[#031c15] text-white will-change-[clip-path] transition-[clip-path] ${
             noteExpanded
               ? "duration-[1350ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               : "duration-[950ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
@@ -243,7 +243,7 @@ export function EdgeNotesSection({ standalone = false }: { standalone?: boolean 
             }}
           />
 
-          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#031612]/80 backdrop-blur-xl border-b border-white/10">
+          <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-10 py-4 bg-[#031c15]/85 backdrop-blur-xl border-b border-white/10">
             <span className="font-mono-label text-[10px] sm:text-[11px] text-[#14f884] font-semibold">
               [ EDGE NOTES — {activeNote.category} ]
             </span>
@@ -340,7 +340,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
   return (
     <section
       id="contact"
-      className={`relative overflow-hidden bg-[#031714] text-white ${
+      className={`relative z-30 overflow-hidden bg-transparent text-white ${
         standalone ? "pt-24 sm:pt-28 pb-16 sm:pb-24" : "border-t border-white/15 py-16 sm:py-24"
       }`}
     >
@@ -350,7 +350,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "linear-gradient(180deg, rgba(4,29,26,0.85) 0%, rgba(3,23,20,0.18) 25%, rgba(3,23,20,0.18) 78%, rgba(4,29,26,0.92) 100%)",
+            "linear-gradient(180deg, rgba(3,25,22,0.58) 0%, rgba(4,31,24,0.14) 25%, rgba(4,31,24,0.18) 78%, rgba(3,25,22,0.68) 100%)",
         }}
       />
 
@@ -558,7 +558,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
 export default function InsightsContactFooter() {
   return (
-    <div className="bg-[#041d1a] text-white">
+    <div className="relative z-30 text-white">
       <EdgeNotesSection />
       <ContactSection />
       <FooterSection />

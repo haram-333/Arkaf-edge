@@ -144,7 +144,7 @@ export default function Navbar() {
             ? "liquid-glass-nav-light"
             : isScrolled || menuOpen
               ? "liquid-glass-nav"
-              : "bg-gradient-to-b from-[#040a08]/75 via-[#040a08]/30 to-transparent border-b border-transparent"
+              : "bg-gradient-to-b from-[#031916]/80 via-[#041f18]/32 to-transparent border-b border-transparent"
         }`}
       >
         {/* Brand Lockup using transparent upscaled ARKAF crest variation matched to nav background */}
@@ -248,7 +248,7 @@ export default function Navbar() {
 
       {/* Fullscreen Navigation Drawer */}
       <div
-        className={`fixed inset-0 z-[55] bg-[#04120f]/95 backdrop-blur-xl transition-all duration-500 flex flex-col justify-between px-5 sm:px-14 pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-y-auto ${
+        className={`fixed inset-0 z-[55] bg-[#031916]/95 backdrop-blur-xl transition-all duration-500 flex flex-col justify-between px-5 sm:px-14 pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-y-auto ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"

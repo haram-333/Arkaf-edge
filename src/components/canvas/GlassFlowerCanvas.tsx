@@ -636,7 +636,7 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 w-full h-full pointer-events-none bg-black"
+      className="absolute inset-0 w-full h-full pointer-events-none"
       aria-hidden="true"
     />
   );

@@ -112,18 +112,18 @@ export default function ApproachWaveSection() {
     <section
       id="approach"
       ref={wrapperRef}
-      className="relative h-[380vh] bg-[#0b1f18]"
+      className="relative z-30 h-[380vh] bg-transparent"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
         {/* Realtime 3D Undulating Emerald Particle Terrain + Bokeh */}
         <ParticleWaveCanvas progressRef={progressRef} />
 
-        {/* Subtle vertical gradient scrim */}
+        {/* Subtle vertical forest gradient scrim */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(8,22,17,0.68) 0%, rgba(8,22,17,0.14) 38%, rgba(8,22,17,0.22) 76%, rgba(4,29,26,0.9) 100%)",
+              "linear-gradient(180deg, rgba(3,25,22,0.58) 0%, rgba(4,31,24,0.16) 38%, rgba(4,31,24,0.22) 76%, rgba(3,25,22,0.68) 100%)",
           }}
         />
 
@@ -184,7 +184,7 @@ export default function ApproachWaveSection() {
                   className={`px-3 py-1.5 rounded-full font-mono-label text-[9px] font-semibold transition-all cursor-pointer ${
                     activeStage === idx
                       ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/40 shadow-[0_4px_12px_rgba(70,148,108,0.22)] scale-105"
-                      : "bg-[#060f0c]/90 text-white/60 border border-white/15 hover:text-white hover:border-[#46946c]/50"
+                      : "bg-[#041d15]/85 text-white/65 border border-white/15 hover:text-white hover:border-[#46946c]/50"
                   }`}
                 >
                   {s.num} {s.word}
@@ -207,9 +207,9 @@ export default function ApproachWaveSection() {
                   >
                     <div
                       data-lenis-prevent
-                      className="rounded-[16px] border border-white/15 bg-[#060f0c]/95 backdrop-blur-xl p-3.5 sm:p-4 shadow-[0_18px_40px_rgba(0,0,0,0.65)] max-h-[45dvh] overflow-y-auto"
+                      className="rounded-[16px] border border-white/15 bg-[#041f16]/88 backdrop-blur-xl p-3.5 sm:p-4 shadow-[0_18px_40px_rgba(0,0,0,0.48)] max-h-[45dvh] overflow-y-auto"
                     >
-                      <div className="relative h-[58px] rounded-[10px] overflow-hidden border border-white/8 mb-2.5 bg-black">
+                      <div className="relative h-[58px] rounded-[10px] overflow-hidden border border-white/8 mb-2.5 bg-[#031914]">
                         <StageTelemetryGraphic index={idx} />
                         <span className="absolute bottom-1 inset-x-0 text-center font-mono-label text-[8px] text-[#14f884]/90">
                           {stage.previewLabel}
@@ -275,9 +275,9 @@ export default function ApproachWaveSection() {
               >
                 <div
                   data-lenis-prevent
-                  className="rounded-[18px] border border-white/15 bg-[#060f0c]/92 backdrop-blur-xl p-4 xl:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.68)] hover:border-[#14f884]/60 transition-colors max-h-[68dvh] overflow-y-auto"
+                  className="rounded-[18px] border border-white/15 bg-[#041f16]/88 backdrop-blur-xl p-4 xl:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.48)] hover:border-[#14f884]/60 transition-colors max-h-[68dvh] overflow-y-auto"
                 >
-                  <div className="relative h-[88px] xl:h-[104px] rounded-[12px] overflow-hidden border border-white/8 mb-3 bg-black">
+                  <div className="relative h-[88px] xl:h-[104px] rounded-[12px] overflow-hidden border border-white/8 mb-3 bg-[#031914]">
                     <StageTelemetryGraphic index={idx} />
                     <span className="absolute bottom-2 inset-x-0 text-center font-mono-label text-[8.5px] text-[#14f884]/85">
                       {stage.previewLabel}

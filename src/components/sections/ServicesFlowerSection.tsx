@@ -132,24 +132,24 @@ export default function ServicesFlowerSection() {
     <section
       id="services"
       ref={wrapperRef}
-      className="relative z-30 h-[290vh] md:h-[340vh] bg-black"
+      className="relative z-30 h-[290vh] md:h-[340vh] bg-transparent"
     >
-      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden bg-black flex flex-col justify-between">
-        {/* Flower fades in gently as section enters focus, then animates smoothly across scroll */}
+      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden bg-transparent flex flex-col justify-between">
+        {/* Flower fades in gently as section enters focus, screen-blended cleanly onto deep forest backdrop */}
         <div
           ref={flowerFadeRef}
           style={{ opacity: 0 }}
-          className="absolute inset-0 will-change-[opacity,transform] pointer-events-none"
+          className="absolute inset-0 will-change-[opacity,transform] pointer-events-none mix-blend-screen"
         >
           <GlassFlowerCanvas progressRef={progressRef} revealRef={revealRef} />
         </div>
 
-        {/* Subtle radial dark edge fade */}
+        {/* Subtle botanical pine edge fade */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 52%, transparent 20%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.88) 100%)",
+              "radial-gradient(circle at 50% 52%, transparent 22%, rgba(3,25,22,0.24) 58%, rgba(3,25,22,0.62) 100%)",
           }}
         />
 
@@ -165,7 +165,7 @@ export default function ServicesFlowerSection() {
             className="pointer-events-none absolute -inset-x-10 -top-4 bottom-0 -z-10"
             style={{
               background:
-                "radial-gradient(ellipse 75% 85% at 50% 40%, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 60%, transparent 100%)",
+                "radial-gradient(ellipse 75% 85% at 50% 40%, rgba(3,25,22,0.68) 0%, rgba(4,31,24,0.34) 60%, transparent 100%)",
             }}
           />
           <div className="inline-flex items-center gap-2 font-mono-label text-[8.5px] sm:text-[10px] text-[#14f884] mb-1">

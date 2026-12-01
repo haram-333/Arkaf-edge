@@ -85,7 +85,7 @@ export default function PhenomenonHorizontalSection() {
       id="phenomenon"
       ref={sectionRef}
       data-theme="light"
-      className="relative h-screen w-full overflow-hidden bg-[#f1f5f4] text-[#091412] flex flex-col justify-center"
+      className="relative z-30 h-screen w-full overflow-hidden bg-[#f1f5f4] text-[#091412] flex flex-col justify-center"
     >
       {/* Oversized faint parallax background typography behind the cards */}
       <div

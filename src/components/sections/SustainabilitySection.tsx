@@ -289,7 +289,7 @@ export default function SustainabilitySection() {
       <div
         ref={fixedStageRef}
         style={{ opacity: 0, visibility: "hidden", transform: "translate3d(0, 0, 0)" }}
-        className="fixed inset-0 top-0 left-0 w-full h-full z-20 pointer-events-none overflow-hidden bg-[#031513] text-white will-change-[transform,opacity,visibility]"
+        className="fixed inset-0 top-0 left-0 w-full h-full z-20 pointer-events-none overflow-hidden bg-[#031916] text-white will-change-[transform,opacity,visibility]"
       >
         {/* =====================================================================
             LAYER 1: NATURE LANDSCAPE IMAGE (2880x1800 UNCOMPRESSED TERRARIUM)
@@ -316,7 +316,7 @@ export default function SustainabilitySection() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(3,21,19,0.50) 0%, rgba(3,21,19,0.08) 45%, rgba(3,21,19,0.55) 100%)",
+                "linear-gradient(to bottom, rgba(3,25,22,0.52) 0%, rgba(4,31,24,0.10) 45%, rgba(3,25,22,0.58) 100%)",
             }}
           />
         </div>
@@ -345,12 +345,12 @@ export default function SustainabilitySection() {
           />
         </div>
 
-        {/* Seamless bottom vignette melting into the next section */}
+        {/* Seamless bottom vignette melting into the forest canvas */}
         <div
           className="absolute inset-x-0 bottom-0 h-28 pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(3,21,19,0) 0%, rgba(0,0,0,0.85) 100%)",
+              "linear-gradient(to bottom, rgba(3,25,22,0) 0%, rgba(3,25,22,0.82) 100%)",
           }}
         />
 

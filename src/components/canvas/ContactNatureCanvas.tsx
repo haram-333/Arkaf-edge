@@ -129,7 +129,7 @@ export default function ContactNatureCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x041d1a, 0);
+    renderer.setClearColor(0x031916, 0);
     container.appendChild(renderer.domElement);
 
     // 1. Undulating silk emerald canopy ribbon plane (gives Liquid Glass rich refractive motion)

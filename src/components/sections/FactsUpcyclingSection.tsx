@@ -114,7 +114,7 @@ export default function FactsUpcyclingSection() {
     <section
       id="facts"
       ref={sectionRef}
-      className="relative z-30 bg-[#031613] text-white py-16 sm:py-24 border-t border-white/10 overflow-hidden"
+      className="relative z-30 bg-[#041f18]/45 text-white py-16 sm:py-24 border-t border-white/10 overflow-hidden"
     >
       {/* Ambient gradient easing down smoothly toward the light Phenomenon section */}
       <div
@@ -284,7 +284,7 @@ export default function FactsUpcyclingSection() {
                           cx={cx}
                           cy={gy}
                           r={isFocused ? 5.5 : 3.5}
-                          fill="#031613"
+                          fill="#041f16"
                           stroke="#a9f5cf"
                           strokeWidth="2"
                         />
@@ -296,7 +296,7 @@ export default function FactsUpcyclingSection() {
                           cy={iy}
                           r={isFocused ? 6.5 : 4.2}
                           fill="#14f884"
-                          stroke="#031613"
+                          stroke="#041f16"
                           strokeWidth="2"
                         />
                       )}
@@ -405,18 +405,18 @@ export default function FactsUpcyclingSection() {
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
                       isFocused ? "opacity-25" : "opacity-65"
                     }`}
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(3,22,19,0.2) 0%, rgba(3,22,19,0.85) 100%)",
-                    }}
-                  />
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(3,25,22,0.2) 0%, rgba(3,25,22,0.82) 100%)",
+                      }}
+                    />
 
-                  <span
-                    className={`absolute bottom-3 left-3 font-mono-label text-[9px] font-semibold px-2.5 py-0.5 rounded-full transition-all duration-500 ${
-                      isFocused
-                        ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35"
-                        : "bg-black/60 text-white/60 border border-white/15"
-                    }`}
+                    <span
+                      className={`absolute bottom-3 left-3 font-mono-label text-[9px] font-semibold px-2.5 py-0.5 rounded-full transition-all duration-500 ${
+                        isFocused
+                          ? "bg-[#6bbf94] text-[#03120b] border border-[#8cd8b1]/35"
+                          : "bg-[#041d14]/75 text-white/60 border border-white/15"
+                      }`}
                   >
                     0{i + 1}
                   </span>

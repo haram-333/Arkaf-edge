@@ -118,7 +118,7 @@ export default function FooterSection() {
       ref={footerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden bg-[#041d1a] text-[#d5eebc] select-none"
+      className="relative z-30 overflow-hidden bg-[#031916] text-[#d5eebc] select-none"
       style={
         {
           "--fx": "50%",
@@ -153,10 +153,10 @@ export default function FooterSection() {
         />
       </div>
 
-      {/* Atmospheric Forest Vignettes & Top Transition From Contact Section */}
+      {/* Atmospheric Forest Vignettes & Seamless Botanical Top Transition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#041d1a_0%,rgba(4,29,26,0.94)_18%,rgba(5,26,18,0.84)_36%,rgba(8,31,20,0.48)_58%,rgba(6,22,15,0.72)_78%,rgba(3,14,10,0.96)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,25,22,0.88)_0%,rgba(4,31,24,0.78)_18%,rgba(5,29,20,0.68)_38%,rgba(11,35,22,0.46)_60%,rgba(8,29,18,0.68)_80%,rgba(5,26,17,0.92)_100%)]"
       />
       <div
         aria-hidden="true"

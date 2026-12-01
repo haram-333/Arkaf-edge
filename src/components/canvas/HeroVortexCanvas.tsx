@@ -173,7 +173,7 @@ export default function HeroVortexCanvas({ progressRef }: HeroVortexCanvasProps)
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x050b09, 1);
+    renderer.setClearColor(0x031916, 0);
     container.appendChild(renderer.domElement);
 
     // Balanced leaf density placed on the flanks/sides, keeping the center 100% clear for text
@@ -353,14 +353,6 @@ export default function HeroVortexCanvas({ progressRef }: HeroVortexCanvasProps)
       camera.position.y = -pointer.y * 0.32;
       camera.position.z = (container.clientWidth < 768 ? 14.5 : 12) - p * 1.6;
       camera.lookAt(0.25 * uniforms.uPortalOffsetX.value * (1 - p), 0, -14);
-
-      // Blend bg cleanly to pure #000000 at the very end for the flower handoff
-      const blackBlend = Math.max(0, Math.min(1, (p - 0.82) / 0.18));
-      const bgColor = new THREE.Color(0x050b09).lerp(
-        new THREE.Color(0x000000),
-        blackBlend
-      );
-      renderer.setClearColor(bgColor, 1);
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);

@@ -58,7 +58,7 @@ export default function FeaturedWorkSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-[#041d1a] text-white pt-24 sm:pt-28 pb-16 sm:pb-24"
+      className="relative z-30 bg-transparent text-white pt-24 sm:pt-28 pb-16 sm:pb-24"
     >
       <div className="max-w-[1040px] mx-auto px-5 sm:px-10">
         {/* Exact Split Header from revised docx */}
@@ -99,7 +99,7 @@ export default function FeaturedWorkSection() {
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && setActiveProject(project)}
               style={{ transitionDelay: visible ? `${idx * 120}ms` : "0ms" }}
-              className={`group cursor-pointer rounded-[18px] sm:rounded-[20px] border border-white/30 bg-[#041e1b] overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-[#14f884]/65 transition-all duration-700 ease-out focus:outline-none ${
+              className={`group cursor-pointer rounded-[18px] sm:rounded-[20px] border border-white/25 bg-[#041f16]/78 backdrop-blur-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-[#14f884]/65 transition-all duration-700 ease-out focus:outline-none ${
                 visible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-8"
@@ -116,13 +116,13 @@ export default function FeaturedWorkSection() {
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <span className="absolute top-4 left-4 sm:top-5 sm:left-5 rounded-full border border-white/20 bg-[#041d1a]/75 backdrop-blur-md font-mono-label text-[10px] font-semibold text-[#14f884] px-3 py-1">
+                <span className="absolute top-4 left-4 sm:top-5 sm:left-5 rounded-full border border-white/20 bg-[#041f16]/80 backdrop-blur-md font-mono-label text-[10px] font-semibold text-[#14f884] px-3 py-1">
                   {project.year}
                 </span>
               </div>
 
-              {/* Right 44% Minimal Deep Teal Panel */}
-              <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between bg-[#041e1b]">
+              {/* Right 44% Minimal Forest Panel */}
+              <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between bg-[#041f16]/82">
                 <div>
                   <p className="font-mono-label text-[9.5px] sm:text-[10px] text-[#2fb880] mb-2.5 sm:mb-3">
                     {project.tags}
@@ -165,13 +165,13 @@ export default function FeaturedWorkSection() {
       {/* Case Study Modal with Complete Architectural Overview & Metrics */}
       {activeProject && (
         <div
-          className="fixed inset-0 z-[95] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[95] bg-[#02140d]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setActiveProject(null)}
         >
           <div
             data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
-            className="max-w-2xl w-full max-h-[88vh] overflow-y-auto rounded-[20px] border border-[#14f884]/40 bg-[#041d1a] p-6 sm:p-9 shadow-2xl relative"
+            className="max-w-2xl w-full max-h-[88vh] overflow-y-auto rounded-[20px] border border-[#14f884]/40 bg-[#041f16] p-6 sm:p-9 shadow-2xl relative"
           >
             {/* Close Button */}
             <button
@@ -242,7 +242,7 @@ export default function FeaturedWorkSection() {
               {activeProject.stats.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-xl border border-white/10 bg-[#031513] p-3 text-center"
+                  className="rounded-xl border border-white/10 bg-[#031914] p-3 text-center"
                 >
                   <span className="block text-lg sm:text-xl font-semibold text-[#14f884] neon-text-glow leading-none">
                     {s.val}

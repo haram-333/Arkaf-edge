@@ -8,7 +8,7 @@ export default function WhoWeBuildWithSection() {
   return (
     <section
       id="build-with"
-      className="relative bg-[#041d1a] text-white py-16 sm:py-24 border-t border-white/15"
+      className="relative z-30 bg-transparent text-white py-16 sm:py-24 border-t border-white/15"
     >
       <div className="max-w-[1140px] mx-auto px-5 sm:px-10">
         {/* Badge + Dual Scale Polarity Dichotomy */}
@@ -65,7 +65,7 @@ export default function WhoWeBuildWithSection() {
         </div>
 
         {/* Full-Width Closing Manifesto Strip */}
-        <div className="mt-6 rounded-[22px] border border-[#14f884]/35 bg-gradient-to-r from-[#06261e] via-[#041c17] to-[#031512] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="mt-6 rounded-[22px] border border-[#14f884]/35 bg-gradient-to-r from-[#062a1b]/85 via-[#042116]/80 to-[#031916]/85 backdrop-blur-md p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <p className="text-base sm:text-xl font-semibold text-white leading-snug max-w-2xl">
             {WHO_WE_BUILD_WITH_CONTENT.closing}
           </p>
