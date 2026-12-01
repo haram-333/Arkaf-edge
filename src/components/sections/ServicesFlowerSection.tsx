@@ -132,9 +132,9 @@ export default function ServicesFlowerSection() {
     <section
       id="services"
       ref={wrapperRef}
-      className="relative z-30 h-[290vh] md:h-[340vh] bg-[#041d1a]"
+      className="relative z-30 h-[290vh] md:h-[340vh] bg-black"
     >
-      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden bg-[#041d1a] flex flex-col justify-between">
+      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden bg-black flex flex-col justify-between">
         {/* Flower fades in gently as section enters focus, then animates smoothly across scroll */}
         <div
           ref={flowerFadeRef}
@@ -144,12 +144,12 @@ export default function ServicesFlowerSection() {
           <GlassFlowerCanvas progressRef={progressRef} revealRef={revealRef} />
         </div>
 
-        {/* Subtle footer-green radial edge fade */}
+        {/* Subtle pure black radial edge fade */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 52%, transparent 22%, rgba(4,29,26,0.42) 58%, rgba(3,14,10,0.88) 100%)",
+              "radial-gradient(circle at 50% 52%, transparent 22%, rgba(0,0,0,0.42) 58%, rgba(0,0,0,0.9) 100%)",
           }}
         />
 
@@ -159,15 +159,8 @@ export default function ServicesFlowerSection() {
           style={{ opacity: 0 }}
           className="relative z-20 w-full h-full flex flex-col justify-between pointer-events-none will-change-[opacity,transform]"
         >
-        {/* Top-Center Section Intro with subtle readability scrim behind header */}
+        {/* Top-Center Section Intro (clean frameless typography over pure black) */}
         <div className="relative z-10 w-full max-w-2xl mx-auto px-4 pt-18 sm:pt-20 md:pt-22 pb-4 text-center pointer-events-none">
-          <div
-            className="pointer-events-none absolute -inset-x-10 -top-4 bottom-0 -z-10"
-            style={{
-              background:
-                "radial-gradient(ellipse 75% 85% at 50% 40%, rgba(4,29,26,0.84) 0%, rgba(4,29,26,0.45) 60%, transparent 100%)",
-            }}
-          />
           <div className="inline-flex items-center gap-2 font-mono-label text-[8.5px] sm:text-[10px] text-[#C6F29D] mb-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C6F29D] animate-pulse" />
             <span>{SERVICES_CONTENT.eyebrow}</span>
@@ -205,7 +198,7 @@ export default function ServicesFlowerSection() {
 
           <div
             data-lenis-prevent
-            className="rounded-2xl liquid-glass p-4 max-h-[43dvh] overflow-y-auto"
+            className="rounded-2xl bg-black/75 border border-[#C6F29D]/20 backdrop-blur-md p-4 max-h-[43dvh] overflow-y-auto"
           >
             <div className="flex items-center justify-between gap-2 mb-1">
               <span className="font-mono-label text-[9px] text-[#C6F29D] font-semibold">
@@ -286,12 +279,12 @@ export default function ServicesFlowerSection() {
             })}
           </div>
 
-          {/* RIGHT: Frameless Floating Editorial Manifesto + Liquid Glass Capability Constellation */}
+          {/* RIGHT: Frameless Editorial Manifesto without gradient background */}
           <div className="w-[330px] lg:w-[410px] xl:w-[440px] pointer-events-auto">
             <div
               key={activeDiscipline.num}
               data-lenis-prevent
-              className="animate-fade-slide-up relative pl-5 lg:pl-6 py-3 pr-3 border-l border-[#C6F29D]/45 bg-gradient-to-r from-[#041d1a]/88 via-[#041d1a]/72 to-[#041d1a]/28 backdrop-blur-[4px] rounded-r-2xl max-h-[62dvh] overflow-y-auto"
+              className="animate-fade-slide-up relative pl-5 lg:pl-6 border-l border-[#C6F29D]/45 max-h-[62dvh] overflow-y-auto"
             >
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono-label text-[9.5px] font-semibold text-[#C6F29D] tracking-[0.16em]">
