@@ -580,26 +580,42 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       sharedUniforms.uRipple.value = rippleClock > 0 ? 1.2 - rippleClock : 0;
       sharedUniforms.uPointer.value.set(pointer.x, pointer.y);
 
+      // Continuous organic ambient wave + gentle breathing cycle even when pointer/scroll are idle
+      const ambientBloom = Math.max(0.08, Math.min(1.04, bloom + Math.sin(t * 0.85) * 0.05));
+      const floatY = Math.sin(t * 0.9) * 0.045;
+      const floatX = Math.cos(t * 0.52) * 0.032;
+
       for (let i = 0; i < petals.length; i++) {
         const pt = petals[i];
         const ringDelay = pt.ringIndex * 0.08;
-        const localBloom = Math.max(0, Math.min(1, (bloom - ringDelay) / (1 - ringDelay)));
-        const breathe = Math.sin(t * 0.7 + pt.baseAngle * 2.0) * 0.012;
+        const localBloom = Math.max(0, Math.min(1, (ambientBloom - ringDelay) / (1 - ringDelay)));
+        const breathe =
+          Math.sin(t * 1.15 + pt.baseAngle * 2.0 - pt.ringIndex * 0.55) * 0.038 +
+          Math.cos(t * 0.68 + pt.baseAngle * 3.0) * 0.016;
         pt.pivot.rotation.x =
           pt.closedPitch + (pt.openPitch - pt.closedPitch) * localBloom + breathe;
       }
 
-      // Morph smoothly from cupped upward 3/4 gaze -> wide open crystal bloom
-      headGroup.rotation.x = 0.72 - bloom * 0.16 + pointer.y * 0.10;
-      headGroup.rotation.y = 0.14 + p * 0.56 + Math.sin(t * 0.25) * 0.04 + pointer.x * 0.16;
-      headGroup.rotation.z = -0.18 + bloom * 0.05 - pointer.x * 0.04;
+      // Morph smoothly from cupped upward 3/4 gaze -> wide open crystal bloom + continuous 3D idle orbit
+      headGroup.rotation.x =
+        0.72 - bloom * 0.16 + Math.sin(t * 0.68 + 0.7) * 0.085 + pointer.y * 0.10;
+      headGroup.rotation.y =
+        0.14 +
+        p * 0.56 +
+        Math.sin(t * 0.54) * 0.22 +
+        Math.cos(t * 0.27) * 0.08 +
+        pointer.x * 0.16;
+      headGroup.rotation.z =
+        -0.18 + bloom * 0.05 + Math.cos(t * 0.46 + 0.4) * 0.065 - pointer.x * 0.04;
+
+      flowerRoot.rotation.z = Math.sin(t * 0.52) * 0.032;
 
       if (isMobile) {
-        flowerRoot.position.set(0, -0.35 + bloom * 0.14, 0);
-        flowerRoot.scale.setScalar(0.84 + bloom * 0.08);
+        flowerRoot.position.set(floatX * 0.6, -0.35 + bloom * 0.14 + floatY, 0);
+        flowerRoot.scale.setScalar(0.84 + bloom * 0.08 + Math.sin(t * 0.85) * 0.01);
       } else {
-        flowerRoot.position.set(-0.22, -0.96 + bloom * 0.14, 0);
-        flowerRoot.scale.setScalar(0.76 + bloom * 0.08);
+        flowerRoot.position.set(-0.22 + floatX, -0.96 + bloom * 0.14 + floatY, 0);
+        flowerRoot.scale.setScalar(0.76 + bloom * 0.08 + Math.sin(t * 0.85) * 0.01);
       }
 
       composer.render();

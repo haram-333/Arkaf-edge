@@ -1,21 +1,53 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import ParticleWaveCanvas from "@/components/canvas/ParticleWaveCanvas";
 import { BRAND_STATEMENT } from "@/data/content";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function WhoWeAreSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const waveProgressRef = useRef<number>(0.25);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+        onUpdate: (self) => {
+          waveProgressRef.current = 0.15 + self.progress * 0.7;
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="who-we-are"
+      ref={sectionRef}
       className="relative z-30 min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 py-24 sm:py-32 bg-[#041d1a] text-white overflow-hidden"
     >
-      {/* Subtle botanical forest radial atmosphere matching footer tone */}
+      {/* Interactive 3D Particle Terrain + Bokeh Background */}
+      <ParticleWaveCanvas progressRef={waveProgressRef} />
+
+      {/* Subtle botanical forest readability vignette matching footer tone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "radial-gradient(ellipse 68% 65% at 50% 50%, rgba(198,242,157,0.10) 0%, rgba(4,29,26,0.45) 55%, rgba(3,14,10,0.88) 100%)",
+            "radial-gradient(ellipse 68% 65% at 50% 50%, rgba(4,29,26,0.34) 0%, rgba(4,29,26,0.56) 58%, rgba(4,29,26,0.92) 100%)",
         }}
       />
 

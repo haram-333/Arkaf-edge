@@ -232,16 +232,16 @@ export default function HeroSection() {
             {/* Eyebrow pill with crisp #C6F29D spotlight border & contrast */}
             <div
               ref={eyebrowRef}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#C6F29D]/55 bg-[#04241e]/88 backdrop-blur-md px-4 sm:px-5 py-2 sm:py-2.5 mb-5 sm:mb-8 shadow-[0_0_24px_rgba(198,242,157,0.20),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-full"
+              className="inline-flex items-center gap-3 rounded-full border border-[#C6F29D]/55 bg-[#04241e]/88 backdrop-blur-md px-4 sm:px-6 py-2.5 sm:py-3 mb-5 sm:mb-7 shadow-[0_0_24px_rgba(198,242,157,0.20),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-full"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#C6F29D] shrink-0 drop-shadow-[0_0_8px_rgba(198,242,157,0.75)]" />
-              <span className="font-mono-label text-[9.5px] sm:text-[11.5px] font-semibold tracking-[0.14em] text-[#edf8e3] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#C6F29D] shrink-0 drop-shadow-[0_0_8px_rgba(198,242,157,0.75)]" />
+              <span className="font-mono-label text-[11px] sm:text-[15px] md:text-[18px] lg:text-[20px] font-semibold tracking-[0.12em] sm:tracking-[0.14em] text-[#edf8e3] flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <DisciplineTokens text={HERO_CONTENT.eyebrow} />
               </span>
             </div>
 
             {/* EXACT 3-Line Masked Display Headline calibrated cleanly across narrow phones and ultrawide screens */}
-            <h1 className="text-[clamp(1.78rem,7.2vw,5.3rem)] sm:text-[clamp(2.4rem,5.6vw,5.3rem)] font-medium tracking-[-0.038em] leading-[1.02] uppercase">
+            <h1 className="text-[clamp(1.38rem,5.1vw,3.35rem)] sm:text-[clamp(1.85rem,3.6vw,3.45rem)] font-medium tracking-[-0.038em] leading-[1.04] uppercase">
               <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
                 <span ref={line1Ref} className="block text-white whitespace-nowrap will-change-transform">
                   {HERO_CONTENT.line1}

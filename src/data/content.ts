@@ -234,7 +234,7 @@ export const ARKAF_METHOD = [
   },
   {
     step: "03",
-    name: "CREATE",
+    name: "CREATIVE",
     lead: "Ideas become experiences.",
     desc: "Brand identity. Content. Campaigns. Photography. Film. Websites.",
   },
@@ -252,7 +252,7 @@ export const ARKAF_METHOD = [
   },
   {
     step: "06",
-    name: "EVOLVE",
+    name: "TRANSFORM",
     lead: "Growth isn't a finish line.",
     desc: "We optimise, experiment and build the next edge.",
   },
@@ -268,9 +268,9 @@ export const APPROACH_STAGES = [
     isRepeat: false,
   },
   {
-    word: "CREATE",
+    word: "CREATIVE",
     num: "03 & 04",
-    previewLabel: "03 & 04 — CREATE & DISTRIBUTE",
+    previewLabel: "03 & 04 — CREATIVE & DISTRIBUTE",
     side: "left" as const,
     steps: [ARKAF_METHOD[2], ARKAF_METHOD[3]],
     isRepeat: false,
@@ -278,7 +278,7 @@ export const APPROACH_STAGES = [
   {
     word: "TRANSFORM",
     num: "05 & 06",
-    previewLabel: "05 & 06 — MEASURE, EVOLVE & REPEAT",
+    previewLabel: "05 & 06 — MEASURE, TRANSFORM & REPEAT",
     side: "right" as const,
     steps: [ARKAF_METHOD[4], ARKAF_METHOD[5]],
     isRepeat: true,
