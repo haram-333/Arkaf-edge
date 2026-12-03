@@ -229,19 +229,19 @@ export default function HeroSection() {
           className="relative z-10 w-full max-w-[1160px] mx-auto px-5 sm:px-14 pt-20 pb-6 sm:pb-8 flex flex-col justify-between h-full will-change-transform"
         >
           <div className="my-auto">
-            {/* Eyebrow pill with crisp #C6F29D spotlight border & contrast */}
+            {/* Editorial Discipline Lockup (borderless so enlarged scale reads cleanly above H1) */}
             <div
               ref={eyebrowRef}
-              className="inline-flex items-center gap-3 rounded-full border border-[#C6F29D]/55 bg-[#04241e]/88 backdrop-blur-md px-4 sm:px-6 py-2.5 sm:py-3 mb-5 sm:mb-7 shadow-[0_0_24px_rgba(198,242,157,0.20),inset_0_1px_1px_rgba(255,255,255,0.2)] max-w-full"
+              className="inline-flex items-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-5 max-w-full"
             >
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#C6F29D] shrink-0 drop-shadow-[0_0_8px_rgba(198,242,157,0.75)]" />
-              <span className="font-mono-label text-[11px] sm:text-[15px] md:text-[18px] lg:text-[20px] font-semibold tracking-[0.12em] sm:tracking-[0.14em] text-[#edf8e3] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span className="text-[13px] sm:text-[18px] md:text-[21px] lg:text-[23px] font-medium tracking-[0.06em] sm:tracking-[0.08em] text-[#edf8e3] uppercase flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
                 <DisciplineTokens text={HERO_CONTENT.eyebrow} />
               </span>
             </div>
 
             {/* EXACT 3-Line Masked Display Headline calibrated cleanly across narrow phones and ultrawide screens */}
-            <h1 className="text-[clamp(1.38rem,5.1vw,3.35rem)] sm:text-[clamp(1.85rem,3.6vw,3.45rem)] font-medium tracking-[-0.038em] leading-[1.04] uppercase">
+            <h1 className="text-[clamp(1.65rem,5.4vw,3.75rem)] sm:text-[clamp(2rem,3.9vw,3.75rem)] font-medium tracking-[-0.038em] leading-[1.04] uppercase">
               <span className="block overflow-hidden py-[0.04em] -my-[0.04em]">
                 <span ref={line1Ref} className="block text-white whitespace-nowrap will-change-transform">
                   {HERO_CONTENT.line1}
