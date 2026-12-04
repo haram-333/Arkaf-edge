@@ -502,9 +502,6 @@ export default function SustainabilitySection() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#C6F29D] text-[#03120b] border border-[#d9f9b8]/50 px-4 sm:px-6 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10.5px] font-semibold shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-[#d5f8b3] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span>{SUSTAINABILITY_CONTENT.cta}</span>
-                  <span className="text-[8.5px] opacity-75 font-semibold hidden sm:inline">
-                    ({SUSTAINABILITY_CONTENT.ctaKicker})
-                  </span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                 </a>
 

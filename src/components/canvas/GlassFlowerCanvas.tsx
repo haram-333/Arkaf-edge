@@ -611,11 +611,11 @@ export default function GlassFlowerCanvas({ progressRef, revealRef }: GlassFlowe
       flowerRoot.rotation.z = Math.sin(t * 0.52) * 0.032;
 
       if (isMobile) {
-        flowerRoot.position.set(floatX * 0.6, -0.35 + bloom * 0.14 + floatY, 0);
-        flowerRoot.scale.setScalar(0.84 + bloom * 0.08 + Math.sin(t * 0.85) * 0.01);
+        flowerRoot.position.set(floatX * 0.6, -0.32 + bloom * 0.14 + floatY, 0);
+        flowerRoot.scale.setScalar(0.96 + bloom * 0.09 + Math.sin(t * 0.85) * 0.01);
       } else {
-        flowerRoot.position.set(-0.22 + floatX, -0.96 + bloom * 0.14 + floatY, 0);
-        flowerRoot.scale.setScalar(0.76 + bloom * 0.08 + Math.sin(t * 0.85) * 0.01);
+        flowerRoot.position.set(-0.22 + floatX, -0.90 + bloom * 0.14 + floatY, 0);
+        flowerRoot.scale.setScalar(0.88 + bloom * 0.09 + Math.sin(t * 0.85) * 0.01);
       }
 
       composer.render();

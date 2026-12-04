@@ -12,7 +12,7 @@ export const HERO_CONTENT = {
 };
 
 export const SUSTAINABILITY_CONTENT = {
-  badge: "SUSTAINABILITY — WHO WE ARE",
+  badge: "SUSTAINABILITY",
   headlineWhite: "The future shouldn't need another marketing campaign.",
   headlineGreen: "It needs businesses willing to build it.",
   lead: "Sustainability isn't a green badge we attach to our services. It is one of the reasons ARKAF Edge exists.",
@@ -35,7 +35,6 @@ export const SUSTAINABILITY_CONTENT = {
   closing:
     "We want good businesses to have access to the same quality of strategy, creativity, marketing and technology as the world's largest brands.",
   cta: "MORE ABOUT ARKAF EDGE",
-  ctaKicker: "DISCOVER US",
 };
 
 export const BRAND_STATEMENT = {

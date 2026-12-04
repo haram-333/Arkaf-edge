@@ -13,11 +13,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.45,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.72,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 1.35,
+      touchMultiplier: 1.65,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

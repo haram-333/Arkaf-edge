@@ -29,57 +29,74 @@ export default function ServicesFlowerSection() {
     if (!wrapper || !flowerLayer || !uiLayer) return;
 
     const ctx = gsap.context(() => {
-      // Strictly sequenced reveal ONCE #services pins:
-      // 1) Flower rises & illuminates first, 2) Service texts fade in cleanly afterward
-      const introTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: wrapper,
-          start: "top 2px",
-          end: "bottom bottom",
-          toggleActions: "play none none reverse",
-        },
-      });
+      const startsInView = wrapper.getBoundingClientRect().top <= 10;
 
-      introTl.fromTo(
-        flowerLayer,
-        { opacity: 0, y: 90, scale: 0.94 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 1.05,
-          ease: "power3.out",
-        },
-        0
+      gsap.set(flowerLayer, { opacity: 0, y: 130, scale: 0.94 });
+      gsap.set(uiLayer, { opacity: 0, y: 60 });
+
+      // Sequenced bottom-to-top fade entrance right as #services arrives at top:
+      // 1) Flower fades & rises from bottom, 2) Textual content fades & rises right behind it.
+      const introTl = gsap.timeline(
+        startsInView
+          ? {}
+          : {
+              scrollTrigger: {
+                trigger: wrapper,
+                start: "top 18%",
+                end: "bottom bottom",
+                toggleActions: "play none none reverse",
+              },
+            }
       );
 
-      introTl.fromTo(
-        revealRef,
-        { current: 0.14 },
-        {
-          current: 1.0,
-          duration: 1.25,
-          ease: "power2.out",
-        },
-        0
-      );
-
-      introTl.fromTo(
-        uiLayer,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          ease: "power2.out",
-        },
-        0.55
-      );
-
-      // When #services opens directly at top of /services, play the sequenced flower->text intro cleanly
-      if (wrapper.getBoundingClientRect().top <= 4) {
-        introTl.play(0);
-      }
+      introTl
+        .to(
+          flowerLayer,
+          {
+            opacity: 1,
+            duration: 1.35,
+            ease: "sine.inOut",
+          },
+          0
+        )
+        .to(
+          flowerLayer,
+          {
+            y: 0,
+            scale: 1,
+            duration: 1.35,
+            ease: "power3.out",
+          },
+          0
+        )
+        .fromTo(
+          revealRef,
+          { current: 0.14 },
+          {
+            current: 1.0,
+            duration: 1.4,
+            ease: "power2.out",
+          },
+          0
+        )
+        .to(
+          uiLayer,
+          {
+            opacity: 1,
+            duration: 1.15,
+            ease: "sine.inOut",
+          },
+          0.42
+        )
+        .to(
+          uiLayer,
+          {
+            y: 0,
+            duration: 1.15,
+            ease: "power3.out",
+          },
+          0.42
+        );
 
       // Continuous flower bloom + rotation + 01..05 discipline progression as user scrolls through #services
       const st = ScrollTrigger.create({

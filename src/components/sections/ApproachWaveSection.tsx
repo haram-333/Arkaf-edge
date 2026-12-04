@@ -3,60 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ParticleWaveCanvas from "@/components/canvas/ParticleWaveCanvas";
+import MethodStageCanvas from "@/components/canvas/MethodStageCanvas";
 import { APPROACH_STAGES, ARKAF_METHOD_HEADER } from "@/data/content";
 
 gsap.registerPlugin(ScrollTrigger);
-
-function StageTelemetryGraphic({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <svg viewBox="0 0 280 130" className="w-full h-full">
-        <defs>
-          <radialGradient id="g0" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#C6F29D" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#C6F29D" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="280" height="130" fill="#031613" />
-        <circle cx="140" cy="65" r="46" fill="url(#g0)" />
-        <circle cx="140" cy="65" r="40" fill="none" stroke="#C6F29D" strokeOpacity="0.25" strokeDasharray="3 4" />
-        <circle cx="140" cy="65" r="22" fill="none" stroke="#C6F29D" strokeOpacity="0.52" />
-        <line x1="65" y1="65" x2="215" y2="65" stroke="#C6F29D" strokeOpacity="0.2" />
-        <line x1="140" y1="18" x2="140" y2="112" stroke="#C6F29D" strokeOpacity="0.2" />
-        <circle cx="140" cy="65" r="4.5" fill="#C6F29D" />
-        <circle cx="164" cy="48" r="2.8" fill="#e5fbd0" />
-      </svg>
-    );
-  }
-  if (index === 1) {
-    return (
-      <svg viewBox="0 0 280 130" className="w-full h-full">
-        <rect width="280" height="130" fill="#031613" />
-        <ellipse cx="140" cy="65" rx="78" ry="25" fill="none" stroke="#C6F29D" strokeOpacity="0.32" transform="rotate(-14 140 65)" />
-        <ellipse cx="140" cy="65" rx="78" ry="25" fill="none" stroke="#C6F29D" strokeOpacity="0.55" transform="rotate(14 140 65)" />
-        <circle cx="140" cy="65" r="13" fill="#C6F29D" fillOpacity="0.15" stroke="#C6F29D" />
-        <circle cx="75" cy="50" r="3.5" fill="#C6F29D" />
-        <circle cx="205" cy="80" r="3.5" fill="#e5fbd0" />
-        <circle cx="140" cy="65" r="3.5" fill="#ffffff" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 280 130" className="w-full h-full">
-      <defs>
-        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#C6F29D" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#C6F29D" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <rect width="280" height="130" fill="#031613" />
-      <path d="M 24 106 C 75 100, 118 82, 162 56 C 198 36, 224 26, 256 18 L 256 114 L 24 114 Z" fill="url(#g2)" />
-      <path d="M 24 106 C 75 100, 118 82, 162 56 C 198 36, 224 26, 256 18" fill="none" stroke="#C6F29D" strokeWidth="2.2" />
-      <circle cx="256" cy="18" r="4.5" fill="#C6F29D" />
-    </svg>
-  );
-}
 
 export default function ApproachWaveSection() {
   const wrapperRef = useRef<HTMLElement | null>(null);
@@ -115,15 +65,23 @@ export default function ApproachWaveSection() {
       className="relative h-[380vh] bg-[#041d1a]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
-        {/* Realtime 3D Undulating Particle Terrain + Bokeh */}
-        <ParticleWaveCanvas progressRef={progressRef} />
+        {/* Detailed Interactive Stage-Reactive Backdrop (Radar Think -> Orbital Creative -> Trajectory Transform) */}
+        <MethodStageCanvas activeStage={activeStage} progressRef={progressRef} />
 
-        {/* Subtle footer-green vertical gradient scrim */}
+        {/* Vertical edge scrim + subtle center readability vignette behind stacked headings */}
         <div
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              "linear-gradient(180deg, rgba(4,29,26,0.72) 0%, rgba(4,29,26,0.16) 38%, rgba(4,29,26,0.24) 76%, rgba(4,29,26,0.92) 100%)",
+              "linear-gradient(180deg, rgba(4,29,26,0.74) 0%, rgba(4,29,26,0.12) 38%, rgba(4,29,26,0.18) 76%, rgba(4,29,26,0.92) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background:
+              "radial-gradient(ellipse 36% 42% at 50% 52%, rgba(4,29,26,0.72) 0%, rgba(4,29,26,0.38) 58%, rgba(4,29,26,0) 100%)",
           }}
         />
 
@@ -155,8 +113,8 @@ export default function ApproachWaveSection() {
                   aria-label={`Jump to stage ${stage.word}`}
                   className={`block text-[clamp(1.65rem,4.7vw,4.35rem)] font-medium tracking-[-0.038em] leading-[1.06] uppercase transition-all duration-300 cursor-pointer focus:outline-none ${
                     isActive
-                      ? "text-[#C6F29D] scale-100 drop-shadow-[0_0_24px_rgba(198,242,157,0.35)]"
-                      : "text-white/30 hover:text-white/65 scale-[0.97]"
+                      ? "text-[#C6F29D] scale-100 drop-shadow-[0_0_24px_rgba(198,242,157,0.38)]"
+                      : "text-white/45 hover:text-white/75 scale-[0.97] drop-shadow-[0_2px_12px_rgba(4,29,26,0.85)]"
                   }`}
                 >
                   {stage.word}
@@ -207,9 +165,8 @@ export default function ApproachWaveSection() {
                       data-lenis-prevent
                       className="rounded-[16px] border border-[#C6F29D]/20 bg-[#041d1a]/94 backdrop-blur-xl p-3.5 sm:p-4 shadow-[0_18px_40px_rgba(0,0,0,0.65)] max-h-[45dvh] overflow-y-auto"
                     >
-                      <div className="relative h-[58px] rounded-[10px] overflow-hidden border border-white/10 mb-2.5 bg-[#031613]">
-                        <StageTelemetryGraphic index={idx} />
-                        <span className="absolute bottom-1 inset-x-0 text-center font-mono-label text-[8px] text-[#C6F29D]/90">
+                      <div className="mb-2.5 pb-2 border-b border-white/10 flex items-center justify-between gap-2">
+                        <span className="font-mono-label text-[9px] text-[#C6F29D]/90">
                           {stage.previewLabel}
                         </span>
                       </div>
@@ -275,9 +232,8 @@ export default function ApproachWaveSection() {
                   data-lenis-prevent
                   className="rounded-[18px] border border-[#C6F29D]/20 bg-[#041d1a]/92 backdrop-blur-xl p-4 xl:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.68)] hover:border-[#C6F29D]/60 transition-colors max-h-[68dvh] overflow-y-auto"
                 >
-                  <div className="relative h-[88px] xl:h-[104px] rounded-[12px] overflow-hidden border border-white/10 mb-3 bg-[#031613]">
-                    <StageTelemetryGraphic index={idx} />
-                    <span className="absolute bottom-2 inset-x-0 text-center font-mono-label text-[8.5px] text-[#C6F29D]/85">
+                  <div className="mb-3 pb-2.5 border-b border-white/10 flex items-center justify-between gap-2">
+                    <span className="font-mono-label text-[9px] text-[#C6F29D]/90">
                       {stage.previewLabel}
                     </span>
                   </div>
